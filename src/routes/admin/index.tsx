@@ -42,6 +42,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { decideEnrollment, listAdminStudents } from "@/lib/admin-actions.functions";
 import { listAdmins, addAdmin, removeAdmin } from "@/lib/admins.functions";
+import { setUserPassword, setUserSuspension, deleteUserAccount } from "@/lib/user-admin.functions";
 import { useRealtimeQueries } from "@/hooks/useRealtimeQueries";
 import { SITE, formatPrice, statusLabel } from "@/lib/site";
 
