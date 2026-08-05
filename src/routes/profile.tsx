@@ -353,6 +353,20 @@ function ProfilePage() {
           <Button className="w-full" disabled={saving} onClick={() => void saveProfile()}>
             {saving && <Loader2 className="h-4 w-4 animate-spin" />} Save changes
           </Button>
+
+          <div className="rounded-xl border border-border bg-muted/40 p-4 text-sm">
+            <p className="font-medium">Sign-in activity</p>
+            <ul className="mt-2 space-y-1 text-muted-foreground">
+              <li>Last sign-in: {user.last_sign_in_at ? new Date(user.last_sign_in_at).toLocaleString() : "—"}</li>
+              <li>Account created: {user.created_at ? new Date(user.created_at).toLocaleString() : "—"}</li>
+              <li>Sign-in method: {user.app_metadata?.provider ?? "email"}</li>
+              <li>
+                Session expires:{" "}
+                {session?.expires_at ? new Date(session.expires_at * 1000).toLocaleString() : "—"}
+              </li>
+            </ul>
+            <p className="mt-2 text-xs text-muted-foreground">Passwords are never shown to anyone, including admins.</p>
+          </div>
         </aside>
       </div>
     </Layout>
