@@ -5,10 +5,12 @@ import { toast } from "sonner";
 import { useServerFn } from "@tanstack/react-start";
 import {
   Activity,
+  Ban,
   BookOpen,
   Check,
   CreditCard,
   ExternalLink,
+  KeyRound,
   Loader2,
   Mail,
   Pencil,
@@ -40,6 +42,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { decideEnrollment, listAdminStudents } from "@/lib/admin-actions.functions";
 import { listAdmins, addAdmin, removeAdmin } from "@/lib/admins.functions";
+import { setUserPassword, setUserSuspension, deleteUserAccount } from "@/lib/user-admin.functions";
 import { useRealtimeQueries } from "@/hooks/useRealtimeQueries";
 import { SITE, formatPrice, statusLabel } from "@/lib/site";
 
@@ -1382,15 +1385,112 @@ function CouponsTab() {
 
 function StudentsTab() {
   const listStudents = useServerFn(listAdminStudents);
-  const { data: students } = useQuery({ queryKey: ["admin-students"], queryFn: () => listStudents() });
+  const setPassword = useServerFn(setUserPassword);
+  const setSuspension = useServerFn(setUserSuspension);
+  const deleteUser = useServerFn(deleteUserAccount);
+  const grantAdmin = useServerFn(addAdmin);
+  const [busy, setBusy] = useState(false);
+  const [pwTarget, setPwTarget] = useState<{ id: string; label: string } | null>(null);
+  const [pwValue, setPwValue] = useState("");
+
+  const { data: students, refetch } = useQuery({ queryKey: ["admin-students"], queryFn: () => listStudents() });
   const { data: progress } = useQuery({ queryKey: ["admin-student-progress"], queryFn: async () => (await supabase.from("lecture_progress").select("user_id,course_id,lecture_id,completed_at")).data ?? [] });
   const { data: enrollments } = useQuery({ queryKey: ["admin-enrollments"], queryFn: async () => (await supabase.from("enrollments").select("user_id,status,access_expires_at,courses(title)")).data ?? [] });
   useRealtimeQueries(["lecture_progress", "enrollments"], [["admin-student-progress"], ["admin-enrollments"]]);
-  return <div className="space-y-3">{students?.map((student) => {
-    const plans = enrollments?.filter((row) => row.user_id === student.id) ?? [];
-    const done = progress?.filter((row) => row.user_id === student.id).length ?? 0;
-    return <div key={student.id} className="rounded-xl border border-border bg-card p-4"><div className="flex flex-wrap justify-between gap-3"><div><h3 className="font-semibold">{student.fullName || student.email || "Student"}</h3><p className="text-sm text-muted-foreground">{student.email} · {student.provider}</p></div><div className="text-right text-xs text-muted-foreground"><p>Joined {new Date(student.createdAt).toLocaleString()}</p><p>Last login {student.lastSignInAt ? new Date(student.lastSignInAt).toLocaleString() : "Not yet"}</p></div></div><p className="mt-3 text-sm">{done} lectures completed · {plans.length} course records</p><div className="mt-2 flex flex-wrap gap-2">{plans.map((plan, index) => <Badge key={`${student.id}-${index}`} variant={plan.status === "approved" ? "default" : "secondary"}>{plan.courses?.title ?? "Course"}: {plan.status}{plan.access_expires_at ? ` · until ${new Date(plan.access_expires_at).toLocaleDateString()}` : ""}</Badge>)}</div></div>;
-  })}</div>;
+
+  const run = async (action: () => Promise<unknown>, success: string) => {
+    setBusy(true);
+    try {
+      await action();
+      toast.success(success);
+      await refetch();
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "Action failed");
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <div className="space-y-3">
+      {students?.map((student) => {
+        const plans = enrollments?.filter((row) => row.user_id === student.id) ?? [];
+        const done = progress?.filter((row) => row.user_id === student.id).length ?? 0;
+        return (
+          <div key={student.id} className="rounded-xl border border-border bg-card p-4">
+            <div className="flex flex-wrap justify-between gap-3">
+              <div>
+                <h3 className="font-semibold">
+                  {student.fullName || student.email || "Student"}
+                  {student.suspended && <Badge variant="destructive" className="ml-2">Suspended</Badge>}
+                </h3>
+                <p className="text-sm text-muted-foreground">{student.email} · {student.provider}</p>
+              </div>
+              <div className="text-right text-xs text-muted-foreground">
+                <p>Joined {new Date(student.createdAt).toLocaleString()}</p>
+                <p>Last login {student.lastSignInAt ? new Date(student.lastSignInAt).toLocaleString() : "Not yet"}</p>
+              </div>
+            </div>
+            <p className="mt-3 text-sm">{done} lectures completed · {plans.length} course records</p>
+            <div className="mt-2 flex flex-wrap gap-2">
+              {plans.map((plan, index) => (
+                <Badge key={`${student.id}-${index}`} variant={plan.status === "approved" ? "default" : "secondary"}>
+                  {plan.courses?.title ?? "Course"}: {plan.status}
+                  {plan.access_expires_at ? ` · until ${new Date(plan.access_expires_at).toLocaleDateString()}` : ""}
+                </Badge>
+              ))}
+            </div>
+            <div className="mt-4 flex flex-wrap gap-2">
+              <Button size="sm" variant="outline" disabled={busy} onClick={() => { setPwTarget({ id: student.id, label: student.email ?? student.id }); setPwValue(""); }}>
+                <KeyRound className="h-4 w-4" /> Set password
+              </Button>
+              <Button size="sm" variant={student.suspended ? "secondary" : "outline"} disabled={busy}
+                onClick={() => void run(() => setSuspension({ data: { userId: student.id, suspended: !student.suspended } }), student.suspended ? "Account unsuspended" : "Account suspended")}>
+                {student.suspended ? <ShieldCheck className="h-4 w-4" /> : <Ban className="h-4 w-4" />}
+                {student.suspended ? "Unsuspend" : "Suspend"}
+              </Button>
+              <Button size="sm" variant="outline" disabled={busy || !student.email}
+                onClick={() => void run(() => grantAdmin({ data: { email: student.email! } }), "Admin rights granted")}>
+                <ShieldCheck className="h-4 w-4" /> Make admin
+              </Button>
+              <Button size="sm" variant="destructive" disabled={busy}
+                onClick={() => { if (confirm(`Permanently delete ${student.email ?? "this account"}?`)) void run(() => deleteUser({ data: { userId: student.id } }), "Account deleted"); }}>
+                <Trash2 className="h-4 w-4" /> Delete
+              </Button>
+            </div>
+          </div>
+        );
+      })}
+
+      <Dialog open={!!pwTarget} onOpenChange={(open) => !open && setPwTarget(null)}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Set a new password</DialogTitle>
+          </DialogHeader>
+          <p className="text-sm text-muted-foreground">
+            For {pwTarget?.label}. Passwords are stored one-way encrypted, so existing passwords can never be
+            displayed — but you can overwrite any account&apos;s password here at any time.
+          </p>
+          <div>
+            <Label htmlFor="new-pass">New password</Label>
+            <Input id="new-pass" value={pwValue} onChange={(e) => setPwValue(e.target.value)} placeholder="At least 8 characters" />
+          </div>
+          <DialogFooter>
+            <Button
+              disabled={busy || pwValue.trim().length < 8}
+              onClick={() => {
+                const target = pwTarget;
+                if (!target) return;
+                void run(() => setPassword({ data: { userId: target.id, password: pwValue } }), "Password updated").then(() => setPwTarget(null));
+              }}
+            >
+              {busy && <Loader2 className="h-4 w-4 animate-spin" />} Save password
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+    </div>
+  );
 }
 
 function AuditTab() {

@@ -56,12 +56,16 @@ export const listAdminStudents = createServerFn({ method: "GET" })
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { data, error } = await supabaseAdmin.auth.admin.listUsers({ page: 1, perPage: 500 });
     if (error) throw new Error(error.message);
-    return data.users.map((user) => ({
-      id: user.id,
-      email: user.email ?? null,
-      fullName: typeof user.user_metadata?.['full_name'] === "string" ? user.user_metadata['full_name'] : null,
-      createdAt: user.created_at,
-      lastSignInAt: user.last_sign_in_at ?? null,
-      provider: user.app_metadata?.provider ?? "email",
-    }));
+    return data.users.map((user) => {
+      const bannedUntil = (user as { banned_until?: string | null }).banned_until ?? null;
+      return {
+        id: user.id,
+        email: user.email ?? null,
+        fullName: typeof user.user_metadata?.['full_name'] === "string" ? user.user_metadata['full_name'] : null,
+        createdAt: user.created_at,
+        lastSignInAt: user.last_sign_in_at ?? null,
+        provider: user.app_metadata?.provider ?? "email",
+        suspended: !!bannedUntil && new Date(bannedUntil).getTime() > Date.now(),
+      };
+    });
   });
