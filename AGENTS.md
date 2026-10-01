@@ -8,3 +8,6 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Keep ASI Course Institute brand identity in `src/lib/site.ts` and use its uploaded logo pointers across public pages; this keeps renaming and imagery consistent.
+- Define ASI royal navy, blue, gold, and surface colors as semantic tokens in `src/styles.css`; this keeps site-wide theming coherent.
