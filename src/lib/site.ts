@@ -1,6 +1,6 @@
 export const SITE = {
-  name: "FA Course Institute",
-  tagline: "Knowledge is Power",
+  name: "ASI Course Institute",
+  tagline: "Empowering Minds | Building Futures",
   since: "2023",
   whatsapp: "https://whatsapp.com/channel/0029VaDVwyD7T8bQTsUGwN1f",
 };

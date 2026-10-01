@@ -15,13 +15,15 @@ import { SITE } from "@/lib/site";
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
-      { title: "Contact Us — FA Course Institute" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+      { title: "Contact Us — ASI Course Institute" },
       {
         name: "description",
         content:
-          "Questions about a course, payment or live session? Contact the FA Course Institute team by email, WhatsApp or the contact form.",
+          "Questions about a course, payment or live session? Contact the ASI Course Institute team by email, WhatsApp or the contact form.",
       },
-      { property: "og:title", content: "Contact FA Course Institute" },
+      { property: "og:title", content: "Contact ASI Course Institute" },
       { property: "og:description", content: "Get in touch about courses, payments and sessions." },
     ],
   }),

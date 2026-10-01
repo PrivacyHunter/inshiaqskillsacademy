@@ -1,7 +1,7 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
 import { Menu, X, LogOut, UserRound } from "lucide-react";
-import logo from "@/assets/fa-logo.png.asset.json";
+import logo from "@/assets/asi-logo.png.asset.json";
 import { SITE } from "@/lib/site";
 import { useAuth } from "@/hooks/useAuth";
 import { Button } from "@/components/ui/button";
@@ -31,10 +31,10 @@ export function Layout({ children }: { children: ReactNode }) {
 
   return (
     <div className="flex min-h-screen flex-col bg-background">
-      <header className="sticky top-0 z-50 border-b border-border/70 bg-background/85 backdrop-blur">
-        <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-4 px-4">
+      <header className="sticky top-0 z-50 border-b border-border/70 bg-background/95 backdrop-blur">
+        <div className="mx-auto flex h-20 w-full max-w-6xl items-center justify-between gap-4 px-4">
           <Link to="/" className="flex items-center gap-2">
-            <img src={logo.url} alt="FA Course Institute logo" className="h-10 w-auto" />
+            <img src={logo.url} alt="ASI Course Institute logo" className="h-12 w-auto max-w-[190px] object-contain object-left" />
           </Link>
 
           <nav className="hidden items-center gap-1 lg:flex">
@@ -87,13 +87,14 @@ export function Layout({ children }: { children: ReactNode }) {
             )}
           </div>
 
-          <button
-            className="rounded-md p-2 text-foreground lg:hidden"
+          <Button
+            variant="ghost" size="icon"
+            className="lg:hidden"
             onClick={() => setOpen((v) => !v)}
             aria-label="Toggle menu"
           >
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-          </button>
+          </Button>
         </div>
 
         {open && (
@@ -149,7 +150,7 @@ export function Layout({ children }: { children: ReactNode }) {
       <footer className="mt-16 border-t border-border bg-soft">
         <div className="mx-auto grid w-full max-w-6xl gap-8 px-4 py-12 md:grid-cols-3">
           <div>
-            <img src={logo.url} alt="FA Course Institute" className="h-12 w-auto" />
+            <img src={logo.url} alt="ASI Course Institute" className="h-14 w-auto max-w-[260px] object-contain object-left" />
             <p className="mt-3 max-w-xs text-sm text-muted-foreground">
               {SITE.tagline}. Teaching practical, job-ready skills in Urdu since {SITE.since}.
             </p>

@@ -54,9 +54,9 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
-  --shadow-soft: 0 1px 2px oklch(0.3 0.12 315 / 0.06), 0 8px 24px oklch(0.3 0.12 315 / 0.08);
-  --shadow-lift: 0 2px 4px oklch(0.3 0.12 315 / 0.08), 0 18px 40px oklch(0.3 0.12 315 / 0.14);
-  --shadow-glow: 0 0 0 1px oklch(0.79 0.125 82 / 0.35), 0 12px 40px oklch(0.79 0.125 82 / 0.25);
+  --shadow-soft: 0 1px 2px color-mix(in oklab, var(--primary) 6%, transparent), 0 8px 24px color-mix(in oklab, var(--primary) 8%, transparent);
+  --shadow-lift: 0 2px 4px color-mix(in oklab, var(--primary) 8%, transparent), 0 18px 40px color-mix(in oklab, var(--primary) 14%, transparent);
+  --shadow-glow: 0 0 0 1px color-mix(in oklab, var(--gold) 35%, transparent), 0 12px 40px color-mix(in oklab, var(--gold) 25%, transparent);
   --animate-fade-up: fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
   --animate-fade-in: fade-in 0.6s ease both;
   --animate-float: float 7s ease-in-out infinite;
@@ -180,21 +180,16 @@
 }
 
 @utility bg-mesh {
-  background-image:
-    radial-gradient(60rem 30rem at 8% -10%, oklch(0.4 0.155 313 / 0.16), transparent 60%),
-    radial-gradient(45rem 26rem at 100% 0%, oklch(0.79 0.125 82 / 0.18), transparent 60%),
-    var(--gradient-soft);
+  background-image: linear-gradient(125deg, var(--background), var(--secondary));
 }
 
 @utility bg-grid {
-  background-image:
-    linear-gradient(to right, oklch(0.4 0.155 313 / 0.07) 1px, transparent 1px),
-    linear-gradient(to bottom, oklch(0.4 0.155 313 / 0.07) 1px, transparent 1px);
+  background-image: linear-gradient(to right, color-mix(in oklab, var(--primary) 8%, transparent) 1px, transparent 1px), linear-gradient(to bottom, color-mix(in oklab, var(--primary) 8%, transparent) 1px, transparent 1px);
   background-size: 44px 44px;
 }
 
 @utility text-gold-gradient {
-  background-image: linear-gradient(100deg, oklch(0.86 0.11 88), oklch(0.74 0.14 72) 55%, oklch(0.9 0.09 95));
+  background-image: var(--gradient-gold);
   background-clip: text;
   color: transparent;
 }
@@ -273,8 +268,8 @@
 }
 
 @utility glass-dark {
-  background: oklch(1 0 0 / 0.08);
-  border: 1px solid oklch(1 0 0 / 0.16);
+  background: color-mix(in oklab, var(--background) 8%, transparent);
+  border: 1px solid color-mix(in oklab, var(--background) 16%, transparent);
   backdrop-filter: blur(14px) saturate(1.2);
 }
 
@@ -287,24 +282,11 @@
 }
 
 @utility bg-aurora {
-  background-image:
-    radial-gradient(38rem 24rem at 12% 8%, oklch(0.45 0.17 315 / 0.22), transparent 62%),
-    radial-gradient(34rem 22rem at 88% 4%, oklch(0.8 0.135 84 / 0.24), transparent 62%),
-    radial-gradient(40rem 26rem at 60% 100%, oklch(0.55 0.14 340 / 0.18), transparent 62%),
-    var(--gradient-soft);
+  background-image: var(--gradient-soft);
 }
 
 @utility shimmer-text {
-  background-image: linear-gradient(
-    100deg,
-    var(--gold) 20%,
-    oklch(0.98 0.03 95) 42%,
-    var(--gold) 62%
-  );
-  background-size: 200% 100%;
-  background-clip: text;
-  color: transparent;
-  animation: var(--animate-shimmer);
+  color: var(--gold);
 }
 
 @layer base {

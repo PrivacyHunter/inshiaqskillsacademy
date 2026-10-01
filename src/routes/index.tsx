@@ -11,13 +11,15 @@ import heroImage from "@/assets/hero-student.jpg";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "FA Course Institute — Free & Paid Skill Courses in Urdu" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+      { title: "ASI Course Institute — Free & Paid Skill Courses in Urdu" },
       {
         name: "description",
         content:
-          "Learn freelancing, design, e-commerce and computer skills with FA Course Institute. Free and paid courses plus live training sessions since 2023.",
+          "Learn freelancing, design, e-commerce and computer skills with ASI Course Institute. Free and paid courses plus live training sessions since 2023.",
       },
-      { property: "og:title", content: "FA Course Institute — Knowledge is Power" },
+      { property: "og:title", content: "ASI Course Institute — Empowering Minds | Building Futures" },
       {
         property: "og:description",
         content: "Free and paid online courses with live training sessions. Teaching since 2023.",

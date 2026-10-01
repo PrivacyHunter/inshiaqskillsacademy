@@ -22,12 +22,12 @@ import { useRealtimeQueries } from "@/hooks/useRealtimeQueries";
 export const Route = createFileRoute("/courses/$slug")({
   head: ({ params }) => ({
     meta: [
-      { title: `${params.slug.replace(/-/g, " ")} — FA Course Institute` },
+      { title: `${params.slug.replace(/-/g, " ")} — ASI Course Institute` },
       {
         name: "description",
-        content: `Course details, lectures and enrollment for ${params.slug.replace(/-/g, " ")} at FA Course Institute.`,
+        content: `Course details, lectures and enrollment for ${params.slug.replace(/-/g, " ")} at ASI Course Institute.`,
       },
-      { property: "og:title", content: `Course — FA Course Institute` },
+      { property: "og:title", content: `Course — ASI Course Institute` },
       { property: "og:description", content: "Course details, lectures and enrollment." },
     ],
   }),

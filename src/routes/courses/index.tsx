@@ -11,13 +11,15 @@ import { supabase } from "@/integrations/supabase/client";
 export const Route = createFileRoute("/courses/")({
   head: () => ({
     meta: [
-      { title: "All Courses — FA Course Institute" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+      { title: "All Courses — ASI Course Institute" },
       {
         name: "description",
         content:
-          "Browse every free and paid course at FA Course Institute: freelancing, graphic design, e-commerce, computer basics and more.",
+          "Browse every free and paid course at ASI Course Institute: freelancing, graphic design, e-commerce, computer basics and more.",
       },
-      { property: "og:title", content: "All Courses — FA Course Institute" },
+      { property: "og:title", content: "All Courses — ASI Course Institute" },
       {
         property: "og:description",
         content: "Browse free and paid skill courses taught in Urdu.",

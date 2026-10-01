@@ -9,13 +9,15 @@ import { supabase } from "@/integrations/supabase/client";
 export const Route = createFileRoute("/live")({
   head: () => ({
     meta: [
-      { title: "Live Training Sessions — FA Course Institute" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+      { title: "Live Training Sessions — ASI Course Institute" },
       {
         name: "description",
         content:
-          "Join live online training sessions with FA Course Institute instructors. Ask questions in real time and learn faster.",
+          "Join live online training sessions with ASI Course Institute instructors. Ask questions in real time and learn faster.",
       },
-      { property: "og:title", content: "Live Training Sessions — FA Course Institute" },
+      { property: "og:title", content: "Live Training Sessions — ASI Course Institute" },
       { property: "og:description", content: "Join our live classes and learn in real time." },
     ],
   }),
