@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { ArrowRight, BadgeCheck, GraduationCap, Radio, Sparkles, Users } from "lucide-react";
+import { ArrowRight, BadgeCheck, GraduationCap, Radio } from "lucide-react";
 import { Layout, WhatsAppIcon } from "@/components/Layout";
 import { CourseCard, type CourseSummary } from "@/components/CourseCard";
 import { Button } from "@/components/ui/button";
@@ -11,13 +11,15 @@ import heroImage from "@/assets/hero-student.jpg";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "FA Course Institute — Free & Paid Skill Courses in Urdu" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+      { title: "ASI Course Institute — Free & Paid Skill Courses in Urdu" },
       {
         name: "description",
         content:
-          "Learn freelancing, design, e-commerce and computer skills with FA Course Institute. Free and paid courses plus live training sessions since 2023.",
+          "Learn freelancing, design, e-commerce and computer skills with ASI Course Institute. Free and paid courses plus live training sessions since 2023.",
       },
-      { property: "og:title", content: "FA Course Institute — Knowledge is Power" },
+      { property: "og:title", content: "ASI Course Institute — Empowering Minds | Building Futures" },
       {
         property: "og:description",
         content: "Free and paid online courses with live training sessions. Teaching since 2023.",
@@ -56,158 +58,86 @@ function Home() {
     },
   });
 
+  const featured = courses?.[0];
+
   return (
     <Layout>
-      <section className="relative overflow-hidden bg-aurora">
-        <div className="pointer-events-none absolute inset-0 bg-grid opacity-30" />
-        <div className="pointer-events-none absolute -left-32 top-0 h-[28rem] w-[28rem] animate-aurora rounded-full bg-primary/15 blur-3xl" />
-        <div className="pointer-events-none absolute -right-24 top-10 hidden h-72 w-72 animate-float hex-frame bg-brand opacity-10 lg:block" />
-        <div className="relative mx-auto grid w-full max-w-6xl items-center gap-12 px-4 py-16 md:py-24 lg:grid-cols-[1.05fr_0.95fr]">
-          <div>
-            <span className="inline-flex items-center gap-2 rounded-full border border-gold/50 bg-card/80 px-3 py-1 text-xs font-medium uppercase tracking-[0.18em] text-gold-foreground shadow-soft backdrop-blur">
-              <Sparkles className="h-3.5 w-3.5" /> Since {SITE.since}
-            </span>
-            <h1 className="mt-6 animate-fade-up font-display text-5xl leading-[1.05] text-foreground md:text-6xl">
-              Knowledge is
-              <span className="block shimmer-text">Power.</span>
-            </h1>
-            <div className="rule-gold mt-6" />
-            <p className="mt-6 max-w-xl animate-fade-up delay-2 text-base text-muted-foreground md:text-lg">
-              {SITE.name} teaches practical, job-ready skills in Urdu — free courses to get you
-              started, premium programs to take you pro, and live training where your instructor
-              answers you in real time.
-            </p>
-            <div className="mt-8 flex animate-fade-up delay-3 flex-wrap gap-3">
-              <Button asChild size="lg">
-                <Link to="/courses">
-                  Browse courses <ArrowRight className="h-4 w-4" />
-                </Link>
-              </Button>
-              <Button asChild size="lg" variant="outline">
-                <Link to="/free">Start free</Link>
-              </Button>
-            </div>
-            <dl className="mt-10 grid max-w-lg grid-cols-3 gap-4 border-t border-border pt-6">
-              {[
-                { k: "Lifetime", v: "Access" },
-                { k: "Live", v: "Sessions" },
-                { k: "Urdu", v: "Medium" },
-              ].map((s) => (
-                <div key={s.k}>
-                  <dt className="font-display text-2xl text-primary">{s.k}</dt>
-                  <dd className="text-xs uppercase tracking-wide text-muted-foreground">{s.v}</dd>
-                </div>
-              ))}
-            </dl>
+      <section className="relative isolate overflow-hidden bg-brand text-primary-foreground">
+        <img src={heroImage} alt="Student learning online" className="absolute inset-0 -z-20 h-full w-full object-cover object-center" />
+        <div className="absolute inset-0 -z-10 bg-primary/85" />
+        <div className="mx-auto flex min-h-[440px] max-w-6xl flex-col justify-center px-5 py-12 sm:min-h-[500px] sm:px-8 lg:py-16">
+          <div className="mb-5 flex items-center gap-2 text-xs font-bold uppercase text-gold">
+            <span className="h-2 w-2 rounded-full bg-gold" /> Since {SITE.since}
           </div>
-
-          <div className="relative">
-            <div className="absolute -inset-3 rounded-[2rem] bg-brand opacity-15 blur-2xl" />
-            <div className="relative animate-fade-up delay-2 overflow-hidden rounded-[1.75rem] border border-gold/30 shadow-lift">
-              <img
-                src={heroImage}
-                alt="Student learning an online course at home"
-                className="h-full w-full object-cover"
-              />
-              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-foreground/70 to-transparent p-6">
-                <p className="font-display text-xl text-background">Practical. No fluff.</p>
-                <p className="text-xs text-background/80">
-                  <BadgeCheck className="mr-1 inline h-3.5 w-3.5" /> Verified enrollment &amp; admin
-                  approved access
-                </p>
-              </div>
-            </div>
-            <div className="absolute -bottom-8 -left-8 animate-float glass rounded-2xl px-5 py-4">
-              <p className="font-display text-3xl text-gold-gradient">100%</p>
-              <p className="text-xs text-muted-foreground">Skill-first training</p>
-            </div>
+          <h1 className="max-w-3xl font-display text-4xl font-bold leading-tight sm:text-5xl lg:text-6xl">
+            ASI Course <span className="block text-gold">Institute.</span>
+          </h1>
+          <p className="mt-4 max-w-xl text-base leading-relaxed text-primary-foreground/85 sm:text-lg">
+            Empowering minds. Building futures. Practical courses in Urdu, from your first free lesson to your next professional skill.
+          </p>
+          <div className="mt-7 flex flex-wrap gap-3">
+            <Button asChild size="lg" className="bg-gold font-bold text-gold-foreground hover:bg-gold/90">
+              <Link to="/courses">Explore courses <ArrowRight className="h-4 w-4" /></Link>
+            </Button>
+            <Button asChild size="lg" variant="outline" className="border-primary-foreground/60 bg-primary/30 text-primary-foreground hover:bg-primary-foreground hover:text-primary">
+              <Link to="/free">Start learning free</Link>
+            </Button>
           </div>
         </div>
       </section>
 
-      <section className="mx-auto w-full max-w-6xl px-4 py-16">
-        <div className="flex flex-wrap items-end justify-between gap-4">
+      <section className="mx-auto grid w-full max-w-6xl grid-cols-2 gap-3 px-4 pt-5 sm:gap-5 sm:px-8 lg:grid-cols-4">
+        <Link to="/courses" className="group col-span-2 flex min-h-44 flex-col justify-between rounded-lg border border-border bg-card p-5 shadow-soft transition-transform duration-300 hover:-translate-y-1 sm:p-7">
+          <GraduationCap className="h-9 w-9 text-primary" />
           <div>
-            <h2 className="font-display text-4xl text-foreground">Popular courses</h2>
-            <div className="rule-gold mt-3" />
-            <p className="mt-1 text-sm text-muted-foreground">
-              Free and paid programs, updated regularly.
-            </p>
+            <h2 className="font-display text-xl font-bold text-foreground sm:text-2xl">Build a skill that moves you forward.</h2>
+            <span className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-secondary-foreground">Explore programs <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" /></span>
           </div>
-          <Button asChild variant="ghost">
-            <Link to="/courses">
-              View all <ArrowRight className="h-4 w-4" />
-            </Link>
-          </Button>
-        </div>
-        <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {(courses ?? []).map((c) => (
-            <CourseCard key={c.id} course={c} />
-          ))}
-        </div>
+        </Link>
+        <Link to="/free" className="group flex min-h-44 flex-col justify-between rounded-lg border border-border bg-secondary p-4 shadow-soft transition-transform duration-300 hover:-translate-y-1 sm:p-6">
+          <BadgeCheck className="h-8 w-8 text-secondary-foreground" />
+          <div><h2 className="font-display text-lg font-bold text-foreground sm:text-xl">Learn for free</h2><p className="mt-1 text-xs text-muted-foreground sm:text-sm">Start without a fee.</p></div>
+        </Link>
+        <Link to="/live" className="group flex min-h-44 flex-col justify-between rounded-lg bg-gold p-4 text-gold-foreground shadow-soft transition-transform duration-300 hover:-translate-y-1 sm:p-6">
+          <Radio className="h-8 w-8" />
+          <div><h2 className="font-display text-lg font-bold sm:text-xl">Live training</h2><p className="mt-1 text-xs opacity-80 sm:text-sm">Learn together, in real time.</p></div>
+        </Link>
       </section>
 
-      {!!sessions?.length && (
-        <section className="mx-auto w-full max-w-6xl px-4 pb-16">
-          <div className="rounded-2xl bg-brand p-8 text-primary-foreground shadow-lift md:p-12">
-            <div className="flex flex-wrap items-center justify-between gap-6">
-              <div className="max-w-xl">
-                <h2 className="font-display text-4xl">Live training sessions</h2>
-                <p className="mt-2 text-primary-foreground/85">
-                  Join scheduled live classes, ask questions in real time and get personal guidance.
-                </p>
-              </div>
-              <Button asChild size="lg" variant="secondary">
-                <Link to="/live">
-                  See schedule <ArrowRight className="h-4 w-4" />
-                </Link>
-              </Button>
-            </div>
-          </div>
-        </section>
-      )}
-
-      <section className="mx-auto w-full max-w-6xl px-4 pb-20">
-        <div className="grid gap-6 md:grid-cols-3">
-          {[
-            {
-              icon: GraduationCap,
-              title: "Free & paid options",
-              text: "Start free, upgrade whenever you are ready. Fees are simple and affordable.",
-            },
-            {
-              icon: BadgeCheck,
-              title: "Manual payment verification",
-              text: "Send payment, upload the screenshot and get approved access from the admin.",
-            },
-            {
-              icon: Radio,
-              title: "Live guidance",
-              text: "Regular live sessions plus our WhatsApp channel for announcements.",
-            },
-          ].map((f) => (
-            <div key={f.title} className="card-lux rounded-2xl p-6 hover:card-lux-hover">
-              <f.icon className="h-6 w-6 text-primary" />
-              <h3 className="mt-4 text-lg font-semibold text-foreground">{f.title}</h3>
-              <p className="mt-2 text-sm text-muted-foreground">{f.text}</p>
-            </div>
-          ))}
+      <section className="mx-auto w-full max-w-6xl px-4 py-14 sm:px-8 sm:py-20">
+        <div className="mb-7 flex items-end justify-between gap-4 border-b border-border pb-5">
+          <div><p className="mb-2 text-xs font-bold uppercase text-secondary-foreground">The learning collection</p><h2 className="font-display text-2xl font-bold text-foreground sm:text-4xl">Explore our courses</h2></div>
+          <Button asChild variant="ghost" className="shrink-0 text-secondary-foreground"><Link to="/courses">View all <ArrowRight className="h-4 w-4" /></Link></Button>
         </div>
-
-        <div className="mt-10 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-border bg-card p-6 shadow-soft">
-          <div>
-            <h3 className="text-lg font-semibold text-foreground">Stay updated on WhatsApp</h3>
-            <p className="text-sm text-muted-foreground">
-              New courses, free classes and live session alerts.
-            </p>
+        {featured && (
+          <div className="mb-5 grid overflow-hidden rounded-lg border border-border bg-card shadow-soft md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+            <div className="min-h-52 bg-secondary md:min-h-72">
+              {featured.thumbnail_url ? <img src={featured.thumbnail_url} alt={featured.title} className="h-full w-full object-cover" /> : <div className="flex h-full min-h-52 items-center justify-center bg-brand"><GraduationCap className="h-16 w-16 text-gold" /></div>}
+            </div>
+            <div className="flex flex-col justify-center p-6 sm:p-9">
+              <p className="text-xs font-bold uppercase text-secondary-foreground">Featured course · {featured.is_free ? "Free" : "Paid"}</p>
+              <h3 className="mt-3 font-display text-2xl font-bold text-foreground sm:text-3xl">{featured.title}</h3>
+              {featured.short_description && <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-muted-foreground">{featured.short_description}</p>}
+              <Button asChild className="mt-7 w-fit"><Link to="/courses/$slug" params={{ slug: featured.slug }}>View course <ArrowRight className="h-4 w-4" /></Link></Button>
+            </div>
           </div>
-          <Button asChild variant="outline">
-            <a href={SITE.whatsapp} target="_blank" rel="noreferrer">
-              <WhatsAppIcon className="h-4 w-4 text-success" /> Join channel
-            </a>
-          </Button>
+        )}
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {(courses ?? []).slice(featured ? 1 : 0).map((course) => <CourseCard key={course.id} course={course} />)}
+        </div>
+        {courses?.length === 0 && <p className="py-12 text-center text-muted-foreground">Courses will appear here when published.</p>}
+      </section>
+
+      <section className="bg-primary py-14 text-primary-foreground sm:py-20">
+        <div className="mx-auto grid max-w-6xl gap-8 px-4 sm:px-8 md:grid-cols-2 md:items-center">
+          <div><p className="mb-3 text-xs font-bold uppercase text-gold">Beyond the lessons</p><h2 className="font-display text-3xl font-bold sm:text-4xl">Learn with a community.</h2><p className="mt-4 max-w-lg text-primary-foreground/75">Stay close to upcoming courses and live training announcements through our official WhatsApp channel.</p></div>
+          <div className="grid gap-3 sm:grid-cols-2">
+            <Button asChild size="lg" className="bg-gold text-gold-foreground hover:bg-gold/90"><a href={SITE.whatsapp} target="_blank" rel="noreferrer"><WhatsAppIcon className="h-4 w-4" /> WhatsApp channel</a></Button>
+            <Button asChild size="lg" variant="outline" className="border-primary-foreground/50 bg-transparent text-primary-foreground hover:bg-primary-foreground hover:text-primary"><Link to="/live">Live sessions <ArrowRight className="h-4 w-4" /></Link></Button>
+          </div>
         </div>
       </section>
+      {!!sessions?.length && <section className="mx-auto max-w-6xl px-4 py-10 sm:px-8"><h2 className="font-display text-2xl font-bold">Upcoming live sessions</h2><div className="mt-5 grid gap-3 sm:grid-cols-2">{sessions.map((session) => <Link key={session.id} to="/live" className="rounded-lg border border-border bg-card p-5 shadow-soft"><Radio className="h-5 w-5 text-secondary-foreground" /><h3 className="mt-3 font-display text-lg font-bold">{session.title}</h3><p className="mt-2 text-sm text-muted-foreground">{new Date(session.starts_at).toLocaleDateString()}</p></Link>)}</div></section>}
     </Layout>
   );
 }

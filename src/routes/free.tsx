@@ -8,13 +8,15 @@ import { supabase } from "@/integrations/supabase/client";
 export const Route = createFileRoute("/free")({
   head: () => ({
     meta: [
-      { title: "Free Courses — FA Course Institute" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+      { title: "Free Courses — ASI Course Institute" },
       {
         name: "description",
         content:
-          "Completely free courses from FA Course Institute. No payment required — sign up and start learning today.",
+          "Completely free courses from ASI Course Institute. No payment required — sign up and start learning today.",
       },
-      { property: "og:title", content: "Free Courses — FA Course Institute" },
+      { property: "og:title", content: "Free Courses — ASI Course Institute" },
       { property: "og:description", content: "Free skill courses, no payment required." },
     ],
   }),

@@ -79,14 +79,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "FA Course Institute — Free & Paid Online Courses" },
+      { title: "ASI Course Institute — Free & Paid Online Courses" },
       {
         name: "description",
         content:
-          "FA Course Institute teaches practical skills in Urdu since 2023. Free and paid courses, live training sessions and lifetime access.",
+          "ASI Course Institute teaches practical skills in Urdu since 2023. Free and paid courses, live training sessions and lifetime access.",
       },
-      { name: "author", content: "FA Course Institute" },
-      { property: "og:title", content: "FA Course Institute — Knowledge is Power" },
+      { name: "author", content: "ASI Course Institute" },
+      { property: "og:title", content: "ASI Course Institute — Empowering Minds | Building Futures" },
       {
         property: "og:description",
         content: "Free and paid skill courses with live training sessions. Learning since 2023.",
@@ -101,7 +101,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Outfit:wght@300;400;500;600;700&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap",
       },
     ],
   }),

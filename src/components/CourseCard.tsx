@@ -19,18 +19,18 @@ export type CourseSummary = {
 
 export function CourseCard({ course }: { course: CourseSummary }) {
   return (
-    <article className="group card-lux flex animate-fade-up flex-col overflow-hidden rounded-2xl hover:card-lux-hover">
-      <div className="relative aspect-video overflow-hidden bg-brand">
+    <article className="group card-lux flex animate-fade-up flex-col overflow-hidden rounded-lg hover:card-lux-hover">
+      <div className="relative aspect-video overflow-hidden bg-secondary">
         {course.thumbnail_url ? (
           <img
             src={course.thumbnail_url}
             alt={course.title}
             loading="lazy"
-            className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
+            className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
           />
         ) : (
           <div className="flex h-full w-full items-center justify-center">
-            <BookOpen className="h-10 w-10 text-primary-foreground/70" />
+            <BookOpen className="h-10 w-10 text-secondary-foreground/70" />
           </div>
         )}
         <Badge

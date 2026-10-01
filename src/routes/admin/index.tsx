@@ -49,13 +49,13 @@ import { SITE, formatPrice, statusLabel } from "@/lib/site";
 export const Route = createFileRoute("/admin/")({
   head: () => ({
     meta: [
-      { title: "Admin Panel — FA Course Institute" },
+      { title: "Admin Panel — ASI Course Institute" },
       {
         name: "description",
         content:
-          "Manage courses, lectures, student payments, approvals, payment methods and live sessions for FA Course Institute.",
+          "Manage courses, lectures, student payments, approvals, payment methods and live sessions for ASI Course Institute.",
       },
-      { property: "og:title", content: "Admin Panel — FA Course Institute" },
+      { property: "og:title", content: "Admin Panel — ASI Course Institute" },
       { property: "og:description", content: "Institute management dashboard." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

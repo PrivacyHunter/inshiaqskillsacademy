@@ -25,13 +25,13 @@ import { WhatsAppIcon } from "@/components/Layout";
 export const Route = createFileRoute("/payment/$slug")({
   head: ({ params }) => ({
     meta: [
-      { title: `Payment — ${params.slug.replace(/-/g, " ")} | FA Course Institute` },
+      { title: `Payment — ${params.slug.replace(/-/g, " ")} | ASI Course Institute` },
       {
         name: "description",
         content:
           "Send your course fee, upload the payment screenshot and transaction ID. Admin approves and your course unlocks instantly.",
       },
-      { property: "og:title", content: "Course Payment — FA Course Institute" },
+      { property: "og:title", content: "Course Payment — ASI Course Institute" },
       {
         property: "og:description",
         content: "Submit your payment proof and get instant access after approval.",

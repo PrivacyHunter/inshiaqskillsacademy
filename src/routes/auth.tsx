@@ -10,7 +10,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable/index";
 import { useAuth } from "@/hooks/useAuth";
-import logo from "@/assets/fa-logo.png.asset.json";
+import logo from "@/assets/asi-logo.png.asset.json";
 
 const searchSchema = z.object({
   mode: z.enum(["login", "signup"]).optional(),
@@ -21,13 +21,15 @@ export const Route = createFileRoute("/auth")({
   validateSearch: searchSchema,
   head: () => ({
     meta: [
-      { title: "Login or Sign Up — FA Course Institute" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+      { title: "Login or Sign Up — ASI Course Institute" },
       {
         name: "description",
         content:
-          "Create your free FA Course Institute account to access free courses, submit payments and join live sessions.",
+          "Create your free ASI Course Institute account to access free courses, submit payments and join live sessions.",
       },
-      { property: "og:title", content: "Login or Sign Up — FA Course Institute" },
+      { property: "og:title", content: "Login or Sign Up — ASI Course Institute" },
       { property: "og:description", content: "Access your courses and live sessions." },
     ],
   }),
@@ -127,7 +129,7 @@ function AuthPage() {
   return (
     <Layout>
       <section className="mx-auto flex w-full max-w-md flex-col items-center px-4 py-16">
-        <img src={logo.url} alt="FA Course Institute" className="h-16 w-auto" />
+        <img src={logo.url} alt="ASI Course Institute" className="h-16 w-auto" />
         <div className="mt-6 w-full rounded-xl border border-border bg-card p-6 shadow-soft">
           {sent ? (
             <div className="space-y-3 text-center">
