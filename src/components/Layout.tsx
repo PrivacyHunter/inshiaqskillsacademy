@@ -2,6 +2,7 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
 import { Menu, X, LogOut, UserRound } from "lucide-react";
 import logo from "@/assets/asi-logo.png.asset.json";
+import emblem from "@/assets/asi-emblem.png.asset.json";
 import { SITE } from "@/lib/site";
 import { useAuth } from "@/hooks/useAuth";
 import { Button } from "@/components/ui/button";
@@ -33,8 +34,9 @@ export function Layout({ children }: { children: ReactNode }) {
     <div className="flex min-h-screen flex-col bg-background">
       <header className="sticky top-0 z-50 border-b border-border/70 bg-background/95 backdrop-blur">
         <div className="mx-auto flex h-20 w-full max-w-6xl items-center justify-between gap-4 px-4">
-          <Link to="/" className="flex items-center gap-2">
-            <img src={logo.url} alt="ASI Course Institute logo" className="h-12 w-auto max-w-[190px] object-contain object-left" />
+          <Link to="/" className="flex min-w-0 items-center gap-2" aria-label="ASI Course Institute home">
+            <img src={emblem.url} alt="" className="h-11 w-11 shrink-0 object-contain" />
+            <span className="flex flex-col text-foreground"><span className="font-display text-xl font-extrabold leading-none">ASI</span><span className="text-[10px] font-extrabold uppercase leading-tight">Course Institute</span></span>
           </Link>
 
           <nav className="hidden items-center gap-1 lg:flex">

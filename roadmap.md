@@ -1,3 +1,3 @@
-- [ ] Replace FA branding with ASI logo/name across all pages and metadata.
-- [ ] Apply selected Royal Contrast design system and premium bento homepage.
-- [ ] Verify desktop and mobile presentation and update package security floor.
+- [x] Replace FA branding with ASI logo/name across all pages and metadata.
+- [x] Apply selected Royal Contrast design system and premium bento homepage.
+- [x] Verify desktop and mobile presentation and update package security floor.

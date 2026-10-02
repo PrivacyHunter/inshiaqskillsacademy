@@ -137,7 +137,7 @@ function Home() {
           </div>
         </div>
       </section>
-      {!!sessions?.length && <section className="mx-auto max-w-6xl px-4 py-10 sm:px-8"><h2 className="font-display text-2xl font-bold">Upcoming live sessions</h2><div className="mt-5 grid gap-3 sm:grid-cols-2">{sessions.map((session) => <Link key={session.id} to="/live" className="rounded-lg border border-border bg-card p-5 shadow-soft"><Radio className="h-5 w-5 text-secondary-foreground" /><h3 className="mt-3 font-display text-lg font-bold">{session.title}</h3><p className="mt-2 text-sm text-muted-foreground">{new Date(session.starts_at).toLocaleDateString()}</p></Link>)}</div></section>}
+      {!!sessions?.length && <section className="mx-auto max-w-6xl px-4 py-10 sm:px-8"><h2 className="font-display text-2xl font-bold">Upcoming live sessions</h2><div className="mt-5 grid gap-3 sm:grid-cols-2">{sessions.map((session) => <Link key={session.id} to="/live" className="rounded-lg border border-border bg-card p-5 shadow-soft"><Radio className="h-5 w-5 text-secondary-foreground" /><h3 className="mt-3 font-display text-lg font-bold">{session.title}</h3><p className="mt-2 text-sm text-muted-foreground">{session.starts_at ? new Date(session.starts_at).toLocaleDateString() : "Date to be announced"}</p></Link>)}</div></section>}
     </Layout>
   );
 }
