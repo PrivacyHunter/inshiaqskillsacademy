@@ -22,6 +22,8 @@ import { useRealtimeQueries } from "@/hooks/useRealtimeQueries";
 export const Route = createFileRoute("/courses/$slug")({
   head: ({ params }) => ({
     meta: [
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
       { title: `${params.slug.replace(/-/g, " ")} — ASI Course Institute` },
       {
         name: "description",
