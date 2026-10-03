@@ -128,9 +128,11 @@ function AuthPage() {
 
   return (
     <Layout>
-      <section className="mx-auto flex w-full max-w-md flex-col items-center px-4 py-16">
-        <img src={logo.url} alt="ASI Course Institute" className="h-16 w-auto" />
-        <div className="mt-6 w-full rounded-xl border border-border bg-card p-6 shadow-soft">
+      <section className="bg-soft px-4 py-12 sm:py-20">
+        <div className="mx-auto w-full max-w-md">
+        <img src={logo.url} alt="ASI Course Institute" className="mx-auto h-20 w-auto max-w-full object-contain" />
+        <p className="mt-4 text-center text-sm font-semibold uppercase text-secondary-foreground">Your learning journey</p>
+        <div className="mt-6 w-full border-t-2 border-gold bg-card p-6 shadow-soft sm:p-8">
           {sent ? (
             <div className="space-y-3 text-center">
               <h1 className="text-xl font-semibold text-foreground">Verify your email</h1>
@@ -144,7 +146,7 @@ function AuthPage() {
             </div>
           ) : (
             <Tabs value={tab} onValueChange={(v) => setTab(v as "login" | "signup")}>
-              <TabsList className="grid w-full grid-cols-2">
+              <TabsList className="grid h-11 w-full grid-cols-2 bg-secondary text-secondary-foreground">
                 <TabsTrigger value="login">Login</TabsTrigger>
                 <TabsTrigger value="signup">Sign up</TabsTrigger>
               </TabsList>
@@ -219,6 +221,7 @@ function AuthPage() {
               </div>
             </Tabs>
           )}
+        </div>
         </div>
       </section>
     </Layout>

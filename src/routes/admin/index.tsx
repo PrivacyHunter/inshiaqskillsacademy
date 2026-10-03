@@ -45,6 +45,7 @@ import { listAdmins, addAdmin, removeAdmin } from "@/lib/admins.functions";
 import { setUserPassword, setUserSuspension, deleteUserAccount } from "@/lib/user-admin.functions";
 import { useRealtimeQueries } from "@/hooks/useRealtimeQueries";
 import { SITE, formatPrice, statusLabel } from "@/lib/site";
+import emblem from "@/assets/asi-emblem.png.asset.json";
 
 export const Route = createFileRoute("/admin/")({
   head: () => ({
@@ -115,9 +116,9 @@ function AdminPage() {
 
   return (
     <Layout>
-      <section className="relative overflow-hidden bg-brand py-12 text-primary-foreground">
-        <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-gold/20 blur-3xl" />
+      <section className="relative overflow-hidden border-b-2 border-gold bg-brand py-12 text-primary-foreground">
         <div className="mx-auto w-full max-w-6xl px-4">
+          <img src={emblem.url} alt="" className="mb-4 h-12 w-12 object-contain" />
           <p className="text-xs font-semibold uppercase tracking-[0.25em] text-gold">
             Control room
           </p>
@@ -130,7 +131,7 @@ function AdminPage() {
 
       <div className="mx-auto w-full max-w-6xl px-4 py-10">
         <Tabs defaultValue="enrollments">
-          <TabsList className="flex h-auto flex-wrap justify-start gap-1">
+          <TabsList className="flex h-auto flex-wrap justify-start gap-1 border-b-2 border-gold bg-secondary p-2 text-secondary-foreground [&_[data-state=active]]:bg-primary [&_[data-state=active]]:text-primary-foreground">
             <TabsTrigger value="enrollments">
               <Users className="h-4 w-4" /> Approvals
             </TabsTrigger>
