@@ -1,7 +1,7 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
-import { Search } from "lucide-react";
+import { Compass, Search } from "lucide-react";
 import { Layout } from "@/components/Layout";
 import { CourseCard, type CourseSummary } from "@/components/CourseCard";
 import { Input } from "@/components/ui/input";
@@ -69,6 +69,7 @@ function CoursesPage() {
           <p className="mt-2 max-w-2xl text-muted-foreground">
             Choose a course, start free or send your payment for instant approval by the admin.
           </p>
+          <Button asChild variant="outline" className="mt-5 border-primary text-primary"><Link to="/profile" hash="study-path"><Compass className="h-4 w-4" /> Find my study path</Link></Button>
         </div>
       </section>
 

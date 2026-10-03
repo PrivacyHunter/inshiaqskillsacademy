@@ -53,8 +53,12 @@ export async function createStudyPath(input: { goals: string; topics: string; ex
     return await result.output;
   } catch (error) {
     if (NoObjectGeneratedError.isInstance(error)) {
-      const parsed = pathSchema.safeParse(JSON.parse(error.text || "null"));
-      if (parsed.success) return parsed.data;
+      try {
+        const parsed = pathSchema.safeParse(JSON.parse(error.text || "null"));
+        if (parsed.success) return parsed.data;
+      } catch {
+        // A malformed AI response is surfaced as a clear result error, never retried.
+      }
       throw new Error("A study path could not be prepared. Please try again later.");
     }
     throw error;

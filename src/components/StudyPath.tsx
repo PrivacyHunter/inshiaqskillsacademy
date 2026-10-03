@@ -35,7 +35,7 @@ export function StudyPath() {
   }
 
   return (
-    <section aria-labelledby="study-path-title" className="border-y border-border bg-soft py-12 sm:py-16">
+    <section id="study-path" aria-labelledby="study-path-title" className="border-y border-border bg-soft py-12 sm:py-16">
       <div className="mx-auto grid max-w-6xl gap-10 px-4 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16">
         <div>
           <span className="inline-flex items-center gap-2 text-xs font-bold uppercase text-secondary-foreground"><Compass className="h-4 w-4" /> ASI learning guide</span>
