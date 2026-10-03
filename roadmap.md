@@ -1,3 +1,5 @@
 - [x] Replace FA branding with ASI logo/name across all pages and metadata.
 - [x] Apply selected Royal Contrast design system and premium bento homepage.
 - [x] Verify desktop and mobile presentation and update package security floor.
+- [x] Add an AI-powered course study path from student goals and preferred topics.
+- [x] Align auth, live sessions, profile and admin visuals with ASI navy, blue and gold.

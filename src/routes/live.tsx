@@ -5,6 +5,8 @@ import { Layout } from "@/components/Layout";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { supabase } from "@/integrations/supabase/client";
+import emblem from "@/assets/asi-emblem.png.asset.json";
+import { SITE } from "@/lib/site";
 
 export const Route = createFileRoute("/live")({
   head: () => ({
@@ -40,13 +42,14 @@ function LivePage() {
 
   return (
     <Layout>
-      <section className="border-b border-border bg-soft">
+      <section className="border-b-2 border-gold bg-brand text-primary-foreground">
         <div className="mx-auto w-full max-w-6xl px-4 py-14">
-          <span className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1 text-xs font-medium text-primary">
-            <Radio className="h-3.5 w-3.5" /> Live
+          <img src={emblem.url} alt="" className="mb-4 h-12 w-12 object-contain" />
+          <span className="inline-flex items-center gap-2 text-xs font-bold uppercase text-gold">
+            <Radio className="h-3.5 w-3.5" /> {SITE.name} · Live
           </span>
-          <h1 className="mt-4 text-4xl font-bold text-foreground">Live training sessions</h1>
-          <p className="mt-2 max-w-2xl text-muted-foreground">
+          <h1 className="mt-4 font-display text-4xl font-bold">Live training sessions</h1>
+          <p className="mt-2 max-w-2xl text-primary-foreground/80">
             Attend scheduled live classes, ask your questions directly and get personal guidance
             from the instructor.
           </p>
@@ -54,7 +57,7 @@ function LivePage() {
       </section>
 
       <section className="mx-auto w-full max-w-4xl px-4 py-12">
-        <div className="mb-8 rounded-xl border border-border bg-card p-8 text-center shadow-soft"><CalendarClock className="mx-auto h-8 w-8 text-primary" /><h2 className="mt-3 font-display text-2xl">Coming soon</h2><p className="mt-2 text-sm text-muted-foreground">Live classes are being prepared. Schedules will appear here when announced.</p></div>
+        <div className="mb-8 border-l-4 border-gold bg-secondary p-8 text-center"><CalendarClock className="mx-auto h-8 w-8 text-secondary-foreground" /><h2 className="mt-3 font-display text-2xl font-bold text-foreground">Coming soon</h2><p className="mt-2 text-sm text-muted-foreground">Live classes are being prepared. Schedules will appear here when announced.</p></div>
         {isLoading ? (
           <p className="py-16 text-center text-muted-foreground">Loading...</p>
         ) : (data ?? []).length === 0 ? (
@@ -66,7 +69,7 @@ function LivePage() {
             {(data ?? []).map((s) => (
               <div
                 key={s.id}
-                className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-border bg-card p-6 shadow-soft"
+                className="flex flex-wrap items-center justify-between gap-4 rounded-md border border-border border-t-gold bg-card p-6 shadow-soft"
               >
                 <div className="min-w-[240px] flex-1">
                   <div className="flex items-center gap-2">

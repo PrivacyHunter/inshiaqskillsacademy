@@ -22,6 +22,8 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { SITE, formatPrice, statusLabel } from "@/lib/site";
 import { useRealtimeQueries } from "@/hooks/useRealtimeQueries";
+import { StudyPath } from "@/components/StudyPath";
+import emblem from "@/assets/asi-emblem.png.asset.json";
 
 export const Route = createFileRoute("/profile")({
   head: () => ({
@@ -175,8 +177,8 @@ function ProfilePage() {
   return (
     <Layout>
       <section className="relative overflow-hidden bg-brand py-14 text-primary-foreground">
-        <div className="pointer-events-none absolute -left-16 top-0 h-64 w-64 rounded-full bg-gold/20 blur-3xl" />
         <div className="mx-auto w-full max-w-6xl px-4">
+          <img src={emblem.url} alt="" className="mb-4 h-12 w-12 object-contain" />
           <p className="text-xs font-semibold uppercase tracking-[0.25em] text-gold">
             My dashboard
           </p>
@@ -191,7 +193,7 @@ function ProfilePage() {
             ].map((s) => (
               <div
                 key={s.label}
-                className="rounded-xl border border-primary-foreground/15 bg-primary-foreground/10 px-4 py-3 backdrop-blur"
+                className="border-l-2 border-gold bg-primary-foreground/10 px-4 py-3"
               >
                 <p className="font-display text-3xl text-gold">{s.value}</p>
                 <p className="text-xs uppercase tracking-wide text-primary-foreground/75">
@@ -222,7 +224,7 @@ function ProfilePage() {
             return (
               <div
                 key={e.id}
-                className="rounded-2xl border border-border bg-card p-5 shadow-soft transition-shadow hover:shadow-lift"
+                className="rounded-md border border-border bg-card p-5 shadow-soft transition-shadow hover:shadow-lift"
               >
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
@@ -295,7 +297,7 @@ function ProfilePage() {
             );
           })}
 
-          <div className="rounded-2xl border border-gold/40 bg-gold/10 p-5">
+          <div className="rounded-md border border-gold/40 bg-gold/10 p-5">
             <h3 className="inline-flex items-center gap-2 font-display text-xl">
               <Gift className="h-5 w-5 text-gold-foreground" /> My freebie access
             </h3>
@@ -320,7 +322,7 @@ function ProfilePage() {
             </ul>
           </div>
 
-          <div className="rounded-2xl border border-border bg-card p-5 shadow-soft">
+          <div className="rounded-md border border-border bg-card p-5 shadow-soft">
             <h3 className="inline-flex items-center gap-2 font-display text-xl"><Bell className="h-5 w-5 text-primary" /> Approval &amp; notification history</h3>
             <div className="mt-4 space-y-3">
               {notifications?.map((notification) => <div key={notification.id} className="border-l-2 border-primary pl-3"><div className="flex flex-wrap items-center justify-between gap-2"><p className="font-medium">{notification.title}</p><Badge variant="secondary">{notification.channel}: {notification.delivery_status}</Badge></div><p className="mt-1 text-sm text-muted-foreground">{notification.message}</p><time className="mt-1 block text-xs text-muted-foreground">{new Date(notification.created_at).toLocaleString()}</time></div>)}
@@ -329,7 +331,7 @@ function ProfilePage() {
           </div>
         </div>
 
-        <aside className="h-fit space-y-4 rounded-2xl border border-border bg-card p-6 shadow-soft">
+        <aside className="h-fit space-y-4 rounded-md border-t-2 border-gold bg-card p-6 shadow-soft">
           <h2 className="inline-flex items-center gap-2 font-display text-xl">
             <Sparkles className="h-4 w-4 text-gold" /> Account details
           </h2>
@@ -369,6 +371,7 @@ function ProfilePage() {
           </div>
         </aside>
       </div>
+      <StudyPath />
     </Layout>
   );
 }
