@@ -10,7 +10,8 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable/index";
 import { useAuth } from "@/hooks/useAuth";
-import logo from "@/assets/asi-logo.png.asset.json";
+import { BRAND as __B_logo } from "@/lib/site";
+const logo = __B_logo.logo;
 
 const searchSchema = z.object({
   mode: z.enum(["login", "signup"]).optional(),

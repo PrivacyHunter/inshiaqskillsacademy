@@ -23,7 +23,8 @@ import { useAuth } from "@/hooks/useAuth";
 import { SITE, formatPrice, statusLabel } from "@/lib/site";
 import { useRealtimeQueries } from "@/hooks/useRealtimeQueries";
 import { StudyPath } from "@/components/StudyPath";
-import emblem from "@/assets/asi-emblem.png.asset.json";
+import { BRAND as __B_emblem } from "@/lib/site";
+const emblem = __B_emblem.emblem;
 
 export const Route = createFileRoute("/profile")({
   head: () => ({

@@ -1,8 +1,10 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
 import { Menu, X, LogOut, UserRound } from "lucide-react";
-import logo from "@/assets/asi-logo.png.asset.json";
-import emblem from "@/assets/asi-emblem.png.asset.json";
+import { BRAND as __B_logo } from "@/lib/site";
+const logo = __B_logo.logo;
+import { BRAND as __B_emblem } from "@/lib/site";
+const emblem = __B_emblem.emblem;
 import { SITE } from "@/lib/site";
 import { useAuth } from "@/hooks/useAuth";
 import { Button } from "@/components/ui/button";

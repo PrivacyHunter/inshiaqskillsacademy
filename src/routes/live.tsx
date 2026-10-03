@@ -5,7 +5,8 @@ import { Layout } from "@/components/Layout";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { supabase } from "@/integrations/supabase/client";
-import emblem from "@/assets/asi-emblem.png.asset.json";
+import { BRAND as __B_emblem } from "@/lib/site";
+const emblem = __B_emblem.emblem;
 import { SITE } from "@/lib/site";
 
 export const Route = createFileRoute("/live")({
