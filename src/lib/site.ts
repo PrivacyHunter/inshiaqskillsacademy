@@ -15,3 +15,9 @@ export function statusLabel(status: string) {
   if (status === "rejected") return "Rejected";
   return "Pending review";
 }
+
+// Brand images served from /public so they work on every host (Lovable, Vercel, custom).
+export const BRAND = {
+  logo: { url: "/brand/asi-logo.png" },
+  emblem: { url: "/brand/asi-emblem.png" },
+};

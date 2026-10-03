@@ -5,7 +5,8 @@ import { Layout, WhatsAppIcon } from "@/components/Layout";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { SITE } from "@/lib/site";
-import logo from "@/assets/asi-logo.png.asset.json";
+import { BRAND as __B_logo } from "@/lib/site";
+const logo = __B_logo.logo;
 
 export const Route = createFileRoute("/about")({
   head: () => ({

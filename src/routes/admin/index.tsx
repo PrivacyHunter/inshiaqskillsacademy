@@ -45,7 +45,8 @@ import { listAdmins, addAdmin, removeAdmin } from "@/lib/admins.functions";
 import { setUserPassword, setUserSuspension, deleteUserAccount } from "@/lib/user-admin.functions";
 import { useRealtimeQueries } from "@/hooks/useRealtimeQueries";
 import { SITE, formatPrice, statusLabel } from "@/lib/site";
-import emblem from "@/assets/asi-emblem.png.asset.json";
+import { BRAND as __B_emblem } from "@/lib/site";
+const emblem = __B_emblem.emblem;
 
 export const Route = createFileRoute("/admin/")({
   head: () => ({
