@@ -192,6 +192,7 @@ function EnrollmentsTab() {
   const decide = useServerFn(decideEnrollment);
   const [msg, setMsg] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState<string | null>(null);
+  const [search, setSearch] = useState("");
 
   const { data } = useQuery({
     queryKey: ["admin-enrollments"],
@@ -249,14 +250,28 @@ function EnrollmentsTab() {
     }
   };
 
+  const q = search.trim().toLowerCase();
+  const rows = (data ?? []).filter((e) => {
+    if (!q) return true;
+    const p = e.profiles as { full_name?: string; email?: string } | null;
+    return [e.challan_no, e.transaction_id, p?.email, p?.full_name, e.courses?.title]
+      .some((v) => v?.toLowerCase().includes(q));
+  });
+
   return (
     <div className="space-y-4">
-      {!data?.length && (
+      <Input
+        placeholder="Search by challan no, TRX ID, email, name or course"
+        value={search}
+        maxLength={100}
+        onChange={(ev) => setSearch(ev.target.value)}
+      />
+      {!rows.length && (
         <p className="rounded-xl border border-dashed border-border p-8 text-center text-sm text-muted-foreground">
-          No payment submissions yet.
+          No challans or payment submissions found.
         </p>
       )}
-      {data?.map((e) => {
+      {rows.map((e) => {
         const p = e.profiles as { full_name?: string; email?: string; phone?: string } | null;
         return (
           <div key={e.id} className="rounded-2xl border border-border bg-card p-5 shadow-soft">
@@ -267,9 +282,14 @@ function EnrollmentsTab() {
                   {p?.full_name ?? "Student"} · {p?.email} {p?.phone ? `· ${p.phone}` : ""}
                 </p>
                 <p className="mt-1 text-sm">
-                  <span className="font-mono">{e.transaction_id ?? "—"}</span> ·{" "}
+                  <span className="rounded bg-secondary/20 px-1.5 py-0.5 font-mono font-semibold text-foreground">{e.challan_no ?? "—"}</span>{" "}
+                  · TRX <span className="font-mono">{e.transaction_id ?? "—"}</span> ·{" "}
                   {e.payment_method_name ?? "—"} · {formatPrice(e.amount, false)}
+                  {e.coupon_code ? ` · ${e.coupon_code} (−${formatPrice(e.discount_amount, false)})` : ""}
                 </p>
+                {!e.proof_url && e.status === "pending" && (
+                  <p className="mt-1 text-xs font-medium text-muted-foreground">Challan issued — awaiting payment proof</p>
+                )}
               </div>
               <Badge
                 variant={
