@@ -231,6 +231,9 @@ export type Database = {
           admin_message: string | null
           amount: number | null
           approved_by: string | null
+          challan_due_at: string | null
+          challan_issued_at: string | null
+          challan_no: string | null
           coupon_code: string | null
           coupon_id: string | null
           course_id: string
@@ -254,6 +257,9 @@ export type Database = {
           admin_message?: string | null
           amount?: number | null
           approved_by?: string | null
+          challan_due_at?: string | null
+          challan_issued_at?: string | null
+          challan_no?: string | null
           coupon_code?: string | null
           coupon_id?: string | null
           course_id: string
@@ -277,6 +283,9 @@ export type Database = {
           admin_message?: string | null
           amount?: number | null
           approved_by?: string | null
+          challan_due_at?: string | null
+          challan_issued_at?: string | null
+          challan_no?: string | null
           coupon_code?: string | null
           coupon_id?: string | null
           course_id?: string
