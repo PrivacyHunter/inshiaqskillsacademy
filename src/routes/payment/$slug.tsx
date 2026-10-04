@@ -1,16 +1,21 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useServerFn } from "@tanstack/react-start";
 import { useState } from "react";
 import { toast } from "sonner";
 import {
   BadgeCheck,
   Copy,
+  Download,
+  FileText,
   Hourglass,
   Loader2,
   ShieldCheck,
   Upload,
   XCircle,
 } from "lucide-react";
+import { generateChallan } from "@/lib/challan.functions";
+import { downloadChallanPdf } from "@/lib/challan-pdf";
 import { Layout } from "@/components/Layout";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -55,7 +60,8 @@ function PaymentPage() {
   const [file, setFile] = useState<File | null>(null);
   const [saving, setSaving] = useState(false);
   const [couponCode, setCouponCode] = useState("");
-  const [coupon, setCoupon] = useState<{ id: string; code: string; discount_type: string; discount_value: number } | null>(null);
+  const [issuing, setIssuing] = useState(false);
+  const generate = useServerFn(generateChallan);
 
   const { data: course, isLoading } = useQuery({
     queryKey: ["course", slug],
@@ -97,20 +103,48 @@ function PaymentPage() {
   });
 
   const active = methods?.find((m) => m.id === methodId) ?? methods?.[0] ?? null;
-  const originalAmount = Number(course?.price ?? 0);
-  const discountAmount = coupon ? Math.min(originalAmount, coupon.discount_type === "percentage" ? originalAmount * coupon.discount_value / 100 : coupon.discount_value) : 0;
-  const payableAmount = Math.max(0, originalAmount - discountAmount);
+  const originalAmount = Number(enrollment?.original_amount ?? course?.price ?? 0);
+  const discountAmount = Number(enrollment?.discount_amount ?? 0);
+  const payableAmount = Number(enrollment?.amount ?? originalAmount);
 
-  const applyCoupon = async () => {
-    const code = couponCode.trim().toUpperCase();
-    const { data } = await supabase.from("coupons").select("id,code,discount_type,discount_value,coupon_courses(course_id)").eq("code", code).eq("is_active", true).lte("starts_at", new Date().toISOString()).or(`expires_at.is.null,expires_at.gt.${new Date().toISOString()}`).maybeSingle();
-    const allowed = !data?.coupon_courses?.length || data.coupon_courses.some((item) => item.course_id === course?.id);
-    if (!data || !allowed) { setCoupon(null); toast.error("Coupon is invalid or not available for this course"); return; }
-    setCoupon(data); toast.success("Coupon applied");
+  const issueChallan = async () => {
+    if (!course) return;
+    setIssuing(true);
+    try {
+      const res = await generate({ data: { courseId: course.id, couponCode: couponCode.trim() || null } });
+      await qc.invalidateQueries({ queryKey: ["enrollment"] });
+      if (res.couponError) toast.error(res.couponError);
+      else toast.success(res.enrollment.coupon_code ? "Coupon applied to your challan" : "Fee challan generated");
+    } catch (e) {
+      toast.error(e instanceof Error ? e.message : "Could not generate challan");
+    } finally {
+      setIssuing(false);
+    }
+  };
+
+  const downloadVoucher = async () => {
+    if (!enrollment?.challan_no || !course || !user) return;
+    await downloadChallanPdf({
+      challanNo: enrollment.challan_no,
+      issuedAt: enrollment.challan_issued_at,
+      dueAt: enrollment.challan_due_at,
+      studentName: (user.user_metadata?.["full_name"] as string | undefined) ?? user.email ?? "Student",
+      studentEmail: user.email ?? "",
+      courseTitle: course.title,
+      original: originalAmount,
+      discount: discountAmount,
+      couponCode: enrollment.coupon_code,
+      payable: payableAmount,
+      methods: methods ?? [],
+    });
   };
 
   const submit = async () => {
     if (!user || !course) return;
+    if (!enrollment?.challan_no) {
+      toast.error("Please generate your fee challan first.");
+      return;
+    }
     if (!active) {
       toast.error("No payment method is available yet.");
       return;
@@ -137,31 +171,17 @@ function PaymentPage() {
         proofPath = path;
       }
 
-      const payload = {
-        user_id: user.id,
-        course_id: course.id,
-        status: "pending",
-        transaction_id: trx.trim(),
-        proof_url: proofPath,
-        payment_method_name: active.name,
-        amount: payableAmount,
-        original_amount: originalAmount,
-        discount_amount: discountAmount,
-        coupon_id: coupon?.id ?? null,
-        coupon_code: coupon?.code ?? null,
-        admin_message: note.trim() ? `Student note: ${note.trim()}` : null,
-      };
-
-      if (enrollment) {
-        const { error } = await supabase
-          .from("enrollments")
-          .update(payload)
-          .eq("id", enrollment.id);
-        if (error) throw error;
-      } else {
-        const { error } = await supabase.from("enrollments").insert(payload);
-        if (error) throw error;
-      }
+      const { error } = await supabase
+        .from("enrollments")
+        .update({
+          status: "pending",
+          transaction_id: trx.trim(),
+          proof_url: proofPath,
+          payment_method_name: active.name,
+          admin_message: note.trim() ? `Student note: ${note.trim()}` : null,
+        })
+        .eq("id", enrollment.id);
+      if (error) throw error;
 
       await qc.invalidateQueries({ queryKey: ["enrollment"] });
       toast.success("Payment submitted! Admin will review it shortly.");
@@ -336,9 +356,30 @@ function PaymentPage() {
               <div className="mt-5 space-y-4">
                 <div>
                   <Label htmlFor="coupon">Coupon code</Label>
-                  <div className="mt-1 flex gap-2"><Input id="coupon" value={couponCode} maxLength={40} onChange={(e) => setCouponCode(e.target.value.toUpperCase())} placeholder="Optional" /><Button type="button" variant="outline" onClick={() => void applyCoupon()}>Apply</Button></div>
-                  {coupon && <p className="mt-2 text-sm text-success">{coupon.code} applied — payable {formatPrice(payableAmount, false)}</p>}
+                  <div className="mt-1 flex gap-2"><Input id="coupon" value={couponCode} maxLength={40} onChange={(e) => setCouponCode(e.target.value.toUpperCase())} placeholder="Optional" /><Button type="button" variant="outline" disabled={issuing} onClick={() => void issueChallan()}>Apply</Button></div>
                 </div>
+
+                {enrollment?.challan_no ? (
+                  <div className="rounded-xl border-2 border-gold/60 bg-muted/40 p-4">
+                    <div className="flex items-center justify-between gap-2">
+                      <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">Fee Challan</p>
+                      <span className="font-mono text-sm font-bold text-foreground">{enrollment.challan_no}</span>
+                    </div>
+                    <dl className="mt-3 space-y-1 text-sm">
+                      <div className="flex justify-between"><dt>Course fee</dt><dd>{formatPrice(originalAmount, false)}</dd></div>
+                      <div className="flex justify-between text-success"><dt>Discount{enrollment.coupon_code ? ` (${enrollment.coupon_code})` : ""}</dt><dd>− {formatPrice(discountAmount, false) === "Free" ? "PKR 0" : formatPrice(discountAmount, false)}</dd></div>
+                      <div className="flex justify-between border-t border-border pt-1 font-semibold"><dt>Net payable</dt><dd>{formatPrice(payableAmount, false)}</dd></div>
+                      {enrollment.challan_due_at && <div className="flex justify-between text-xs text-muted-foreground"><dt>Due date</dt><dd>{new Date(enrollment.challan_due_at).toLocaleDateString()}</dd></div>}
+                    </dl>
+                    <Button type="button" variant="secondary" size="sm" className="mt-3 w-full" onClick={() => void downloadVoucher()}>
+                      <Download className="h-4 w-4" /> Download PDF voucher
+                    </Button>
+                  </div>
+                ) : (
+                  <Button type="button" className="w-full" disabled={issuing} onClick={() => void issueChallan()}>
+                    {issuing && <Loader2 className="h-4 w-4 animate-spin" />} <FileText className="h-4 w-4" /> Generate fee challan
+                  </Button>
+                )}
                 <div>
                   <Label htmlFor="trx">Transaction ID / TID</Label>
                   <Input
