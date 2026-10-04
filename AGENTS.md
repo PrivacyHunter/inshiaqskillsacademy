@@ -12,3 +12,5 @@
 - Keep ASI Course Institute brand identity in `src/lib/site.ts` and use its uploaded logo pointers across public pages; this keeps renaming and imagery consistent.
 - Define ASI royal navy, blue, gold, and surface colors as semantic tokens in `src/styles.css`; this keeps site-wide theming coherent.
 - Keep study-path generation behind an authenticated server function and match recommendations against published courses server-side; this prevents leaked credentials and invented course links.
+- Price fee challans server-side in `src/lib/challan.functions.ts` and number them with a DB trigger; the client never decides amounts or challan IDs.
+- Serve brand images from `public/brand` via `BRAND` in `src/lib/site.ts`; Lovable-only asset URLs break on external hosts like Vercel.
