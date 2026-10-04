@@ -233,7 +233,7 @@ function PaymentPage() {
   }
 
   const approved = enrollment?.status === "approved";
-  const pending = enrollment?.status === "pending";
+  const pending = enrollment?.status === "pending" && !!enrollment?.proof_url;
   const rejected = enrollment?.status === "rejected";
 
   return (
