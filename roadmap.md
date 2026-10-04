@@ -4,8 +4,8 @@
 - [x] Add an AI-powered course study path from student goals and preferred topics.
 - [x] Align auth, live sessions, profile and admin visuals with ASI navy, blue and gold.
 - [x] Fix logo not showing on Vercel/external hosts (serve from /public/brand).
-- [ ] Phase 1: auto challan generator + PDF voucher + coupon integration.
-- [ ] Challan-based payment submission + admin approval by challan number.
+- [x] Phase 1: auto challan generator + PDF voucher + coupon integration.
+- [x] Challan-based payment submission + admin approval by challan number.
 - [ ] Admin: real courses, prices, lecture links, free course content.
 - [ ] Admin Excel/CSV export (payments, students, audit logs) + monthly revenue report.
 - [ ] Watermark player for Drive/video lectures.
