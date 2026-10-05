@@ -9,3 +9,5 @@
 - [ ] Admin: real courses, prices, lecture links, free course content.
 - [ ] Admin Excel/CSV export (payments, students, audit logs) + monthly revenue report.
 - [ ] Watermark player for Drive/video lectures.
+- [x] Phase 2: watermark player, download protection, modules, sequential unlock, notes, resume.
+- [ ] Admin panel pass (deferred by user): module field, real courses/prices/links, free content, CSV/Excel + revenue report.

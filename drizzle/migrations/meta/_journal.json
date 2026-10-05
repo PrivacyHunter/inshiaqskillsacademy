@@ -8,6 +8,13 @@
       "when": 1791112065932,
       "tag": "0000_challan_system",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1791176284075,
+      "tag": "0001_phase2_curriculum",
+      "breakpoints": true
     }
   ]
 }
