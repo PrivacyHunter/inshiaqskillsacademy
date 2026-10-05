@@ -262,7 +262,7 @@ function CourseDetail() {
             <div className="min-w-[200px] text-sm text-muted-foreground">
               {doneCount}/{lectures.length} completed
               <div className="mt-1 h-2 overflow-hidden rounded-full bg-muted">
-                <div className="h-full bg-gradient-gold" style={{ width: `${(doneCount / lectures.length) * 100}%` }} />
+                <div className="h-full bg-gold" style={{ width: `${(doneCount / lectures.length) * 100}%` }} />
               </div>
             </div>
           )}
