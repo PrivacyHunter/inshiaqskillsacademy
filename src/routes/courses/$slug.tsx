@@ -311,7 +311,7 @@ function CourseDetail() {
                             </Button>
                           ) : (
                             <Button size="sm" variant="outline" disabled>
-                              <Lock className="h-4 w-4" /> Locked
+                              <Lock className="h-4 w-4" /> {unlocked ? "Video coming soon" : "Locked"}
                             </Button>
                           )}
                           {unlocked && user && (
