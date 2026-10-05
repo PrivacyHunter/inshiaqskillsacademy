@@ -320,6 +320,51 @@ export type Database = {
           },
         ]
       }
+      lecture_notes: {
+        Row: {
+          body: string
+          course_id: string
+          created_at: string
+          id: string
+          lecture_id: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          body?: string
+          course_id: string
+          created_at?: string
+          id?: string
+          lecture_id: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          body?: string
+          course_id?: string
+          created_at?: string
+          id?: string
+          lecture_id?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "lecture_notes_course_id_fkey"
+            columns: ["course_id"]
+            isOneToOne: false
+            referencedRelation: "courses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "lecture_notes_lecture_id_fkey"
+            columns: ["lecture_id"]
+            isOneToOne: false
+            referencedRelation: "lectures"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       lecture_progress: {
         Row: {
           completed_at: string
@@ -371,6 +416,7 @@ export type Database = {
           duration: string | null
           id: string
           is_preview: boolean
+          module_title: string | null
           preview_image_url: string | null
           resource_url: string | null
           sort_order: number
@@ -386,6 +432,7 @@ export type Database = {
           duration?: string | null
           id?: string
           is_preview?: boolean
+          module_title?: string | null
           preview_image_url?: string | null
           resource_url?: string | null
           sort_order?: number
@@ -401,6 +448,7 @@ export type Database = {
           duration?: string | null
           id?: string
           is_preview?: boolean
+          module_title?: string | null
           preview_image_url?: string | null
           resource_url?: string | null
           sort_order?: number
