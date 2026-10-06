@@ -145,6 +145,13 @@ function PaymentPage() {
       toast.error("Please generate your fee challan first.");
       return;
     }
+    if (payableAmount === 0) {
+      const { error } = await supabase.from("enrollments").update({ status: "pending", payment_method_name: "Free", transaction_id: "FREE" }).eq("id", enrollment.id);
+      if (error) { toast.error(error.message); return; }
+      toast.success("Free enrollment confirmed");
+      void navigate({ to: "/courses/$slug", params: { slug: course.slug } });
+      return;
+    }
     if (!active) {
       toast.error("No payment method is available yet.");
       return;

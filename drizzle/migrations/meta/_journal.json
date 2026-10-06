@@ -22,6 +22,13 @@
       "when": 1791264347393,
       "tag": "0002_enrollments_profiles_fk",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1791265086962,
+      "tag": "0003_quiz_certificates_coupon_limits",
+      "breakpoints": true
     }
   ]
 }

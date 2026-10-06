@@ -21,6 +21,7 @@ import { Route as AdminIndexRouteImport } from './routes/admin/index'
 import { Route as CoursesIndexRouteImport } from './routes/courses/index'
 import { Route as CoursesSlugRouteImport } from './routes/courses/$slug'
 import { Route as PaymentSlugRouteImport } from './routes/payment/$slug'
+import { Route as QuizSlugRouteImport } from './routes/quiz/$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -82,6 +83,11 @@ const PaymentSlugRoute = PaymentSlugRouteImport.update({
   path: '/payment/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const QuizSlugRoute = QuizSlugRouteImport.update({
+  id: '/quiz/$slug',
+  path: '/quiz/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -94,6 +100,7 @@ export interface FileRoutesByFullPath {
   '/reset-password': typeof ResetPasswordRoute
   '/courses/$slug': typeof CoursesSlugRoute
   '/payment/$slug': typeof PaymentSlugRoute
+  '/quiz/$slug': typeof QuizSlugRoute
   '/admin/': typeof AdminIndexRoute
   '/courses/': typeof CoursesIndexRoute
 }
@@ -108,6 +115,7 @@ export interface FileRoutesByTo {
   '/reset-password': typeof ResetPasswordRoute
   '/courses/$slug': typeof CoursesSlugRoute
   '/payment/$slug': typeof PaymentSlugRoute
+  '/quiz/$slug': typeof QuizSlugRoute
   '/admin': typeof AdminIndexRoute
   '/courses': typeof CoursesIndexRoute
 }
@@ -123,6 +131,7 @@ export interface FileRoutesById {
   '/reset-password': typeof ResetPasswordRoute
   '/courses/$slug': typeof CoursesSlugRoute
   '/payment/$slug': typeof PaymentSlugRoute
+  '/quiz/$slug': typeof QuizSlugRoute
   '/admin/': typeof AdminIndexRoute
   '/courses/': typeof CoursesIndexRoute
 }
@@ -139,6 +148,7 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/courses/$slug'
     | '/payment/$slug'
+    | '/quiz/$slug'
     | '/admin/'
     | '/courses/'
   fileRoutesByTo: FileRoutesByTo
@@ -153,6 +163,7 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/courses/$slug'
     | '/payment/$slug'
+    | '/quiz/$slug'
     | '/admin'
     | '/courses'
   id:
@@ -167,6 +178,7 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/courses/$slug'
     | '/payment/$slug'
+    | '/quiz/$slug'
     | '/admin/'
     | '/courses/'
   fileRoutesById: FileRoutesById
@@ -182,6 +194,7 @@ export interface RootRouteChildren {
   ResetPasswordRoute: typeof ResetPasswordRoute
   CoursesSlugRoute: typeof CoursesSlugRoute
   PaymentSlugRoute: typeof PaymentSlugRoute
+  QuizSlugRoute: typeof QuizSlugRoute
   AdminIndexRoute: typeof AdminIndexRoute
   CoursesIndexRoute: typeof CoursesIndexRoute
 }
@@ -272,6 +285,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PaymentSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/quiz/$slug': {
+      id: '/quiz/$slug'
+      path: '/quiz/$slug'
+      fullPath: '/quiz/$slug'
+      preLoaderRoute: typeof QuizSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -286,6 +306,7 @@ const rootRouteChildren: RootRouteChildren = {
   ResetPasswordRoute: ResetPasswordRoute,
   CoursesSlugRoute: CoursesSlugRoute,
   PaymentSlugRoute: PaymentSlugRoute,
+  QuizSlugRoute: QuizSlugRoute,
   AdminIndexRoute: AdminIndexRoute,
   CoursesIndexRoute: CoursesIndexRoute,
 }

@@ -50,6 +50,81 @@ export type Database = {
         }
         Relationships: []
       }
+      certificate_requests: {
+        Row: {
+          address: string
+          admin_message: string | null
+          amount: number
+          certificate_no: string | null
+          city: string
+          course_id: string
+          created_at: string
+          full_name: string
+          id: string
+          payment_method_name: string | null
+          phone: string
+          proof_url: string | null
+          score_percent: number | null
+          status: string
+          transaction_id: string | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          address: string
+          admin_message?: string | null
+          amount?: number
+          certificate_no?: string | null
+          city: string
+          course_id: string
+          created_at?: string
+          full_name: string
+          id?: string
+          payment_method_name?: string | null
+          phone: string
+          proof_url?: string | null
+          score_percent?: number | null
+          status?: string
+          transaction_id?: string | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          address?: string
+          admin_message?: string | null
+          amount?: number
+          certificate_no?: string | null
+          city?: string
+          course_id?: string
+          created_at?: string
+          full_name?: string
+          id?: string
+          payment_method_name?: string | null
+          phone?: string
+          proof_url?: string | null
+          score_percent?: number | null
+          status?: string
+          transaction_id?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "certificate_requests_course_id_fkey"
+            columns: ["course_id"]
+            isOneToOne: false
+            referencedRelation: "courses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "certificate_requests_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       contact_messages: {
         Row: {
           created_at: string
@@ -124,6 +199,7 @@ export type Database = {
           id: string
           is_active: boolean
           max_uses: number | null
+          per_user_limit: number
           starts_at: string
           updated_at: string
           used_count: number
@@ -138,6 +214,7 @@ export type Database = {
           id?: string
           is_active?: boolean
           max_uses?: number | null
+          per_user_limit?: number
           starts_at?: string
           updated_at?: string
           used_count?: number
@@ -152,6 +229,7 @@ export type Database = {
           id?: string
           is_active?: boolean
           max_uses?: number | null
+          per_user_limit?: number
           starts_at?: string
           updated_at?: string
           used_count?: number
@@ -641,6 +719,92 @@ export type Database = {
           whatsapp?: string | null
         }
         Relationships: []
+      }
+      quiz_attempts: {
+        Row: {
+          correct_count: number
+          course_id: string
+          created_at: string
+          id: string
+          passed: boolean
+          score_percent: number
+          total_count: number
+          user_id: string
+        }
+        Insert: {
+          correct_count: number
+          course_id: string
+          created_at?: string
+          id?: string
+          passed: boolean
+          score_percent: number
+          total_count: number
+          user_id: string
+        }
+        Update: {
+          correct_count?: number
+          course_id?: string
+          created_at?: string
+          id?: string
+          passed?: boolean
+          score_percent?: number
+          total_count?: number
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "quiz_attempts_course_id_fkey"
+            columns: ["course_id"]
+            isOneToOne: false
+            referencedRelation: "courses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "quiz_attempts_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      quiz_questions: {
+        Row: {
+          correct_index: number
+          course_id: string
+          created_at: string
+          id: string
+          options: Json
+          question: string
+          sort_order: number
+        }
+        Insert: {
+          correct_index: number
+          course_id: string
+          created_at?: string
+          id?: string
+          options: Json
+          question: string
+          sort_order?: number
+        }
+        Update: {
+          correct_index?: number
+          course_id?: string
+          created_at?: string
+          id?: string
+          options?: Json
+          question?: string
+          sort_order?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "quiz_questions_course_id_fkey"
+            columns: ["course_id"]
+            isOneToOne: false
+            referencedRelation: "courses"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       site_settings: {
         Row: {

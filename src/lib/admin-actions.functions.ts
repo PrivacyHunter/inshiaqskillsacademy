@@ -17,7 +17,7 @@ export const decideEnrollment = createServerFn({ method: "POST" })
     const now = new Date();
     const { data: enrollment, error: readError } = await context.supabase
       .from("enrollments")
-      .select("id,course_id,user_id,courses(access_duration_days)")
+      .select("id,course_id,user_id,status,coupon_id,courses(access_duration_days)")
       .eq("id", data.enrollmentId)
       .single();
     if (readError || !enrollment) throw new Error("Enrollment not found");
@@ -40,6 +40,10 @@ export const decideEnrollment = createServerFn({ method: "POST" })
       })
       .eq("id", data.enrollmentId);
     if (error) throw new Error(error.message);
+    if (enrollment.coupon_id && enrollment.status !== "approved" && data.status === "approved") {
+      const { data: c } = await context.supabase.from("coupons").select("used_count").eq("id", enrollment.coupon_id).maybeSingle();
+      if (c) await context.supabase.from("coupons").update({ used_count: c.used_count + 1 }).eq("id", enrollment.coupon_id);
+    }
     return { ok: true, expiry };
   });
 
