@@ -19,7 +19,6 @@ export const generateChallan = createServerFn({ method: "POST" })
       .eq("id", data.courseId)
       .maybeSingle();
     if (cErr || !course || !course.published) throw new Error("Course not found");
-    if (course.is_free) throw new Error("This course is free — no challan needed.");
 
     const { data: existing } = await supabase
       .from("enrollments")
@@ -29,16 +28,16 @@ export const generateChallan = createServerFn({ method: "POST" })
       .maybeSingle();
     if (existing && existing.status === "approved") return { enrollment: existing, couponError: null };
 
-    const original = Number(course.price);
+    const original = course.is_free ? 0 : Number(course.price);
     let discount = 0;
     let coupon: { id: string; code: string } | null = null;
     let couponError: string | null = null;
 
-    if (data.couponCode) {
+    if (data.couponCode && original > 0) {
       const now = new Date().toISOString();
       const { data: c } = await supabase
         .from("coupons")
-        .select("id,code,discount_type,discount_value,max_uses,used_count,coupon_courses(course_id)")
+        .select("id,code,discount_type,discount_value,max_uses,used_count,per_user_limit,coupon_courses(course_id)")
         .eq("code", data.couponCode)
         .eq("is_active", true)
         .lte("starts_at", now)
@@ -46,12 +45,26 @@ export const generateChallan = createServerFn({ method: "POST" })
         .maybeSingle();
       const eligible = c && (!c.coupon_courses?.length || c.coupon_courses.some((x) => x.course_id === course.id));
       const hasUses = c && (c.max_uses == null || c.used_count < c.max_uses);
-      if (c && eligible && hasUses) {
+      let underUserLimit = true;
+      if (c) {
+        const { count } = await supabase
+          .from("enrollments")
+          .select("id", { count: "exact", head: true })
+          .eq("user_id", userId)
+          .eq("coupon_id", c.id)
+          .neq("course_id", course.id);
+        underUserLimit = (count ?? 0) < c.per_user_limit;
+      }
+      if (c && eligible && hasUses && underUserLimit) {
         const v = Number(c.discount_value);
         discount = Math.min(original, c.discount_type === "percentage" ? Math.round((original * v) / 100) : v);
         coupon = { id: c.id, code: c.code };
       } else {
-        couponError = "Coupon is invalid, expired or not available for this course.";
+        couponError = c && eligible && !underUserLimit
+          ? "You have already used this coupon the maximum number of times."
+          : c && eligible && !hasUses
+            ? "This coupon has reached its usage limit."
+            : "Coupon is invalid, expired or not available for this course.";
       }
     }
 
