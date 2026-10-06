@@ -21,3 +21,6 @@ export const BRAND = {
   logo: { url: "/brand/asi-logo.png" },
   emblem: { url: "/brand/asi-emblem.png" },
 };
+
+/** Certificate fee (PKR) incl. home delivery — DB trigger enforces the same value. */
+export const CERTIFICATE_FEE = 1500;

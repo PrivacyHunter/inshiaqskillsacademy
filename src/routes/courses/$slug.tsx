@@ -219,10 +219,10 @@ function CourseDetail() {
             ) : null}
 
             <div className="mt-5">
-              {course.is_free ? (
+              {course.is_free && !enrollment ? (
                 user ? (
-                  <Button className="w-full" disabled>
-                    Free — scroll to lectures
+                  <Button className="w-full" onClick={() => void navigate({ to: "/payment/$slug", params: { slug: course.slug } })}>
+                    Enroll free — get challan
                   </Button>
                 ) : (
                   <Button
@@ -267,6 +267,15 @@ function CourseDetail() {
             </div>
           )}
         </div>
+        {user && hasAccess && !!lectures?.length && doneCount === lectures.length && (
+          <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border-2 border-gold/60 bg-card p-5 shadow-lift">
+            <div>
+              <p className="font-display text-lg">Course completed — take the final quiz</p>
+              <p className="text-sm text-muted-foreground">Score 70% or more to apply for your ASI certificate.</p>
+            </div>
+            <Button asChild><Link to="/quiz/$slug" params={{ slug: course.slug }}>Start quiz</Link></Button>
+          </div>
+        )}
         {!lectures?.length ? (
           <p className="mt-4 rounded-xl border border-dashed border-border p-8 text-center text-sm text-muted-foreground">
             {hasAccess
