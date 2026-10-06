@@ -1,0 +1,142 @@
+import { useState } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { toast } from "sonner";
+import { ExternalLink, Plus, Trash2 } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Badge } from "@/components/ui/badge";
+import { supabase } from "@/integrations/supabase/client";
+import { useRealtimeQueries } from "@/hooks/useRealtimeQueries";
+import { formatPrice } from "@/lib/site";
+
+const selectCls = "h-9 rounded-md border border-input bg-background px-3 text-sm";
+
+export function QuizTab() {
+  const qc = useQueryClient();
+  const [courseId, setCourseId] = useState("");
+  const [question, setQuestion] = useState("");
+  const [options, setOptions] = useState(["", "", "", ""]);
+  const [correct, setCorrect] = useState(0);
+
+  const { data: courses } = useQuery({
+    queryKey: ["admin-course-list"],
+    queryFn: async () => (await supabase.from("courses").select("id,title").order("sort_order")).data ?? [],
+  });
+  const { data: questions } = useQuery({
+    enabled: !!courseId,
+    queryKey: ["admin-quiz", courseId],
+    queryFn: async () => (await supabase.from("quiz_questions").select("*").eq("course_id", courseId).order("sort_order")).data ?? [],
+  });
+
+  const add = async () => {
+    const opts = options.map((o) => o.trim()).filter(Boolean);
+    if (!courseId || question.trim().length < 3 || opts.length < 2 || !options[correct]?.trim()) {
+      toast.error("Select course, write question, at least 2 options and mark the correct one."); return;
+    }
+    const cleanCorrect = opts.indexOf(options[correct]!.trim());
+    const { error } = await supabase.from("quiz_questions").insert({
+      course_id: courseId, question: question.trim(), options: opts, correct_index: cleanCorrect, sort_order: questions?.length ?? 0,
+    });
+    if (error) { toast.error(error.message); return; }
+    setQuestion(""); setOptions(["", "", "", ""]); setCorrect(0);
+    toast.success("Question added");
+    await qc.invalidateQueries({ queryKey: ["admin-quiz", courseId] });
+  };
+
+  const remove = async (id: string) => {
+    const { error } = await supabase.from("quiz_questions").delete().eq("id", id);
+    if (error) toast.error(error.message);
+    await qc.invalidateQueries({ queryKey: ["admin-quiz", courseId] });
+  };
+
+  return (
+    <div className="space-y-5">
+      <div className="space-y-3 rounded-xl border border-border bg-card p-5">
+        <select className={`${selectCls} w-full`} value={courseId} onChange={(e) => setCourseId(e.target.value)}>
+          <option value="">Select course…</option>
+          {courses?.map((c) => <option key={c.id} value={c.id}>{c.title}</option>)}
+        </select>
+        <Textarea rows={2} maxLength={1000} placeholder="Question" value={question} onChange={(e) => setQuestion(e.target.value)} />
+        <div className="grid gap-2 sm:grid-cols-2">
+          {options.map((o, i) => (
+            <label key={i} className="flex items-center gap-2 text-sm">
+              <input type="radio" name="correct" checked={correct === i} onChange={() => setCorrect(i)} aria-label={`Option ${i + 1} is correct`} />
+              <Input maxLength={300} placeholder={`Option ${i + 1}`} value={o} onChange={(e) => setOptions(options.map((x, j) => (j === i ? e.target.value : x)))} />
+            </label>
+          ))}
+        </div>
+        <p className="text-xs text-muted-foreground">Select the circle next to the correct answer. Students need 70% to pass.</p>
+        <Button onClick={() => void add()}><Plus className="h-4 w-4" /> Add question</Button>
+      </div>
+      {courseId && (
+        <div className="space-y-3">
+          {!questions?.length && <p className="text-sm text-muted-foreground">No questions for this course yet.</p>}
+          {questions?.map((q, i) => (
+            <div key={q.id} className="rounded-xl border border-border bg-card p-4">
+              <div className="flex items-start justify-between gap-3">
+                <p className="font-medium">Q{i + 1}. {q.question}</p>
+                <Button size="sm" variant="ghost" onClick={() => void remove(q.id)} aria-label="Delete question"><Trash2 className="h-4 w-4" /></Button>
+              </div>
+              <ul className="mt-2 space-y-1 text-sm">
+                {((q.options as string[]) ?? []).map((o, oi) => (
+                  <li key={oi} className={oi === q.correct_index ? "font-semibold text-success" : "text-muted-foreground"}>{oi === q.correct_index ? "✓ " : "• "}{o}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+export function CertificatesTab() {
+  const qc = useQueryClient();
+  const [msg, setMsg] = useState<Record<string, string>>({});
+  const { data } = useQuery({
+    queryKey: ["admin-certificates"],
+    queryFn: async () =>
+      (await supabase.from("certificate_requests").select("*, courses(title), profiles:user_id(email)").order("created_at", { ascending: false })).data ?? [],
+  });
+  useRealtimeQueries(["certificate_requests"], [["admin-certificates"]]);
+
+  const openProof = async (path: string) => {
+    const { data: signed } = await supabase.storage.from("payment-proofs").createSignedUrl(path, 300);
+    if (signed) window.open(signed.signedUrl, "_blank"); else toast.error("Could not open proof");
+  };
+  const setStatus = async (id: string, status: "approved" | "rejected" | "delivered") => {
+    const { error } = await supabase.from("certificate_requests").update({ status, admin_message: msg[id]?.trim() || null }).eq("id", id);
+    if (error) { toast.error(error.message); return; }
+    toast.success(`Marked ${status}`);
+    await qc.invalidateQueries({ queryKey: ["admin-certificates"] });
+  };
+
+  return (
+    <div className="space-y-4">
+      {!data?.length && <p className="rounded-xl border border-dashed border-border p-8 text-center text-sm text-muted-foreground">No certificate requests yet.</p>}
+      {data?.map((r) => (
+        <div key={r.id} className="rounded-2xl border border-border bg-card p-5 shadow-soft">
+          <div className="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <h3 className="font-display text-lg">{r.full_name} — {r.courses?.title}</h3>
+              <p className="text-sm text-muted-foreground">{(r.profiles as { email?: string } | null)?.email} · {r.phone} · Score {r.score_percent ?? "—"}%</p>
+              <p className="mt-1 text-sm">{r.address}, {r.city}</p>
+              <p className="mt-1 text-sm">{formatPrice(r.amount, false)} · {r.payment_method_name ?? "—"} · TRX <span className="font-mono">{r.transaction_id ?? "—"}</span></p>
+              {r.certificate_no && <p className="mt-1 font-mono text-sm font-semibold">{r.certificate_no}</p>}
+            </div>
+            <Badge variant={r.status === "rejected" ? "destructive" : r.status === "pending" ? "secondary" : "default"}>{r.status}</Badge>
+          </div>
+          <Textarea className="mt-3" rows={2} maxLength={500} placeholder="Message for student (optional), e.g. courier tracking number"
+            value={msg[r.id] ?? ""} onChange={(e) => setMsg((m) => ({ ...m, [r.id]: e.target.value }))} />
+          <div className="mt-3 flex flex-wrap gap-2">
+            {r.proof_url && <Button size="sm" variant="outline" onClick={() => void openProof(r.proof_url!)}><ExternalLink className="h-4 w-4" /> View proof</Button>}
+            <Button size="sm" onClick={() => void setStatus(r.id, "approved")}>Approve payment</Button>
+            <Button size="sm" variant="secondary" onClick={() => void setStatus(r.id, "delivered")}>Mark delivered</Button>
+            <Button size="sm" variant="destructive" onClick={() => void setStatus(r.id, "rejected")}>Reject</Button>
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
