@@ -44,6 +44,8 @@ import { decideEnrollment, listAdminStudents } from "@/lib/admin-actions.functio
 import { listAdmins, addAdmin, removeAdmin } from "@/lib/admins.functions";
 import { setUserPassword, setUserSuspension, deleteUserAccount } from "@/lib/user-admin.functions";
 import { useRealtimeQueries } from "@/hooks/useRealtimeQueries";
+import { Award, ListChecks } from "lucide-react";
+import { QuizTab, CertificatesTab } from "@/components/admin/QuizCertificateTabs";
 import { SITE, formatPrice, statusLabel } from "@/lib/site";
 import { BRAND as __B_emblem } from "@/lib/site";
 const emblem = __B_emblem.emblem;
@@ -152,6 +154,8 @@ function AdminPage() {
               <Mail className="h-4 w-4" /> Messages
             </TabsTrigger>
             <TabsTrigger value="coupons"><TicketPercent className="h-4 w-4" /> Coupons</TabsTrigger>
+            <TabsTrigger value="quiz"><ListChecks className="h-4 w-4" /> Quiz</TabsTrigger>
+            <TabsTrigger value="certificates"><Award className="h-4 w-4" /> Certificates</TabsTrigger>
             <TabsTrigger value="students"><UserRoundSearch className="h-4 w-4" /> Students</TabsTrigger>
             <TabsTrigger value="audit"><Activity className="h-4 w-4" /> Audit log</TabsTrigger>
             <TabsTrigger value="admins"><ShieldCheck className="h-4 w-4" /> Admins</TabsTrigger>
@@ -176,6 +180,8 @@ function AdminPage() {
             <MessagesTab />
           </TabsContent>
           <TabsContent value="coupons" className="mt-6"><CouponsTab /></TabsContent>
+          <TabsContent value="quiz" className="mt-6"><QuizTab /></TabsContent>
+          <TabsContent value="certificates" className="mt-6"><CertificatesTab /></TabsContent>
           <TabsContent value="students" className="mt-6"><StudentsTab /></TabsContent>
           <TabsContent value="audit" className="mt-6"><AuditTab /></TabsContent>
           <TabsContent value="admins" className="mt-6"><AdminsTab /></TabsContent>
@@ -1364,6 +1370,8 @@ function CouponsTab() {
   const [type, setType] = useState<"percentage" | "fixed">("percentage");
   const [value, setValue] = useState("");
   const [expiresAt, setExpiresAt] = useState("");
+  const [maxUses, setMaxUses] = useState("");
+  const [perUser, setPerUser] = useState("1");
   const { user } = useAuth();
   const { data } = useQuery({
     queryKey: ["admin-coupons"],
@@ -1383,25 +1391,29 @@ function CouponsTab() {
       discount_type: type,
       discount_value: discount,
       expires_at: expiresAt ? new Date(expiresAt).toISOString() : null,
+      max_uses: maxUses ? Math.max(1, Math.floor(Number(maxUses))) : null,
+      per_user_limit: Math.max(1, Math.floor(Number(perUser) || 1)),
       created_by: user?.id ?? null,
     });
     if (error) toast.error(error.message);
     else {
-      setCode(""); setValue(""); setExpiresAt("");
+      setCode(""); setValue(""); setExpiresAt(""); setMaxUses(""); setPerUser("1");
       toast.success("Coupon created");
       await qc.invalidateQueries({ queryKey: ["admin-coupons"] });
     }
   };
 
   return <div className="space-y-5">
-    <div className="grid gap-3 rounded-xl border border-border bg-card p-5 md:grid-cols-5">
+    <div className="grid gap-3 rounded-xl border border-border bg-card p-5 md:grid-cols-4">
       <Input value={code} onChange={(e) => setCode(e.target.value)} placeholder="COURSE20" />
       <select className="h-9 rounded-md border border-input bg-background px-3 text-sm" value={type} onChange={(e) => setType(e.target.value as "percentage" | "fixed")}><option value="percentage">Percentage</option><option value="fixed">Fixed PKR</option></select>
       <Input type="number" min="1" value={value} onChange={(e) => setValue(e.target.value)} placeholder="Discount" />
-      <Input type="datetime-local" value={expiresAt} onChange={(e) => setExpiresAt(e.target.value)} />
-      <Button onClick={() => void add()}><Plus className="h-4 w-4" /> Create</Button>
+      <Input type="datetime-local" value={expiresAt} onChange={(e) => setExpiresAt(e.target.value)} title="Expiry date (optional)" />
+      <div><Label className="text-xs">Total people who can use (blank = unlimited)</Label><Input type="number" min="1" value={maxUses} onChange={(e) => setMaxUses(e.target.value)} placeholder="e.g. 50" /></div>
+      <div><Label className="text-xs">Uses per person</Label><Input type="number" min="1" value={perUser} onChange={(e) => setPerUser(e.target.value)} /></div>
+      <Button className="self-end" onClick={() => void add()}><Plus className="h-4 w-4" /> Create</Button>
     </div>
-    <div className="grid gap-3 md:grid-cols-2">{data?.map((coupon) => <div key={coupon.id} className="rounded-xl border border-border bg-card p-4"><div className="flex items-center justify-between"><strong className="font-mono">{coupon.code}</strong><Switch checked={coupon.is_active} onCheckedChange={async (is_active) => { await supabase.from("coupons").update({ is_active }).eq("id", coupon.id); await qc.invalidateQueries({ queryKey: ["admin-coupons"] }); }} /></div><p className="mt-1 text-sm text-muted-foreground">{coupon.discount_type === "percentage" ? `${coupon.discount_value}% off` : `PKR ${coupon.discount_value} off`} · {coupon.expires_at ? `expires ${new Date(coupon.expires_at).toLocaleString()}` : "no expiry"}</p></div>)}</div>
+    <div className="grid gap-3 md:grid-cols-2">{data?.map((coupon) => <div key={coupon.id} className="rounded-xl border border-border bg-card p-4"><div className="flex items-center justify-between"><strong className="font-mono">{coupon.code}</strong><Switch checked={coupon.is_active} onCheckedChange={async (is_active) => { await supabase.from("coupons").update({ is_active }).eq("id", coupon.id); await qc.invalidateQueries({ queryKey: ["admin-coupons"] }); }} /></div><p className="mt-1 text-sm text-muted-foreground">{coupon.discount_type === "percentage" ? `${coupon.discount_value}% off` : `PKR ${coupon.discount_value} off`} · {coupon.expires_at ? `expires ${new Date(coupon.expires_at).toLocaleString()}` : "no expiry"} · used {coupon.used_count}/{coupon.max_uses ?? "∞"} · {coupon.per_user_limit}x per person</p></div>)}</div>
   </div>;
 }
 
