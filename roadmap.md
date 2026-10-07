@@ -11,3 +11,5 @@
 - [ ] Watermark player for Drive/video lectures.
 - [x] Phase 2: watermark player, download protection, modules, sequential unlock, notes, resume.
 - [ ] Admin panel pass (deferred by user): module field, real courses/prices/links, free content, CSV/Excel + revenue report.
+- [x] Coupon total + per-person limits; free courses also issue a challan.
+- [x] Final quiz (70% pass) after all lectures + certificate request (PKR 1500, home delivery) with admin Quiz/Certificates tabs.
