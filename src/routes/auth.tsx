@@ -99,9 +99,15 @@ function AuthPage() {
       toast.error(error.message);
       return;
     }
+    if (data.user && (data.user.identities?.length ?? 0) === 0) {
+      // Email already registered (e.g. via Google) — no verification email is sent in this case.
+      toast.error("This email already has an account. Please log in, use Continue with Google, or reset your password.");
+      setTab("login");
+      return;
+    }
     if (!data.session) {
       setSent(true);
-      toast.success("Account created — check your email to verify it.");
+      toast.success("Account created — check your email (and Spam folder) to verify it.");
     } else {
       toast.success("Account created!");
     }
