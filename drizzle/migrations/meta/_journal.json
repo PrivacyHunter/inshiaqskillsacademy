@@ -29,6 +29,13 @@
       "when": 1791265086962,
       "tag": "0003_quiz_certificates_coupon_limits",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1791465777200,
+      "tag": "0004_ad_views",
+      "breakpoints": true
     }
   ]
 }
