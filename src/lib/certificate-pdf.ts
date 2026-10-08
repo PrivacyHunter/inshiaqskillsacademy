@@ -1,0 +1,48 @@
+import { SITE, BRAND } from "@/lib/site";
+
+async function loadImage(url: string) {
+  const blob = await (await fetch(url)).blob();
+  return new Promise<string>((res) => {
+    const r = new FileReader();
+    r.onload = () => res(r.result as string);
+    r.readAsDataURL(blob);
+  });
+}
+
+/** Landscape free e-certificate with a large faded ASI logo watermark. */
+export async function downloadFreeCertificate(c: { name: string; course: string; score: number; certNo: string; date: string }) {
+  const { jsPDF } = await import("jspdf");
+  const doc = new jsPDF({ unit: "mm", format: "a4", orientation: "landscape" });
+  // PDF needs literal RGB; mirrors ASI navy / gold brand tokens.
+  const navy: [number, number, number] = [6, 31, 70];
+  const gold: [number, number, number] = [224, 182, 70];
+  doc.setFillColor(255, 253, 247).rect(0, 0, 297, 210, "F");
+  doc.setDrawColor(...navy).setLineWidth(3).rect(8, 8, 281, 194);
+  doc.setDrawColor(...gold).setLineWidth(1).rect(13, 13, 271, 184);
+
+  try {
+    const logo = await loadImage(BRAND.emblem.url);
+    const anyDoc = doc as any;
+    anyDoc.saveGraphicsState();
+    anyDoc.setGState(new anyDoc.GState({ opacity: 0.08 }));
+    doc.addImage(logo, "PNG", 88, 45, 120, 120);
+    anyDoc.restoreGraphicsState();
+    doc.addImage(logo, "PNG", 136, 18, 25, 24);
+  } catch { /* logo optional */ }
+
+  doc.setTextColor(...navy).setFont("helvetica", "bold").setFontSize(16).text(SITE.name.toUpperCase(), 148.5, 52, { align: "center" });
+  doc.setTextColor(...gold).setFontSize(30).text("Certificate of Completion", 148.5, 72, { align: "center" });
+  doc.setTextColor(60, 60, 60).setFont("helvetica", "normal").setFontSize(13).text("This certifies that", 148.5, 90, { align: "center" });
+  doc.setTextColor(...navy).setFont("helvetica", "bold").setFontSize(28).text(c.name, 148.5, 108, { align: "center" });
+  doc.setDrawColor(...gold).setLineWidth(0.6).line(78, 112, 219, 112);
+  doc.setTextColor(60, 60, 60).setFont("helvetica", "normal").setFontSize(13)
+    .text("has successfully completed the course", 148.5, 124, { align: "center" });
+  doc.setTextColor(...navy).setFont("helvetica", "bold").setFontSize(18).text(c.course, 148.5, 137, { align: "center" });
+  doc.setTextColor(60, 60, 60).setFont("helvetica", "normal").setFontSize(11)
+    .text(`Final quiz score: ${c.score}%`, 148.5, 147, { align: "center" });
+
+  const d = new Date(c.date).toLocaleDateString("en-PK", { day: "2-digit", month: "long", year: "numeric" });
+  doc.setFontSize(10).text(`Date: ${d}`, 30, 182).text(`Certificate No: ${c.certNo}`, 267, 182, { align: "right" });
+  doc.setFontSize(8).setTextColor(120, 120, 120).text(`${SITE.tagline} · Free e-certificate`, 148.5, 190, { align: "center" });
+  doc.save(`${c.certNo}.pdf`);
+}

@@ -14,6 +14,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { getQuiz, submitQuiz, PASS_PERCENT } from "@/lib/quiz.functions";
 import { CERTIFICATE_FEE, formatPrice } from "@/lib/site";
+import { FreeCertificate } from "@/components/FreeCertificate";
 
 export const Route = createFileRoute("/quiz/$slug")({
   head: () => ({
@@ -88,7 +89,10 @@ function QuizPage() {
 
       <div className="mx-auto max-w-4xl space-y-8 px-4 py-10">
         {passed && course ? (
-          <CertificateApply courseId={course.id} userId={user.id} score={best} />
+          <>
+            <FreeCertificate courseId={course.id} />
+            <CertificateApply courseId={course.id} userId={user.id} score={best} />
+          </>
         ) : quiz.isLoading ? (
           <p className="text-muted-foreground">Loading quiz…</p>
         ) : quiz.error ? (
