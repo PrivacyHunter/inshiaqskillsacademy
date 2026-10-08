@@ -31,10 +31,10 @@ export function FreeCertificate({ courseId }: { courseId: string }) {
   const done = watched >= ADS_REQUIRED;
 
   const play = async () => {
-    if (!ads.length) return toast.error("Ads are not available yet. Please try later.");
+    if (!ads.length) { toast.error("Ads are not available yet. Please try later."); return; }
     try {
       const { id } = await start({ data: { courseId } });
-      setAd({ id, src: ads[watched % ads.length] });
+      setAd({ id, src: ads[watched % ads.length] ?? "" });
     } catch (e) { toast.error((e as Error).message); }
   };
   const finish = async () => {

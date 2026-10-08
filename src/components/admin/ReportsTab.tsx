@@ -8,7 +8,7 @@ import { supabase } from "@/integrations/supabase/client";
 
 function toCsv(rows: Record<string, unknown>[]) {
   if (!rows.length) return "";
-  const keys = Object.keys(rows[0]);
+  const keys = Object.keys(rows[0] ?? {});
   const esc = (v: unknown) => {
     const s = v == null ? "" : typeof v === "object" ? JSON.stringify(v) : String(v);
     return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
@@ -16,7 +16,7 @@ function toCsv(rows: Record<string, unknown>[]) {
   return [keys.join(","), ...rows.map((r) => keys.map((k) => esc(r[k])).join(","))].join("\n");
 }
 function save(name: string, rows: Record<string, unknown>[]) {
-  if (!rows.length) return toast.error("No data to export");
+  if (!rows.length) { toast.error("No data to export"); return; }
   const blob = new Blob(["\uFEFF" + toCsv(rows)], { type: "text/csv;charset=utf-8" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
