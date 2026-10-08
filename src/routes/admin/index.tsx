@@ -46,6 +46,8 @@ import { setUserPassword, setUserSuspension, deleteUserAccount } from "@/lib/use
 import { useRealtimeQueries } from "@/hooks/useRealtimeQueries";
 import { Award, ListChecks } from "lucide-react";
 import { QuizTab, CertificatesTab } from "@/components/admin/QuizCertificateTabs";
+import { ReportsTab } from "@/components/admin/ReportsTab";
+import { FileSpreadsheet } from "lucide-react";
 import { SITE, formatPrice, statusLabel } from "@/lib/site";
 import { BRAND as __B_emblem } from "@/lib/site";
 const emblem = __B_emblem.emblem;
@@ -158,6 +160,7 @@ function AdminPage() {
             <TabsTrigger value="certificates"><Award className="h-4 w-4" /> Certificates</TabsTrigger>
             <TabsTrigger value="students"><UserRoundSearch className="h-4 w-4" /> Students</TabsTrigger>
             <TabsTrigger value="audit"><Activity className="h-4 w-4" /> Audit log</TabsTrigger>
+            <TabsTrigger value="reports"><FileSpreadsheet className="h-4 w-4" /> Reports</TabsTrigger>
             <TabsTrigger value="admins"><ShieldCheck className="h-4 w-4" /> Admins</TabsTrigger>
           </TabsList>
 
