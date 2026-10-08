@@ -7,9 +7,10 @@
 - [x] Phase 1: auto challan generator + PDF voucher + coupon integration.
 - [x] Challan-based payment submission + admin approval by challan number.
 - [ ] Admin: real courses, prices, lecture links, free course content.
-- [ ] Admin Excel/CSV export (payments, students, audit logs) + monthly revenue report.
-- [ ] Watermark player for Drive/video lectures.
+- [x] Admin Excel/CSV export (payments, students, audit logs) + monthly revenue report.
+- [x] Watermark player for Drive/video lectures.
 - [x] Phase 2: watermark player, download protection, modules, sequential unlock, notes, resume.
 - [ ] Admin panel pass (deferred by user): module field, real courses/prices/links, free content, CSV/Excel + revenue report.
 - [x] Coupon total + per-person limits; free courses also issue a challan.
 - [x] Final quiz (70% pass) after all lectures + certificate request (PKR 1500, home delivery) with admin Quiz/Certificates tabs.
+- [x] Free e-certificate (ASI logo watermark) after quiz pass + 10 one-minute ads.

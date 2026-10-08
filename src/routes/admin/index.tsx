@@ -187,6 +187,7 @@ function AdminPage() {
           <TabsContent value="certificates" className="mt-6"><CertificatesTab /></TabsContent>
           <TabsContent value="students" className="mt-6"><StudentsTab /></TabsContent>
           <TabsContent value="audit" className="mt-6"><AuditTab /></TabsContent>
+          <TabsContent value="reports" className="mt-6"><ReportsTab /></TabsContent>
           <TabsContent value="admins" className="mt-6"><AdminsTab /></TabsContent>
         </Tabs>
       </div>
