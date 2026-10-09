@@ -55,13 +55,13 @@ const emblem = __B_emblem.emblem;
 export const Route = createFileRoute("/admin/")({
   head: () => ({
     meta: [
-      { title: "Admin Panel — ASI Course Institute" },
+      { title: "Admin Panel — INSHIAQ SKILLS ACADEMY" },
       {
         name: "description",
         content:
-          "Manage courses, lectures, student payments, approvals, payment methods and live sessions for ASI Course Institute.",
+          "Manage courses, lectures, student payments, approvals, payment methods and live sessions for INSHIAQ SKILLS ACADEMY.",
       },
-      { property: "og:title", content: "Admin Panel — ASI Course Institute" },
+      { property: "og:title", content: "Admin Panel — INSHIAQ SKILLS ACADEMY" },
       { property: "og:description", content: "Institute management dashboard." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

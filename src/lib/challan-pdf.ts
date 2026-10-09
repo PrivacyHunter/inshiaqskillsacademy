@@ -30,7 +30,7 @@ async function loadImage(url: string) {
 export async function downloadChallanPdf(c: ChallanData) {
   const { jsPDF } = await import("jspdf");
   const doc = new jsPDF({ unit: "mm", format: "a4" });
-  // PDF needs literal RGB; these mirror the ASI navy / gold brand tokens.
+  // PDF needs literal RGB; these mirror the institute navy / gold brand tokens.
   const navy: [number, number, number] = [6, 31, 70];
   const gold: [number, number, number] = [224, 182, 70];
 

@@ -9,11 +9,11 @@ async function loadImage(url: string) {
   });
 }
 
-/** Landscape free e-certificate with a large faded ASI logo watermark. */
+/** Landscape free e-certificate with a large faded institute logo watermark. */
 export async function downloadFreeCertificate(c: { name: string; course: string; score: number; certNo: string; date: string }) {
   const { jsPDF } = await import("jspdf");
   const doc = new jsPDF({ unit: "mm", format: "a4", orientation: "landscape" });
-  // PDF needs literal RGB; mirrors ASI navy / gold brand tokens.
+  // PDF needs literal RGB; mirrors institute navy / gold brand tokens.
   const navy: [number, number, number] = [6, 31, 70];
   const gold: [number, number, number] = [224, 182, 70];
   doc.setFillColor(255, 253, 247).rect(0, 0, 297, 210, "F");

@@ -17,13 +17,13 @@ export const Route = createFileRoute("/contact")({
     meta: [
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
-      { title: "Contact Us — ASI Course Institute" },
+      { title: "Contact Us — INSHIAQ SKILLS ACADEMY" },
       {
         name: "description",
         content:
-          "Questions about a course, payment or live session? Contact the ASI Course Institute team by email, WhatsApp or the contact form.",
+          "Questions about a course, payment or live session? Contact the INSHIAQ SKILLS ACADEMY team by email, WhatsApp or the contact form.",
       },
-      { property: "og:title", content: "Contact ASI Course Institute" },
+      { property: "og:title", content: "Contact INSHIAQ SKILLS ACADEMY" },
       { property: "og:description", content: "Get in touch about courses, payments and sessions." },
     ],
   }),

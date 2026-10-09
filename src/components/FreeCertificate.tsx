@@ -53,7 +53,7 @@ export function FreeCertificate({ courseId }: { courseId: string }) {
   return (
     <div className="rounded-2xl border border-border bg-card p-6 shadow-soft">
       <h2 className="font-display text-xl">Free e-certificate</h2>
-      <p className="text-sm text-muted-foreground">Watch {ADS_REQUIRED} short ads (1 minute each) to download a free digital certificate with the ASI logo.</p>
+      <p className="text-sm text-muted-foreground">Watch {ADS_REQUIRED} short ads (1 minute each) to download a free digital certificate with the institute logo.</p>
       <div className="mt-4 h-2 overflow-hidden rounded-full bg-muted">
         <div className="h-full bg-gold" style={{ width: `${(watched / ADS_REQUIRED) * 100}%` }} />
       </div>

@@ -24,13 +24,13 @@ export const Route = createFileRoute("/auth")({
     meta: [
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
-      { title: "Login or Sign Up — ASI Course Institute" },
+      { title: "Login or Sign Up — INSHIAQ SKILLS ACADEMY" },
       {
         name: "description",
         content:
-          "Create your free ASI Course Institute account to access free courses, submit payments and join live sessions.",
+          "Create your free INSHIAQ SKILLS ACADEMY account to access free courses, submit payments and join live sessions.",
       },
-      { property: "og:title", content: "Login or Sign Up — ASI Course Institute" },
+      { property: "og:title", content: "Login or Sign Up — INSHIAQ SKILLS ACADEMY" },
       { property: "og:description", content: "Access your courses and live sessions." },
     ],
   }),
@@ -137,7 +137,7 @@ function AuthPage() {
     <Layout>
       <section className="bg-soft px-4 py-12 sm:py-20">
         <div className="mx-auto w-full max-w-md">
-        <img src={logo.url} alt="ASI Course Institute" className="mx-auto h-20 w-auto max-w-full object-contain" />
+        <img src={logo.url} alt="INSHIAQ SKILLS ACADEMY" className="mx-auto h-20 w-auto max-w-full object-contain" />
         <p className="mt-4 text-center text-sm font-semibold uppercase text-secondary-foreground">Your learning journey</p>
         <div className="mt-6 w-full border-t-2 border-gold bg-card p-6 shadow-soft sm:p-8">
           {sent ? (

@@ -80,14 +80,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "ASI Course Institute — Free & Paid Online Courses" },
+      { title: "INSHIAQ SKILLS ACADEMY — Free & Paid Online Courses" },
       {
         name: "description",
         content:
-          "ASI Course Institute teaches practical skills in Urdu since 2023. Free and paid courses, live training sessions and lifetime access.",
+          "INSHIAQ SKILLS ACADEMY teaches practical skills in Urdu since 2023. Free and paid courses, live training sessions and lifetime access.",
       },
-      { name: "author", content: "ASI Course Institute" },
-      { property: "og:title", content: "ASI Course Institute — Empowering Minds | Building Futures" },
+      { name: "author", content: "INSHIAQ SKILLS ACADEMY" },
+      { property: "og:title", content: "INSHIAQ SKILLS ACADEMY — Empowering Minds | Building Futures" },
       {
         property: "og:description",
         content: "Free and paid skill courses with live training sessions. Learning since 2023.",

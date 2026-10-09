@@ -13,13 +13,13 @@ export const Route = createFileRoute("/about")({
     meta: [
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
-      { title: "About Us — ASI Course Institute" },
+      { title: "About Us — INSHIAQ SKILLS ACADEMY" },
       {
         name: "description",
         content:
-          "ASI Course Institute has been teaching practical, affordable skill courses in Urdu since 2023. Learn about our mission and teaching style.",
+          "INSHIAQ SKILLS ACADEMY has been teaching practical, affordable skill courses in Urdu since 2023. Learn about our mission and teaching style.",
       },
-      { property: "og:title", content: "About ASI Course Institute" },
+      { property: "og:title", content: "About INSHIAQ SKILLS ACADEMY" },
       { property: "og:description", content: "Practical skill training in Urdu since 2023." },
     ],
   }),
@@ -39,7 +39,7 @@ function AboutPage() {
     <Layout>
       <section className="border-b border-border bg-soft">
         <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center gap-8 px-4 py-14">
-          <img src={logo.url} alt="ASI Course Institute logo" className="h-24 w-auto" />
+          <img src={logo.url} alt="INSHIAQ SKILLS ACADEMY logo" className="h-24 w-auto" />
           <div>
             <h1 className="text-4xl font-bold text-foreground">About {SITE.name}</h1>
             <p className="mt-2 text-muted-foreground">
@@ -52,7 +52,7 @@ function AboutPage() {
       <section className="mx-auto w-full max-w-3xl px-4 py-12">
         <p className="text-lg leading-relaxed text-foreground">
           {settings?.["about_text"] ||
-            "ASI Course Institute has been teaching students since 2023 with practical, easy-to-follow courses."}
+            "INSHIAQ SKILLS ACADEMY has been teaching students since 2023 with practical, easy-to-follow courses."}
         </p>
 
         <div className="mt-10 grid gap-6 md:grid-cols-3">

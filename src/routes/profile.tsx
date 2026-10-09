@@ -29,13 +29,13 @@ const emblem = __B_emblem.emblem;
 export const Route = createFileRoute("/profile")({
   head: () => ({
     meta: [
-      { title: "My Learning Dashboard — ASI Course Institute" },
+      { title: "My Learning Dashboard — INSHIAQ SKILLS ACADEMY" },
       {
         name: "description",
         content:
-          "Track your enrolled courses, lecture progress, payment status and free course access at ASI Course Institute.",
+          "Track your enrolled courses, lecture progress, payment status and free course access at INSHIAQ SKILLS ACADEMY.",
       },
-      { property: "og:title", content: "My Learning Dashboard — ASI Course Institute" },
+      { property: "og:title", content: "My Learning Dashboard — INSHIAQ SKILLS ACADEMY" },
       { property: "og:description", content: "Your courses, progress and payment status." },
       { property: "og:type", content: "profile" },
       { name: "twitter:card", content: "summary" },

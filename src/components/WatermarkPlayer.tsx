@@ -134,7 +134,7 @@ export function WatermarkPlayer({
             {stamp}
           </span>
           <span className="pointer-events-none absolute bottom-2 left-1/2 -translate-x-1/2 font-mono text-[10px] text-primary-foreground/40">
-            ASI Course Institute · {viewer?.email ?? ""}
+            INSHIAQ SKILLS ACADEMY · {viewer?.email ?? ""}
           </span>
         </div>
 

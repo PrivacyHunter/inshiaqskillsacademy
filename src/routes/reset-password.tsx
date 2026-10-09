@@ -12,9 +12,9 @@ export const Route = createFileRoute("/reset-password")({
     meta: [
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
-      { title: "Reset Password — ASI Course Institute" },
-      { name: "description", content: "Set a new password for your ASI Course Institute account." },
-      { property: "og:title", content: "Reset Password — ASI Course Institute" },
+      { title: "Reset Password — INSHIAQ SKILLS ACADEMY" },
+      { name: "description", content: "Set a new password for your INSHIAQ SKILLS ACADEMY account." },
+      { property: "og:title", content: "Reset Password — INSHIAQ SKILLS ACADEMY" },
       { property: "og:description", content: "Choose a new password for your account." },
     ],
   }),

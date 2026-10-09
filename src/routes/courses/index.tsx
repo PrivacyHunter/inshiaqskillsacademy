@@ -13,13 +13,13 @@ export const Route = createFileRoute("/courses/")({
     meta: [
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
-      { title: "All Courses — ASI Course Institute" },
+      { title: "All Courses — INSHIAQ SKILLS ACADEMY" },
       {
         name: "description",
         content:
-          "Browse every free and paid course at ASI Course Institute: freelancing, graphic design, e-commerce, computer basics and more.",
+          "Browse every free and paid course at INSHIAQ SKILLS ACADEMY: freelancing, graphic design, e-commerce, computer basics and more.",
       },
-      { property: "og:title", content: "All Courses — ASI Course Institute" },
+      { property: "og:title", content: "All Courses — INSHIAQ SKILLS ACADEMY" },
       {
         property: "og:description",
         content: "Browse free and paid skill courses taught in Urdu.",
