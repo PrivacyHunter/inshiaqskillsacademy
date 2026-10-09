@@ -98,7 +98,7 @@ function CourseDetail() {
       return (data ?? []).map((r) => r.lecture_id);
     },
   });
-  useRealtimeQueries(["lectures", "lecture_progress", "enrollments"], [["lectures", course?.id, user?.id], ["progress", course?.id, user?.id], ["enrollment", course?.id, user?.id]]);
+  useRealtimeQueries(["courses", "lectures", "lecture_progress", "enrollments"], [["course", slug], ["lectures", course?.id, user?.id], ["progress", course?.id, user?.id], ["enrollment", course?.id, user?.id]]);
 
   const toggleDone = async (lectureId: string, done: boolean) => {
     if (!user || !course) return;
@@ -219,10 +219,10 @@ function CourseDetail() {
             ) : null}
 
             <div className="mt-5">
-              {course.is_free && !enrollment ? (
+              {course.is_free ? (
                 user ? (
                   <Button className="w-full" onClick={() => void navigate({ to: "/payment/$slug", params: { slug: course.slug } })}>
-                    Enroll free — get challan
+                    {enrollment?.challan_no ? "View free fee voucher" : "Enroll free — get challan"}
                   </Button>
                 ) : (
                   <Button
