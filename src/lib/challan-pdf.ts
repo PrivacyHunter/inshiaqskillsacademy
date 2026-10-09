@@ -38,9 +38,9 @@ export async function downloadChallanPdf(c: ChallanData) {
   try {
     doc.addImage(await loadImage(BRAND.emblem.url), "PNG", 12, 6, 27, 26);
   } catch { /* logo optional */ }
-  doc.setTextColor(255, 255, 255).setFont("helvetica", "bold").setFontSize(18).text(SITE.name, 44, 18);
+  doc.setTextColor(255, 255, 255).setFont("helvetica", "bold").setFontSize(12).text(SITE.name, 44, 12, { maxWidth: 100 });
   doc.setFont("helvetica", "normal").setFontSize(9).text(SITE.tagline, 44, 25);
-  doc.setTextColor(...gold).setFont("helvetica", "bold").setFontSize(12).text("FEE CHALLAN", 198, 18, { align: "right" });
+  doc.setTextColor(...gold).setFont("helvetica", "bold").setFontSize(10).text("FEE CHALLAN", 198, 18, { align: "right" });
   doc.setTextColor(255, 255, 255).setFontSize(10).text(c.challanNo, 198, 25, { align: "right" });
 
   doc.setTextColor(20, 20, 20).setFontSize(10);
@@ -72,6 +72,12 @@ export async function downloadChallanPdf(c: ChallanData) {
   doc.setTextColor(20, 20, 20);
 
   y += 6;
+  if (c.payable === 0) {
+    doc.setFont("helvetica", "bold").text("No payment required", 14, y);
+    doc.setFont("helvetica", "normal").text("This zero-fee voucher records your course enrollment.", 14, y + 8);
+    doc.save(`${c.challanNo}.pdf`);
+    return;
+  }
   doc.setFont("helvetica", "bold").text("Pay to any of these accounts", 14, y);
   y += 7;
   doc.setFont("helvetica", "normal").setFontSize(9);
