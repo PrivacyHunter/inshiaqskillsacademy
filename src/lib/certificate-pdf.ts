@@ -9,18 +9,20 @@ async function loadImage(url: string) {
   });
 }
 
-/** Landscape free e-certificate with a large faded ASI logo watermark. */
-export async function downloadFreeCertificate(c: { name: string; course: string; score: number; certNo: string; date: string }) {
+/** Landscape free e-certificate with a large faded institute logo watermark. */
+export type FreeCertificateData = { name: string; course: string; score: number; certNo: string; date: string };
+
+export async function createFreeCertificatePdf(c: FreeCertificateData) {
   const { jsPDF } = await import("jspdf");
   const doc = new jsPDF({ unit: "mm", format: "a4", orientation: "landscape" });
-  // PDF needs literal RGB; mirrors ASI navy / gold brand tokens.
+  // PDF needs literal RGB; mirrors institute navy / gold brand tokens.
   const navy: [number, number, number] = [6, 31, 70];
   const gold: [number, number, number] = [224, 182, 70];
   doc.setFillColor(255, 253, 247).rect(0, 0, 297, 210, "F");
   doc.setDrawColor(...navy).setLineWidth(3).rect(8, 8, 281, 194);
   doc.setDrawColor(...gold).setLineWidth(1).rect(13, 13, 271, 184);
 
-  try {
+  {
     const logo = await loadImage(BRAND.emblem.url);
     const anyDoc = doc as any;
     anyDoc.saveGraphicsState();
@@ -28,7 +30,7 @@ export async function downloadFreeCertificate(c: { name: string; course: string;
     doc.addImage(logo, "PNG", 88, 45, 120, 120);
     anyDoc.restoreGraphicsState();
     doc.addImage(logo, "PNG", 136, 18, 25, 24);
-  } catch { /* logo optional */ }
+  }
 
   doc.setTextColor(...navy).setFont("helvetica", "bold").setFontSize(16).text(SITE.name.toUpperCase(), 148.5, 52, { align: "center" });
   doc.setTextColor(...gold).setFontSize(30).text("Certificate of Completion", 148.5, 72, { align: "center" });
@@ -44,5 +46,10 @@ export async function downloadFreeCertificate(c: { name: string; course: string;
   const d = new Date(c.date).toLocaleDateString("en-PK", { day: "2-digit", month: "long", year: "numeric" });
   doc.setFontSize(10).text(`Date: ${d}`, 30, 182).text(`Certificate No: ${c.certNo}`, 267, 182, { align: "right" });
   doc.setFontSize(8).setTextColor(120, 120, 120).text(`${SITE.tagline} · Free e-certificate`, 148.5, 190, { align: "center" });
+  return doc;
+}
+
+export async function downloadFreeCertificate(c: FreeCertificateData) {
+  const doc = await createFreeCertificatePdf(c);
   doc.save(`${c.certNo}.pdf`);
 }

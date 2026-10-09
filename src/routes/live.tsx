@@ -14,13 +14,13 @@ export const Route = createFileRoute("/live")({
     meta: [
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
-      { title: "Live Training Sessions — ASI Course Institute" },
+      { title: "Live Training Sessions — INSHIAQ SKILLS ACADEMY" },
       {
         name: "description",
         content:
-          "Join live online training sessions with ASI Course Institute instructors. Ask questions in real time and learn faster.",
+          "Join live online training sessions with INSHIAQ SKILLS ACADEMY instructors. Ask questions in real time and learn faster.",
       },
-      { property: "og:title", content: "Live Training Sessions — ASI Course Institute" },
+      { property: "og:title", content: "Live Training Sessions — INSHIAQ SKILLS ACADEMY" },
       { property: "og:description", content: "Join our live classes and learn in real time." },
     ],
   }),

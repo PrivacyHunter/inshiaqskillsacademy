@@ -9,10 +9,13 @@
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
 
-- Keep ASI Course Institute brand identity in `src/lib/site.ts` and use its uploaded logo pointers across public pages; this keeps renaming and imagery consistent.
-- Define ASI royal navy, blue, gold, and surface colors as semantic tokens in `src/styles.css`; this keeps site-wide theming coherent.
+- Keep institute brand identity in `src/lib/site.ts` and use its uploaded logo pointers across public pages; this keeps renaming and imagery consistent.
+- Define institute royal navy, blue, gold, and surface colors as semantic tokens in `src/styles.css`; this keeps site-wide theming coherent.
 - Keep study-path generation behind an authenticated server function and match recommendations against published courses server-side; this prevents leaked credentials and invented course links.
 - Price fee challans server-side in `src/lib/challan.functions.ts` and number them with a DB trigger; the client never decides amounts or challan IDs.
 - Serve brand images from `public/brand` via `BRAND` in `src/lib/site.ts`; Lovable-only asset URLs break on external hosts like Vercel.
 - Play lectures only through `src/components/WatermarkPlayer.tsx`, which converts share links to embeds and overlays a per-user moving watermark; never link raw video URLs.
 - Grade quizzes only in `src/lib/quiz.functions.ts` (answers never sent to the browser); certificate fee and number are enforced by a DB trigger.
+
+- Generate free certificate previews and downloads with one PDF renderer so their logo watermarks cannot diverge.
+- Derive course billing mode from current course data, not enrollment amount, so free-to-paid changes restore payment controls.

@@ -1,5 +1,5 @@
 export const SITE = {
-  name: "ASI Course Institute",
+  name: "INSHIAQ SKILLS ACADEMY",
   tagline: "Empowering Minds | Building Futures",
   since: "2023",
   whatsapp: "https://whatsapp.com/channel/0029VaDVwyD7T8bQTsUGwN1f",
@@ -18,8 +18,8 @@ export function statusLabel(status: string) {
 
 // Brand images served from /public so they work on every host (Lovable, Vercel, custom).
 export const BRAND = {
-  logo: { url: "/brand/asi-logo.png" },
-  emblem: { url: "/brand/asi-emblem.png" },
+  logo: { url: "/brand/inshiaq-logo.png" },
+  emblem: { url: "/brand/inshiaq-emblem.png" },
 };
 
 /** Certificate fee (PKR) incl. home delivery — DB trigger enforces the same value. */

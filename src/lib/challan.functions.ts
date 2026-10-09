@@ -1,6 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { courseBilling } from "@/lib/course-billing";
 
 const schema = z.object({
   courseId: z.string().uuid(),
@@ -26,9 +27,9 @@ export const generateChallan = createServerFn({ method: "POST" })
       .eq("course_id", course.id)
       .eq("user_id", userId)
       .maybeSingle();
-    if (existing && existing.status === "approved") return { enrollment: existing, couponError: null };
+    if (existing && existing.status === "approved" && !course.is_free) return { enrollment: existing, couponError: null };
 
-    const original = course.is_free ? 0 : Number(course.price);
+    const original = courseBilling(course).fee;
     let discount = 0;
     let coupon: { id: string; code: string } | null = null;
     let couponError: string | null = null;

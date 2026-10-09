@@ -13,13 +13,13 @@ export const Route = createFileRoute("/")({
     meta: [
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
-      { title: "ASI Course Institute — Free & Paid Skill Courses in Urdu" },
+      { title: "INSHIAQ SKILLS ACADEMY — Free & Paid Skill Courses in Urdu" },
       {
         name: "description",
         content:
-          "Learn freelancing, design, e-commerce and computer skills with ASI Course Institute. Free and paid courses plus live training sessions since 2023.",
+          "Learn freelancing, design, e-commerce and computer skills with INSHIAQ SKILLS ACADEMY. Free and paid courses plus live training sessions since 2023.",
       },
-      { property: "og:title", content: "ASI Course Institute — Empowering Minds | Building Futures" },
+      { property: "og:title", content: "INSHIAQ SKILLS ACADEMY — Empowering Minds | Building Futures" },
       {
         property: "og:description",
         content: "Free and paid online courses with live training sessions. Teaching since 2023.",
@@ -70,7 +70,7 @@ function Home() {
             <span className="h-2 w-2 rounded-full bg-gold" /> Since {SITE.since}
           </div>
           <h1 className="max-w-3xl font-display text-4xl font-bold leading-tight sm:text-5xl lg:text-6xl">
-            ASI Course <span className="block text-gold">Institute.</span>
+            INSHIAQ <span className="block text-gold">SKILLS ACADEMY</span>
           </h1>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-primary-foreground/85 sm:text-lg">
             Empowering minds. Building futures. Practical courses in Urdu, from your first free lesson to your next professional skill.

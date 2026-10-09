@@ -26,12 +26,12 @@ export const Route = createFileRoute("/courses/$slug")({
     meta: [
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
-      { title: `${params.slug.replace(/-/g, " ")} — ASI Course Institute` },
+      { title: `${params.slug.replace(/-/g, " ")} — INSHIAQ SKILLS ACADEMY` },
       {
         name: "description",
-        content: `Course details, lectures and enrollment for ${params.slug.replace(/-/g, " ")} at ASI Course Institute.`,
+        content: `Course details, lectures and enrollment for ${params.slug.replace(/-/g, " ")} at INSHIAQ SKILLS ACADEMY.`,
       },
-      { property: "og:title", content: `Course — ASI Course Institute` },
+      { property: "og:title", content: `Course — INSHIAQ SKILLS ACADEMY` },
       { property: "og:description", content: "Course details, lectures and enrollment." },
     ],
   }),
@@ -98,7 +98,7 @@ function CourseDetail() {
       return (data ?? []).map((r) => r.lecture_id);
     },
   });
-  useRealtimeQueries(["lectures", "lecture_progress", "enrollments"], [["lectures", course?.id, user?.id], ["progress", course?.id, user?.id], ["enrollment", course?.id, user?.id]]);
+  useRealtimeQueries(["courses", "lectures", "lecture_progress", "enrollments"], [["course", slug], ["lectures", course?.id, user?.id], ["progress", course?.id, user?.id], ["enrollment", course?.id, user?.id]]);
 
   const toggleDone = async (lectureId: string, done: boolean) => {
     if (!user || !course) return;
@@ -219,10 +219,10 @@ function CourseDetail() {
             ) : null}
 
             <div className="mt-5">
-              {course.is_free && !enrollment ? (
+              {course.is_free ? (
                 user ? (
                   <Button className="w-full" onClick={() => void navigate({ to: "/payment/$slug", params: { slug: course.slug } })}>
-                    Enroll free — get challan
+                    {enrollment?.challan_no ? "View free fee voucher" : "Enroll free — get challan"}
                   </Button>
                 ) : (
                   <Button
@@ -271,7 +271,7 @@ function CourseDetail() {
           <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border-2 border-gold/60 bg-card p-5 shadow-lift">
             <div>
               <p className="font-display text-lg">Course completed — take the final quiz</p>
-              <p className="text-sm text-muted-foreground">Score 70% or more to apply for your ASI certificate.</p>
+              <p className="text-sm text-muted-foreground">Score 70% or more to apply for your INSHIAQ certificate.</p>
             </div>
             <Button asChild><Link to="/quiz/$slug" params={{ slug: course.slug }}>Start quiz</Link></Button>
           </div>

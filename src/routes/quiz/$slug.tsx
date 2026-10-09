@@ -19,9 +19,9 @@ import { FreeCertificate } from "@/components/FreeCertificate";
 export const Route = createFileRoute("/quiz/$slug")({
   head: () => ({
     meta: [
-      { title: "Final Quiz & Certificate — ASI Course Institute" },
-      { name: "description", content: "Pass the final course quiz with 70% and apply for your ASI certificate with home delivery." },
-      { property: "og:title", content: "Final Quiz & Certificate — ASI Course Institute" },
+      { title: "Final Quiz & Certificate — INSHIAQ SKILLS ACADEMY" },
+      { name: "description", content: "Pass the final course quiz with 70% and apply for your INSHIAQ certificate with home delivery." },
+      { property: "og:title", content: "Final Quiz & Certificate — INSHIAQ SKILLS ACADEMY" },
       { property: "og:description", content: "Take the course quiz and apply for your certificate." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -194,7 +194,7 @@ function CertificateApply({ courseId, userId, score }: { courseId: string; userI
         <CheckCircle2 className="h-8 w-8 text-success" />
         <div>
           <h2 className="font-display text-2xl">You passed with {score}%</h2>
-          <p className="text-sm text-muted-foreground">Apply for your ASI certificate — fee {formatPrice(CERTIFICATE_FEE, false)} including home delivery.</p>
+          <p className="text-sm text-muted-foreground">Apply for your INSHIAQ certificate — fee {formatPrice(CERTIFICATE_FEE, false)} including home delivery.</p>
         </div>
       </div>
       {request?.status === "rejected" && (

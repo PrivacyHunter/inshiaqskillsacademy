@@ -36,9 +36,9 @@ export function Layout({ children }: { children: ReactNode }) {
     <div className="flex min-h-screen flex-col bg-background">
       <header className="sticky top-0 z-50 border-b border-border/70 bg-background/95 backdrop-blur">
         <div className="mx-auto flex h-20 w-full max-w-6xl items-center justify-between gap-4 px-4">
-          <Link to="/" className="flex min-w-0 items-center gap-2" aria-label="ASI Course Institute home">
+          <Link to="/" className="flex min-w-0 items-center gap-2" aria-label="INSHIAQ SKILLS ACADEMY home">
             <img src={emblem.url} alt="" className="h-11 w-11 shrink-0 object-contain" />
-            <span className="flex flex-col text-foreground"><span className="font-display text-xl font-extrabold leading-none">ASI</span><span className="text-[10px] font-extrabold uppercase leading-tight">Course Institute</span></span>
+            <span className="flex flex-col text-foreground"><span className="font-display text-xl font-extrabold leading-none">INSHIAQ</span><span className="text-[10px] font-extrabold uppercase leading-tight">Skills Academy</span></span>
           </Link>
 
           <nav className="hidden items-center gap-1 lg:flex">
@@ -154,7 +154,7 @@ export function Layout({ children }: { children: ReactNode }) {
       <footer className="mt-16 border-t border-border bg-soft">
         <div className="mx-auto grid w-full max-w-6xl gap-8 px-4 py-12 md:grid-cols-3">
           <div>
-            <img src={logo.url} alt="ASI Course Institute" className="h-14 w-auto max-w-[260px] object-contain object-left" />
+            <img src={logo.url} alt="INSHIAQ SKILLS ACADEMY" className="h-14 w-auto max-w-[260px] object-contain object-left" />
             <p className="mt-3 max-w-xs text-sm text-muted-foreground">
               {SITE.tagline}. Teaching practical, job-ready skills in Urdu since {SITE.since}.
             </p>

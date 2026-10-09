@@ -29,13 +29,13 @@ const emblem = __B_emblem.emblem;
 export const Route = createFileRoute("/profile")({
   head: () => ({
     meta: [
-      { title: "My Learning Dashboard — ASI Course Institute" },
+      { title: "My Learning Dashboard — INSHIAQ SKILLS ACADEMY" },
       {
         name: "description",
         content:
-          "Track your enrolled courses, lecture progress, payment status and free course access at ASI Course Institute.",
+          "Track your enrolled courses, lecture progress, payment status and free course access at INSHIAQ SKILLS ACADEMY.",
       },
-      { property: "og:title", content: "My Learning Dashboard — ASI Course Institute" },
+      { property: "og:title", content: "My Learning Dashboard — INSHIAQ SKILLS ACADEMY" },
       { property: "og:description", content: "Your courses, progress and payment status." },
       { property: "og:type", content: "profile" },
       { name: "twitter:card", content: "summary" },
@@ -231,7 +231,7 @@ function ProfilePage() {
                   <div>
                     <h3 className="font-display text-xl">{c?.title ?? "Course"}</h3>
                     <p className="text-sm text-muted-foreground">
-                      {formatPrice(e.amount, false)} · {e.payment_method_name ?? "Manual payment"}
+                      {c?.is_free ? "Free course · PKR 0" : `${formatPrice(e.amount, false)} · ${e.payment_method_name ?? "Manual payment"}`}
                     </p>
                   </div>
                   <Badge
@@ -246,7 +246,7 @@ function ProfilePage() {
                     {e.status === "approved" && <CheckCircle2 className="h-3.5 w-3.5" />}
                     {e.status === "pending" && <Hourglass className="h-3.5 w-3.5" />}
                     {e.status === "rejected" && <XCircle className="h-3.5 w-3.5" />}
-                    {statusLabel(e.status)}
+                    {c?.is_free ? "Free access" : statusLabel(e.status)}
                   </Badge>
                 </div>
 
@@ -276,10 +276,10 @@ function ProfilePage() {
                       </Link>
                     </Button>
                   )}
-                  {c && e.status !== "approved" && (
+                  {c && (c.is_free || e.status !== "approved") && (
                     <Button asChild size="sm" variant="secondary">
                       <Link to="/payment/$slug" params={{ slug: c.slug }}>
-                        {e.status === "rejected" ? "Resubmit payment" : "Payment status"}
+                        {c.is_free ? "Fee voucher" : e.status === "rejected" ? "Resubmit payment" : "Payment status"}
                       </Link>
                     </Button>
                   )}

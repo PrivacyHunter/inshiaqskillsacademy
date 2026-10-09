@@ -26,17 +26,19 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { formatPrice, SITE } from "@/lib/site";
 import { WhatsAppIcon } from "@/components/Layout";
+import { courseBilling } from "@/lib/course-billing";
+import { useRealtimeQueries } from "@/hooks/useRealtimeQueries";
 
 export const Route = createFileRoute("/payment/$slug")({
   head: ({ params }) => ({
     meta: [
-      { title: `Payment — ${params.slug.replace(/-/g, " ")} | ASI Course Institute` },
+      { title: `Payment — ${params.slug.replace(/-/g, " ")} | INSHIAQ SKILLS ACADEMY` },
       {
         name: "description",
         content:
           "Send your course fee, upload the payment screenshot and transaction ID. Admin approves and your course unlocks instantly.",
       },
-      { property: "og:title", content: "Course Payment — ASI Course Institute" },
+      { property: "og:title", content: "Course Payment — INSHIAQ SKILLS ACADEMY" },
       {
         property: "og:description",
         content: "Submit your payment proof and get instant access after approval.",
@@ -77,6 +79,7 @@ function PaymentPage() {
   });
 
   const { data: methods } = useQuery({
+    enabled: !!course && courseBilling(course).requiresPayment,
     queryKey: ["payment-methods"],
     queryFn: async () => {
       const { data } = await supabase
@@ -95,13 +98,14 @@ function PaymentPage() {
       const { data } = await supabase
         .from("enrollments")
         .select("*")
-        .eq("course_id", course!.id)
-        .eq("user_id", user!.id)
+        .eq("course_id", course?.id ?? "")
+        .eq("user_id", user?.id ?? "")
         .maybeSingle();
       return data;
     },
   });
 
+  useRealtimeQueries(["courses", "enrollments", "payment_methods"], [["course", slug], ["enrollment"], ["payment-methods"]]);
   const active = methods?.find((m) => m.id === methodId) ?? methods?.[0] ?? null;
   const originalAmount = Number(enrollment?.original_amount ?? course?.price ?? 0);
   const discountAmount = Number(enrollment?.discount_amount ?? 0);
@@ -135,7 +139,7 @@ function PaymentPage() {
       discount: discountAmount,
       couponCode: enrollment.coupon_code,
       payable: payableAmount,
-      methods: methods ?? [],
+      methods: course.is_free ? [] : methods ?? [],
     });
   };
 
@@ -239,6 +243,25 @@ function PaymentPage() {
     );
   }
 
+  if (!courseBilling(course).requiresPayment) {
+    return <Layout>
+      <section className="border-b border-border bg-soft py-12">
+        <div className="mx-auto max-w-3xl px-4"><h1 className="font-display text-3xl">{course.title}</h1><p className="mt-2 text-success">Free course · PKR 0</p></div>
+      </section>
+      <section className="mx-auto max-w-3xl space-y-5 px-4 py-10">
+        <h2 className="font-display text-2xl">Enrollment voucher</h2>
+        {enrollment?.challan_no ? <>
+          <dl className="space-y-3 border-y border-border py-5">
+            <div className="flex flex-wrap justify-between gap-2"><dt>Challan number</dt><dd className="font-mono">{enrollment.challan_no}</dd></div>
+            <div className="flex justify-between"><dt>Course fee</dt><dd>PKR 0</dd></div>
+            <div className="flex justify-between font-semibold"><dt>Net payable</dt><dd>PKR 0</dd></div>
+          </dl>
+          <div className="flex flex-wrap gap-3"><Button variant="outline" onClick={() => void downloadVoucher()}><Download className="h-4 w-4" /> Download fee voucher</Button><Button asChild><Link to="/courses/$slug" params={{ slug: course.slug }}>Start learning</Link></Button></div>
+        </> : <Button disabled={issuing} onClick={() => void issueChallan()}>{issuing ? <Loader2 className="h-4 w-4 animate-spin" /> : <FileText className="h-4 w-4" />} Generate free fee voucher</Button>}
+      </section>
+    </Layout>;
+  }
+
   const approved = enrollment?.status === "approved";
   const pending = enrollment?.status === "pending" && !!enrollment?.proof_url;
   const rejected = enrollment?.status === "rejected";
@@ -294,7 +317,7 @@ function PaymentPage() {
                     className="mt-2 inline-flex cursor-copy items-center gap-2 rounded-md bg-muted px-2 py-1 font-mono text-sm text-foreground"
                     onClick={(e) => {
                       e.stopPropagation();
-                      void navigator.clipboard.writeText(m.account_number!);
+                       if (m.account_number) void navigator.clipboard.writeText(m.account_number);
                       toast.success("Account number copied");
                     }}
                   >
