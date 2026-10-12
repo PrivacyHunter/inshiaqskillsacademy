@@ -26,7 +26,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { formatPrice, SITE } from "@/lib/site";
 import { WhatsAppIcon } from "@/components/Layout";
-import { courseBilling } from "@/lib/course-billing";
+import { courseBilling, hasPaidApproval } from "@/lib/course-billing";
 import { useRealtimeQueries } from "@/hooks/useRealtimeQueries";
 
 export const Route = createFileRoute("/payment/$slug")({
@@ -107,9 +107,10 @@ function PaymentPage() {
 
   useRealtimeQueries(["courses", "enrollments", "payment_methods"], [["course", slug], ["enrollment"], ["payment-methods"]]);
   const active = methods?.find((m) => m.id === methodId) ?? methods?.[0] ?? null;
-  const originalAmount = Number(enrollment?.original_amount ?? course?.price ?? 0);
-  const discountAmount = Number(enrollment?.discount_amount ?? 0);
-  const payableAmount = Number(enrollment?.amount ?? originalAmount);
+  const needsRefresh = !!course && !course.is_free && !!enrollment && !hasPaidApproval(enrollment) && Number(enrollment.original_amount) !== Number(course.price);
+  const originalAmount = course?.is_free ? 0 : needsRefresh ? Number(course?.price) : Number(enrollment?.original_amount ?? course?.price ?? 0);
+  const discountAmount = course?.is_free || needsRefresh ? 0 : Number(enrollment?.discount_amount ?? 0);
+  const payableAmount = course?.is_free ? 0 : needsRefresh ? originalAmount : Number(enrollment?.amount ?? originalAmount);
 
   const issueChallan = async () => {
     if (!course) return;
@@ -145,7 +146,7 @@ function PaymentPage() {
 
   const submit = async () => {
     if (!user || !course) return;
-    if (!enrollment?.challan_no) {
+    if (!enrollment?.challan_no || needsRefresh) {
       toast.error("Please generate your fee challan first.");
       return;
     }
@@ -262,7 +263,7 @@ function PaymentPage() {
     </Layout>;
   }
 
-  const approved = enrollment?.status === "approved";
+  const approved = hasPaidApproval(enrollment);
   const pending = enrollment?.status === "pending" && !!enrollment?.proof_url;
   const rejected = enrollment?.status === "rejected";
 
@@ -389,7 +390,7 @@ function PaymentPage() {
                   <div className="mt-1 flex gap-2"><Input id="coupon" value={couponCode} maxLength={40} onChange={(e) => setCouponCode(e.target.value.toUpperCase())} placeholder="Optional" /><Button type="button" variant="outline" disabled={issuing} onClick={() => void issueChallan()}>Apply</Button></div>
                 </div>
 
-                {enrollment?.challan_no ? (
+                {enrollment?.challan_no && !needsRefresh ? (
                   <div className="rounded-xl border-2 border-gold/60 bg-muted/40 p-4">
                     <div className="flex items-center justify-between gap-2">
                       <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">Fee Challan</p>

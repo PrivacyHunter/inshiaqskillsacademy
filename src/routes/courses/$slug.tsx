@@ -20,6 +20,7 @@ import { formatPrice } from "@/lib/site";
 import { useRealtimeQueries } from "@/hooks/useRealtimeQueries";
 import { useState } from "react";
 import { WatermarkPlayer } from "@/components/WatermarkPlayer";
+import { hasPaidApproval } from "@/lib/course-billing";
 
 export const Route = createFileRoute("/courses/$slug")({
   head: ({ params }) => ({
@@ -138,7 +139,7 @@ function CourseDetail() {
   }
 
   const hasAccess =
-    isAdmin || course.is_free || (!!enrollment && enrollment.status === "approved");
+    isAdmin || course.is_free || hasPaidApproval(enrollment);
   const doneCount = (lectures ?? []).filter((l) => progress?.includes(l.id)).length;
   const modules: [string, { lecture: NonNullable<typeof lectures>[number]; index: number }[]][] = [];
   (lectures ?? []).forEach((lecture, index) => {

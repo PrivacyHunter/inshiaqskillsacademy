@@ -15,6 +15,6 @@
 - [x] Final quiz (70% pass) after all lectures + certificate request (PKR 1500, home delivery) with admin Quiz/Certificates tabs.
 - [x] Free e-certificate (ASI logo watermark) after quiz pass + 10 one-minute ads.
 
-- [ ] Rename institute and replace uploaded logo across pages and PDFs.
-- [ ] Free course voucher without payment UI; paid switches restore payment.
-- [ ] Online and downloadable free certificate with identical logo watermark.
+- [x] Rename institute and replace uploaded logo across pages and PDFs.
+- [x] Free course voucher without payment UI; paid switches restore payment.
+- [x] Online and downloadable free certificate with identical logo watermark.
