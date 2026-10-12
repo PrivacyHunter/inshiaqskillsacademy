@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { courseBilling } from "./course-billing";
+import { courseBilling, hasPaidApproval } from "./course-billing";
 
 describe("course billing", () => {
   it("keeps free-course vouchers at zero without checkout", () => {
@@ -10,5 +10,11 @@ describe("course billing", () => {
     course.is_free = false;
     course.price = 10;
     expect(courseBilling(course)).toEqual({ requiresPayment: true, fee: 10 });
+  });
+  it("does not treat an approved free voucher as a paid approval", () => {
+    expect(hasPaidApproval({ status: "approved", original_amount: 0, amount: 0, payment_method_name: "Free" })).toBe(false);
+  });
+  it("preserves approved paid courses discounted to zero", () => {
+    expect(hasPaidApproval({ status: "approved", original_amount: 10, amount: 0, payment_method_name: null })).toBe(true);
   });
 });

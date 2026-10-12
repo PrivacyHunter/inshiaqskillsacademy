@@ -26,7 +26,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { formatPrice, SITE } from "@/lib/site";
 import { WhatsAppIcon } from "@/components/Layout";
-import { courseBilling } from "@/lib/course-billing";
+import { courseBilling, hasPaidApproval } from "@/lib/course-billing";
 import { useRealtimeQueries } from "@/hooks/useRealtimeQueries";
 
 export const Route = createFileRoute("/payment/$slug")({
@@ -107,7 +107,7 @@ function PaymentPage() {
 
   useRealtimeQueries(["courses", "enrollments", "payment_methods"], [["course", slug], ["enrollment"], ["payment-methods"]]);
   const active = methods?.find((m) => m.id === methodId) ?? methods?.[0] ?? null;
-  const needsRefresh = !!course && !course.is_free && !!enrollment && enrollment.status !== "approved" && Number(enrollment.original_amount) !== Number(course.price);
+  const needsRefresh = !!course && !course.is_free && !!enrollment && !hasPaidApproval(enrollment) && Number(enrollment.original_amount) !== Number(course.price);
   const originalAmount = course?.is_free ? 0 : needsRefresh ? Number(course?.price) : Number(enrollment?.original_amount ?? course?.price ?? 0);
   const discountAmount = course?.is_free || needsRefresh ? 0 : Number(enrollment?.discount_amount ?? 0);
   const payableAmount = course?.is_free ? 0 : needsRefresh ? originalAmount : Number(enrollment?.amount ?? originalAmount);
@@ -263,7 +263,7 @@ function PaymentPage() {
     </Layout>;
   }
 
-  const approved = enrollment?.status === "approved";
+  const approved = hasPaidApproval(enrollment);
   const pending = enrollment?.status === "pending" && !!enrollment?.proof_url;
   const rejected = enrollment?.status === "rejected";
 
