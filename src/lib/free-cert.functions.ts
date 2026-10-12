@@ -68,7 +68,7 @@ export const issueFreeCertificate = createServerFn({ method: "POST" })
       name: p?.full_name || p?.email || "Student",
       course: c?.title ?? "Course",
       score,
-      certNo: `ASI-FREE-${context.userId.slice(0, 4).toUpperCase()}${data.courseId.slice(0, 4).toUpperCase()}`,
+      certNo: `INSHIAQ-FREE-${context.userId.slice(0, 4).toUpperCase()}${data.courseId.slice(0, 4).toUpperCase()}`,
       date: new Date().toISOString(),
     };
   });
