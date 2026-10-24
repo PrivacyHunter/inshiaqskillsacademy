@@ -19,3 +19,5 @@
 
 - Generate free certificate previews and downloads with one PDF renderer so their logo watermarks cannot diverge.
 - Derive course billing mode from current course data, not enrollment amount, so free-to-paid changes restore payment controls.
+- Store the global courses notice in site_settings and share its parser/query across catalog surfaces; admin writes use the existing RLS-protected client.
+- Encode document type and database-issued number in QR codes through one PDF helper; QR codes identify documents and are not proof of payment or authenticity.

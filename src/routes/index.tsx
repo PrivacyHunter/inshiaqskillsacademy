@@ -7,6 +7,8 @@ import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { SITE } from "@/lib/site";
 import heroImage from "@/assets/hero-student.jpg";
+import { useCoursesNotice } from "@/hooks/useCoursesNotice";
+import { CoursesNotice } from "@/components/CoursesNotice";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -30,6 +32,7 @@ export const Route = createFileRoute("/")({
 });
 
 function Home() {
+  const { notice } = useCoursesNotice();
   const { data: courses } = useQuery({
     queryKey: ["home-courses"],
     queryFn: async () => {
@@ -109,6 +112,7 @@ function Home() {
           <div><p className="mb-2 text-xs font-bold uppercase text-secondary-foreground">The learning collection</p><h2 className="font-display text-2xl font-bold text-foreground sm:text-4xl">Explore our courses</h2></div>
           <Button asChild variant="ghost" className="shrink-0 text-secondary-foreground"><Link to="/courses">View all <ArrowRight className="h-4 w-4" /></Link></Button>
         </div>
+        {notice.enabled ? <CoursesNotice message={notice.message} /> : <>
         {featured && (
           <div className="mb-5 grid overflow-hidden rounded-lg border border-border bg-card shadow-soft md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
             <div className="min-h-52 bg-secondary md:min-h-72">
@@ -126,6 +130,7 @@ function Home() {
           {(courses ?? []).slice(featured ? 1 : 0).map((course) => <CourseCard key={course.id} course={course} />)}
         </div>
         {courses?.length === 0 && <p className="py-12 text-center text-muted-foreground">Courses will appear here when published.</p>}
+        </>}
       </section>
 
       <section className="bg-primary py-14 text-primary-foreground sm:py-20">

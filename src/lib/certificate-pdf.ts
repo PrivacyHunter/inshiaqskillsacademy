@@ -1,4 +1,5 @@
 import { SITE, BRAND } from "@/lib/site";
+import { createDocumentQr } from "@/lib/document-qr";
 
 async function loadImage(url: string) {
   const blob = await (await fetch(url)).blob();
@@ -44,6 +45,7 @@ export async function createFreeCertificatePdf(c: FreeCertificateData) {
     .text(`Final quiz score: ${c.score}%`, 148.5, 147, { align: "center" });
 
   const d = new Date(c.date).toLocaleDateString("en-PK", { day: "2-digit", month: "long", year: "numeric" });
+  doc.addImage(await createDocumentQr("certificate", c.certNo), "PNG", 246, 148, 26, 26);
   doc.setFontSize(10).text(`Date: ${d}`, 30, 182).text(`Certificate No: ${c.certNo}`, 267, 182, { align: "right" });
   doc.setFontSize(8).setTextColor(120, 120, 120).text(`${SITE.tagline} · Free e-certificate`, 148.5, 190, { align: "center" });
   return doc;

@@ -47,6 +47,7 @@ import { useRealtimeQueries } from "@/hooks/useRealtimeQueries";
 import { Award, ListChecks } from "lucide-react";
 import { QuizTab, CertificatesTab } from "@/components/admin/QuizCertificateTabs";
 import { ReportsTab } from "@/components/admin/ReportsTab";
+import { CoursesNoticeSettings } from "@/components/admin/CoursesNoticeSettings";
 import { FileSpreadsheet } from "lucide-react";
 import { SITE, formatPrice, statusLabel } from "@/lib/site";
 import { BRAND as __B_emblem } from "@/lib/site";
@@ -469,6 +470,7 @@ function CoursesTab() {
 
   return (
     <div>
+      <CoursesNoticeSettings />
       <div className="flex items-center justify-between">
         <h2 className="font-display text-2xl">Courses</h2>
         <Button onClick={() => setForm({ ...emptyCourse })}>
