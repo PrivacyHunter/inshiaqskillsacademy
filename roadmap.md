@@ -19,3 +19,5 @@
 - [x] Free course voucher without payment UI; paid switches restore payment.
 - [x] Online and downloadable free certificate with identical logo watermark.
 - [x] Add unique voucher/certificate QR codes and admin-controlled courses notice.
+
+- [ ] Verify admin notice save/readback — blocked by Lovable Cloud database access error during session mint.
