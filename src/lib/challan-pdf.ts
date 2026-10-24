@@ -58,8 +58,8 @@ export async function downloadChallanPdf(c: ChallanData) {
   row("Email", c.studentEmail);
   row("Course", c.courseTitle);
 
-  doc.addImage(await createDocumentQr("challan", c.challanNo), "PNG", 167, 44, 29, 29);
-  doc.setFontSize(7).text("Challan reference QR", 181.5, 77, { align: "center" });
+  doc.addImage(await createDocumentQr("challan", c.challanNo), "PNG", 167, 252, 29, 29);
+  doc.setFontSize(7).text("Challan reference QR", 181.5, 285, { align: "center" });
   doc.setFontSize(10);
 
   y += 4;
