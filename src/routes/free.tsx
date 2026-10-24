@@ -4,6 +4,8 @@ import { Gift } from "lucide-react";
 import { Layout } from "@/components/Layout";
 import { CourseCard, type CourseSummary } from "@/components/CourseCard";
 import { supabase } from "@/integrations/supabase/client";
+import { useCoursesNotice } from "@/hooks/useCoursesNotice";
+import { CoursesNotice } from "@/components/CoursesNotice";
 
 export const Route = createFileRoute("/free")({
   head: () => ({
@@ -24,6 +26,7 @@ export const Route = createFileRoute("/free")({
 });
 
 function FreePage() {
+  const { notice } = useCoursesNotice();
   const { data, isLoading } = useQuery({
     queryKey: ["free-courses"],
     queryFn: async () => {
@@ -54,7 +57,7 @@ function FreePage() {
       </section>
 
       <section className="mx-auto w-full max-w-6xl px-4 py-12">
-        {isLoading ? (
+        {notice.enabled ? <CoursesNotice message={notice.message} /> : isLoading ? (
           <p className="py-16 text-center text-muted-foreground">Loading...</p>
         ) : (data ?? []).length === 0 ? (
           <p className="py-16 text-center text-muted-foreground">

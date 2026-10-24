@@ -1,4 +1,5 @@
 import { SITE, BRAND } from "@/lib/site";
+import { createDocumentQr } from "@/lib/document-qr";
 
 export type ChallanData = {
   challanNo: string;
@@ -56,6 +57,10 @@ export async function downloadChallanPdf(c: ChallanData) {
   row("Student", c.studentName);
   row("Email", c.studentEmail);
   row("Course", c.courseTitle);
+
+  doc.addImage(await createDocumentQr("challan", c.challanNo), "PNG", 167, 44, 29, 29);
+  doc.setFontSize(7).text("Challan reference QR", 181.5, 77, { align: "center" });
+  doc.setFontSize(10);
 
   y += 4;
   doc.setDrawColor(...gold).setLineWidth(0.6).line(14, y, 196, y);
