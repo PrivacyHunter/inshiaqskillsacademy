@@ -18,3 +18,4 @@
 - [x] Rename institute and replace uploaded logo across pages and PDFs.
 - [x] Free course voucher without payment UI; paid switches restore payment.
 - [x] Online and downloadable free certificate with identical logo watermark.
+- [ ] Add unique voucher/certificate QR codes and admin-controlled courses notice; verify both.
