@@ -26,7 +26,7 @@ export const Route = createFileRoute("/free")({
 });
 
 function FreePage() {
-  const { notice } = useCoursesNotice();
+  const { notice, isComingSoon, countdown } = useCoursesNotice();
   const { data, isLoading } = useQuery({
     queryKey: ["free-courses"],
     queryFn: async () => {
@@ -57,7 +57,7 @@ function FreePage() {
       </section>
 
       <section className="mx-auto w-full max-w-6xl px-4 py-12">
-        {notice.enabled ? <CoursesNotice message={notice.message} /> : isLoading ? (
+        {isComingSoon ? <CoursesNotice message={notice.message} countdown={countdown} /> : isLoading ? (
           <p className="py-16 text-center text-muted-foreground">Loading...</p>
         ) : (data ?? []).length === 0 ? (
           <p className="py-16 text-center text-muted-foreground">

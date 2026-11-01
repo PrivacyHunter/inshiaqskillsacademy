@@ -32,7 +32,7 @@ export const Route = createFileRoute("/courses/")({
 });
 
 function CoursesPage() {
-  const { notice } = useCoursesNotice();
+  const { notice, isComingSoon, countdown } = useCoursesNotice();
   const [q, setQ] = useState("");
   const [filter, setFilter] = useState<"all" | "free" | "paid">("all");
   const [category, setCategory] = useState("All");
@@ -77,7 +77,7 @@ function CoursesPage() {
       </section>
 
       <section className="mx-auto w-full max-w-6xl px-4 py-10">
-        {notice.enabled ? <CoursesNotice message={notice.message} /> : <>
+        {isComingSoon ? <CoursesNotice message={notice.message} countdown={countdown} /> : <>
         <div className="flex flex-wrap items-center gap-3">
           <div className="relative min-w-[220px] flex-1">
             <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />

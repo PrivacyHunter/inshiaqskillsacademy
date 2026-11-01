@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
+import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
-import { COURSES_NOTICE_KEY, parseCoursesNotice } from "@/lib/courses-notice";
+import { COURSES_NOTICE_KEY, parseCoursesNotice, coursesCountdown, coursesNoticeIsActive } from "@/lib/courses-notice";
 import { useRealtimeQueries } from "@/hooks/useRealtimeQueries";
 
 export function useCoursesNotice() {
@@ -16,5 +17,25 @@ export function useCoursesNotice() {
     retry: 1,
   });
   useRealtimeQueries(["site_settings"], [[COURSES_NOTICE_KEY]]);
-  return { ...query, notice: query.data ?? parseCoursesNotice(null) };
+  const notice = query.data ?? parseCoursesNotice(null);
+  const [now, setNow] = useState<number | null>(null);
+  useEffect(() => {
+    setNow(Date.now());
+    if (!notice.enabled || !notice.launchAt) return;
+    const tick = () => setNow(Date.now());
+    const interval = window.setInterval(tick, 1000);
+    window.addEventListener("focus", tick);
+    document.addEventListener("visibilitychange", tick);
+    return () => {
+      window.clearInterval(interval);
+      window.removeEventListener("focus", tick);
+      document.removeEventListener("visibilitychange", tick);
+    };
+  }, [notice.enabled, notice.launchAt]);
+  return {
+    ...query,
+    notice,
+    isComingSoon: now === null ? notice.enabled : coursesNoticeIsActive(notice, now),
+    countdown: now === null ? null : coursesCountdown(notice.launchAt, now),
+  };
 }

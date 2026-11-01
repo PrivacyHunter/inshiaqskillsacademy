@@ -32,7 +32,7 @@ export const Route = createFileRoute("/")({
 });
 
 function Home() {
-  const { notice } = useCoursesNotice();
+  const { notice, isComingSoon, countdown } = useCoursesNotice();
   const { data: courses } = useQuery({
     queryKey: ["home-courses"],
     queryFn: async () => {
@@ -112,7 +112,7 @@ function Home() {
           <div><p className="mb-2 text-xs font-bold uppercase text-secondary-foreground">The learning collection</p><h2 className="font-display text-2xl font-bold text-foreground sm:text-4xl">Explore our courses</h2></div>
           <Button asChild variant="ghost" className="shrink-0 text-secondary-foreground"><Link to="/courses">View all <ArrowRight className="h-4 w-4" /></Link></Button>
         </div>
-        {notice.enabled ? <CoursesNotice message={notice.message} /> : <>
+        {isComingSoon ? <CoursesNotice message={notice.message} countdown={countdown} /> : <>
         {featured && (
           <div className="mb-5 grid overflow-hidden rounded-lg border border-border bg-card shadow-soft md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
             <div className="min-h-52 bg-secondary md:min-h-72">
