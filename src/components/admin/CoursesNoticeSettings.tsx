@@ -49,7 +49,7 @@ export function CoursesNoticeSettings() {
         <Input id="courses-launch-time" type="datetime-local" value={launchTime} onChange={(e) => setLaunchTime(e.target.value)} disabled={isPending || saving} className="w-full min-w-0 sm:w-72" />
         {launchTime && <Button variant="ghost" onClick={() => setLaunchTime("")} disabled={isPending || saving}>Clear timer</Button>}
       </div>
-      {launchTime && launchAtFromPakistanInput(launchTime) && <p className="mt-2 text-sm text-muted-foreground">{new Intl.DateTimeFormat("en-PK", { timeZone: "Asia/Karachi", weekday: "long", dateStyle: undefined, year: "numeric", month: "long", day: "numeric", hour: "numeric", minute: "2-digit" }).format(new Date(launchAtFromPakistanInput(launchTime) ?? "")))} · Pakistan time</p>}
+      {launchTime && launchAtFromPakistanInput(launchTime) && <p className="mt-2 text-sm text-muted-foreground">{new Intl.DateTimeFormat("en-PK", { timeZone: "Asia/Karachi", weekday: "long", year: "numeric", month: "long", day: "numeric", hour: "numeric", minute: "2-digit" }).format(new Date(launchAtFromPakistanInput(launchTime) ?? ""))} · Pakistan time</p>}
       {error && <p className="mt-2 text-sm text-destructive">Courses settings are unavailable. Please try again later.</p>}
       <Button className="mt-3" onClick={() => void save()} disabled={isPending || saving || !!error}><Save className="h-4 w-4" />{saving ? "Saving…" : "Save availability"}</Button>
     </section>
