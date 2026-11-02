@@ -36,7 +36,9 @@ export const generateChallan = createServerFn({ method: "POST" })
 
     if (data.couponCode && original > 0) {
       const now = new Date().toISOString();
-      const { data: c } = await supabase
+      // Coupons are hidden from students; look up the exact code server-side only.
+      const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+      const { data: c } = await supabaseAdmin
         .from("coupons")
         .select("id,code,discount_type,discount_value,max_uses,used_count,per_user_limit,coupon_courses(course_id)")
         .eq("code", data.couponCode)
