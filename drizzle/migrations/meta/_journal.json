@@ -36,6 +36,13 @@
       "when": 1791465777200,
       "tag": "0004_ad_views",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1793601839878,
+      "tag": "0005_hide_coupons_from_students",
+      "breakpoints": true
     }
   ]
 }
