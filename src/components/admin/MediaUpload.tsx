@@ -11,15 +11,15 @@ export function ImageUpload({ folder, onDone }: { folder: string; onDone: (url: 
   const [busy, setBusy] = useState(false);
   const pick = async (file?: File) => {
     if (!file) return;
-    if (!file.type.startsWith("image/")) return toast.error("Sirf image file select karein");
-    if (file.size > 10 * 1024 * 1024) return toast.error("Image 10MB se choti honi chahiye");
+    if (!file.type.startsWith("image/")) { toast.error("Sirf image file select karein"); return; }
+    if (file.size > 10 * 1024 * 1024) { toast.error("Image 10MB se choti honi chahiye"); return; }
     setBusy(true);
     const path = `${folder}/${crypto.randomUUID()}.${file.name.split(".").pop() ?? "jpg"}`;
     const { error } = await supabase.storage.from("course-media").upload(path, file, { contentType: file.type });
-    if (error) { setBusy(false); return toast.error("Upload failed: " + error.message); }
+    if (error) { setBusy(false); { toast.error("Upload failed: " + error.message); return; } }
     const { data, error: e2 } = await supabase.storage.from("course-media").createSignedUrl(path, TEN_YEARS);
     setBusy(false);
-    if (e2 || !data) return toast.error("Could not get image link");
+    if (e2 || !data) { toast.error("Could not get image link"); return; }
     onDone(data.signedUrl);
     toast.success("Image uploaded");
   };
@@ -38,13 +38,13 @@ export function VideoUpload({ courseId, onDone }: { courseId: string; onDone: (r
   const [busy, setBusy] = useState(false);
   const pick = async (file?: File) => {
     if (!file) return;
-    if (!file.type.startsWith("video/")) return toast.error("Sirf video file select karein");
-    if (!courseId) return toast.error("Pehle course select karein");
+    if (!file.type.startsWith("video/")) { toast.error("Sirf video file select karein"); return; }
+    if (!courseId) { toast.error("Pehle course select karein"); return; }
     setBusy(true);
     const path = `${courseId}/${crypto.randomUUID()}.${file.name.split(".").pop() ?? "mp4"}`;
     const { error } = await supabase.storage.from("lecture-videos").upload(path, file, { contentType: file.type });
     setBusy(false);
-    if (error) return toast.error("Upload failed: " + error.message);
+    if (error) { toast.error("Upload failed: " + error.message); return; }
     onDone(`storage:${path}`);
     toast.success("Video uploaded — ab Save dabayein");
   };
