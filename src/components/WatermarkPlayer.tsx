@@ -40,7 +40,18 @@ export function WatermarkPlayer({
   const [note, setNote] = useState("");
   const [saving, setSaving] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
-  const embed = useMemo(() => (lecture?.video_url ? toEmbed(lecture.video_url) : null), [lecture?.video_url]);
+  const [signed, setSigned] = useState<string | null>(null);
+  const isStored = !!lecture?.video_url?.startsWith("storage:");
+  useEffect(() => {
+    setSigned(null);
+    if (!open || !isStored || !lecture?.video_url) return;
+    void supabase.storage.from("lecture-videos").createSignedUrl(lecture.video_url.slice(8), 60 * 60 * 3)
+      .then(({ data, error }) => { if (error || !data) toast.error("Video access nahi mila"); else setSigned(data.signedUrl); });
+  }, [open, isStored, lecture?.video_url]);
+  const embed = useMemo(() => {
+    if (isStored) return signed ? { kind: "video" as const, src: signed } : null;
+    return lecture?.video_url ? toEmbed(lecture.video_url) : null;
+  }, [lecture?.video_url, isStored, signed]);
   const stamp = `${viewer?.email ?? "guest"} · ${viewer?.id.slice(0, 8) ?? "preview"} · ${new Date().toLocaleDateString()}`;
 
   useEffect(() => {

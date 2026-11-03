@@ -43,6 +43,13 @@
       "when": 1793601839878,
       "tag": "0005_hide_coupons_from_students",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1793708904119,
+      "tag": "0006_course_media_storage_policies",
+      "breakpoints": true
     }
   ]
 }

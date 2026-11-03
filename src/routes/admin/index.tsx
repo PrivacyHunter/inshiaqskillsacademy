@@ -28,6 +28,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { ImageUpload, VideoUpload } from "@/components/admin/MediaUpload";
 import { Badge } from "@/components/ui/badge";
 import { Switch } from "@/components/ui/switch";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -569,11 +570,15 @@ function CoursesTab() {
                 />
               </div>
               <div>
-                <Label>Thumbnail image URL</Label>
-                <Input
-                  value={form.thumbnail_url}
-                  onChange={(e) => setForm({ ...form, thumbnail_url: e.target.value })}
-                />
+                <Label>Thumbnail image</Label>
+                <div className="flex gap-2">
+                  <Input
+                    value={form.thumbnail_url}
+                    placeholder="Upload karein ya image URL paste karein"
+                    onChange={(e) => setForm({ ...form, thumbnail_url: e.target.value })}
+                  />
+                  <ImageUpload folder="thumbnails" onDone={(url) => setForm((f) => (f ? { ...f, thumbnail_url: url } : f))} />
+                </div>
                 {form.thumbnail_url && <img src={form.thumbnail_url} alt="Course thumbnail preview" className="mt-2 aspect-video w-full rounded-md border border-border object-cover" />}
               </div>
               <div className="grid grid-cols-2 gap-3">
@@ -862,16 +867,23 @@ function LecturesTab() {
                 />
               </div>
               <div>
-                <Label>Video link</Label>
-                <Input
-                  value={form.video_url}
-                  placeholder="YouTube / Drive / Vimeo link"
-                  onChange={(e) => setForm({ ...form, video_url: e.target.value })}
-                />
+                <Label>Video</Label>
+                <div className="flex gap-2">
+                  <Input
+                    value={form.video_url}
+                    placeholder="Video upload karein (recommended) ya link paste karein"
+                    onChange={(e) => setForm({ ...form, video_url: e.target.value })}
+                  />
+                  <VideoUpload courseId={selected} onDone={(ref) => setForm((f) => (f ? { ...f, video_url: ref } : f))} />
+                </div>
+                {form.video_url.startsWith("storage:") && <p className="mt-1 text-xs text-success">Private uploaded video — sirf enrolled students dekh sakte hain.</p>}
               </div>
               <div>
-                <Label>Preview image URL</Label>
-                <Input value={form.preview_image_url} onChange={(e) => setForm({ ...form, preview_image_url: e.target.value })} />
+                <Label>Preview image</Label>
+                <div className="flex gap-2">
+                  <Input value={form.preview_image_url} onChange={(e) => setForm({ ...form, preview_image_url: e.target.value })} />
+                  <ImageUpload folder="lecture-previews" onDone={(url) => setForm((f) => (f ? { ...f, preview_image_url: url } : f))} />
+                </div>
                 {form.preview_image_url && <img src={form.preview_image_url} alt="Lecture preview" className="mt-2 aspect-video w-full rounded-md border border-border object-cover" />}
               </div>
               <div>
