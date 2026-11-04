@@ -70,7 +70,7 @@ export function Layout({ children }: { children: ReactNode }) {
               <>
                 <Button asChild variant="ghost" size="sm">
                   <Link to="/profile">
-                    <UserRound className="h-4 w-4" /> Profile
+                    <UserRound className="h-4 w-4" /> My Learning
                   </Link>
                 </Button>
                 <Button variant="secondary" size="sm" onClick={() => void signOut()}>
@@ -118,7 +118,7 @@ export function Layout({ children }: { children: ReactNode }) {
                 {user ? (
                   <>
                     <Button asChild variant="ghost" size="sm" onClick={() => setOpen(false)}>
-                      <Link to="/profile">Profile</Link>
+                      <Link to="/profile">My Learning</Link>
                     </Button>
                     <Button
                       variant="secondary"

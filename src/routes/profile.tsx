@@ -318,6 +318,38 @@ function ProfilePage() {
             );
           })}
 
+          <div className="rounded-md border border-border bg-card p-5">
+            <h3 className="font-display text-xl">Quiz results &amp; certificates</h3>
+            {!achievements?.length ? (
+              <p className="mt-2 text-sm text-muted-foreground">Course mukammal karke final quiz dein — results yahan nazar aayenge.</p>
+            ) : (
+              <ul className="mt-4 space-y-3">
+                {achievements.map((a, i) => (
+                  <li key={a.course?.id ?? i} className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-3 text-sm last:border-0">
+                    <div>
+                      <p className="font-semibold">{a.course?.title ?? "Course"}</p>
+                      <p className={a.passed ? "text-success" : "text-destructive"}>
+                        Best score {a.score} % · {a.passed ? "Passed" : "Not passed (70% chahiye)"}
+                      </p>
+                      {a.cert && (
+                        <p className="text-xs text-muted-foreground">
+                          Certificate: {a.cert.status}{a.cert.certificate_no ? ` · ${a.cert.certificate_no}` : ""}
+                        </p>
+                      )}
+                    </div>
+                    {a.course && (
+                      <Button asChild size="sm" variant="outline">
+                        <Link to="/quiz/$slug" params={{ slug: a.course.slug }}>
+                          {a.passed ? "Certificate" : "Retry quiz"}
+                        </Link>
+                      </Button>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+
           <div className="rounded-md border border-gold/40 bg-gold/10 p-5">
             <h3 className="inline-flex items-center gap-2 font-display text-xl">
               <Gift className="h-5 w-5 text-gold-foreground" /> My freebie access
