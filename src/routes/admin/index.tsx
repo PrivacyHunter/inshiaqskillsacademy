@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
+import { useDraftForm } from "@/hooks/useDraftForm";
 import { toast } from "sonner";
 import { useServerFn } from "@tanstack/react-start";
 import {
@@ -416,7 +417,7 @@ const emptyCourse: CourseForm = {
 
 function CoursesTab() {
   const qc = useQueryClient();
-  const [form, setForm] = useState<CourseForm | null>(null);
+  const [form, setForm, discardForm] = useDraftForm<CourseForm>("course");
   const [saving, setSaving] = useState(false);
 
   const { data } = useQuery({
@@ -457,7 +458,7 @@ function CoursesTab() {
     setSaving(false);
     if (error) { toast.error(error.message); return; }
     toast.success(form.id ? "Course updated" : "Course added");
-    setForm(null);
+    discardForm();
     await qc.invalidateQueries({ queryKey: ["admin-courses"] });
   };
 
@@ -658,7 +659,7 @@ function CoursesTab() {
             </div>
           )}
           <DialogFooter>
-            <Button variant="outline" onClick={() => setForm(null)}>
+            <Button variant="outline" onClick={() => discardForm()}>
               Cancel
             </Button>
             <Button disabled={saving} onClick={() => void save()}>
@@ -690,7 +691,7 @@ type LectureForm = {
 function LecturesTab() {
   const qc = useQueryClient();
   const [courseId, setCourseId] = useState<string>("");
-  const [form, setForm] = useState<LectureForm | null>(null);
+  const [form, setForm, discardForm] = useDraftForm<LectureForm>("lecture");
   const [saving, setSaving] = useState(false);
 
   const { data: courses } = useQuery({
@@ -741,7 +742,7 @@ function LecturesTab() {
     setSaving(false);
     if (error) { toast.error(error.message); return; }
     toast.success("Saved");
-    setForm(null);
+    discardForm();
     await qc.invalidateQueries({ queryKey: ["admin-lectures"] });
   };
 
@@ -927,7 +928,7 @@ function LecturesTab() {
             </div>
           )}
           <DialogFooter>
-            <Button variant="outline" onClick={() => setForm(null)}>
+            <Button variant="outline" onClick={() => discardForm()}>
               Cancel
             </Button>
             <Button disabled={saving} onClick={() => void save()}>
