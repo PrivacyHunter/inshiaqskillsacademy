@@ -126,7 +126,27 @@ function ProfilePage() {
     queryKey: ["my-notifications", user?.id],
     queryFn: async () => (await supabase.from("notifications").select("*").eq("user_id", user?.id ?? "").order("created_at", { ascending: false })).data ?? [],
   });
-  useRealtimeQueries(["enrollments", "lecture_progress", "notifications"], [["my-enrollments", user?.id], ["my-progress", user?.id], ["my-notifications", user?.id]]);
+  const { data: achievements } = useQuery({
+    enabled: !!user?.id,
+    queryKey: ["my-achievements", user?.id],
+    queryFn: async () => {
+      const uid = user?.id ?? "";
+      const [q, c, cs] = await Promise.all([
+        supabase.from("quiz_attempts").select("course_id, score_percent, passed, created_at").eq("user_id", uid).order("created_at", { ascending: false }),
+        supabase.from("certificate_requests").select("course_id, status, certificate_no, created_at").eq("user_id", uid),
+        supabase.from("courses").select("id, title, slug"),
+      ]);
+      const courseMap = new Map((cs.data ?? []).map((x) => [x.id, x]));
+      const best = new Map<string, { score: number; passed: boolean }>();
+      for (const a of q.data ?? []) {
+        const prev = best.get(a.course_id);
+        if (!prev || a.score_percent > prev.score) best.set(a.course_id, { score: a.score_percent, passed: a.passed });
+      }
+      const certs = new Map((c.data ?? []).map((r) => [r.course_id, r]));
+      return [...best.entries()].map(([id, b]) => ({ course: courseMap.get(id), ...b, cert: certs.get(id) }));
+    },
+  });
+  useRealtimeQueries(["enrollments", "lecture_progress", "notifications", "quiz_attempts", "certificate_requests"], [["my-enrollments", user?.id], ["my-progress", user?.id], ["my-notifications", user?.id], ["my-achievements", user?.id]]);
 
   const saveProfile = async () => {
     if (!user) return;
