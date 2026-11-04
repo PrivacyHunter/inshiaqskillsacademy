@@ -126,7 +126,27 @@ function ProfilePage() {
     queryKey: ["my-notifications", user?.id],
     queryFn: async () => (await supabase.from("notifications").select("*").eq("user_id", user?.id ?? "").order("created_at", { ascending: false })).data ?? [],
   });
-  useRealtimeQueries(["enrollments", "lecture_progress", "notifications"], [["my-enrollments", user?.id], ["my-progress", user?.id], ["my-notifications", user?.id]]);
+  const { data: achievements } = useQuery({
+    enabled: !!user?.id,
+    queryKey: ["my-achievements", user?.id],
+    queryFn: async () => {
+      const uid = user?.id ?? "";
+      const [q, c, cs] = await Promise.all([
+        supabase.from("quiz_attempts").select("course_id, score_percent, passed, created_at").eq("user_id", uid).order("created_at", { ascending: false }),
+        supabase.from("certificate_requests").select("course_id, status, certificate_no, created_at").eq("user_id", uid),
+        supabase.from("courses").select("id, title, slug"),
+      ]);
+      const courseMap = new Map((cs.data ?? []).map((x) => [x.id, x]));
+      const best = new Map<string, { score: number; passed: boolean }>();
+      for (const a of q.data ?? []) {
+        const prev = best.get(a.course_id);
+        if (!prev || a.score_percent > prev.score) best.set(a.course_id, { score: a.score_percent, passed: a.passed });
+      }
+      const certs = new Map((c.data ?? []).map((r) => [r.course_id, r]));
+      return [...best.entries()].map(([id, b]) => ({ course: courseMap.get(id), ...b, cert: certs.get(id) }));
+    },
+  });
+  useRealtimeQueries(["enrollments", "lecture_progress", "notifications", "quiz_attempts", "certificate_requests"], [["my-enrollments", user?.id], ["my-progress", user?.id], ["my-notifications", user?.id], ["my-achievements", user?.id]]);
 
   const saveProfile = async () => {
     if (!user) return;
@@ -297,6 +317,38 @@ function ProfilePage() {
               </div>
             );
           })}
+
+          <div className="rounded-md border border-border bg-card p-5">
+            <h3 className="font-display text-xl">Quiz results &amp; certificates</h3>
+            {!achievements?.length ? (
+              <p className="mt-2 text-sm text-muted-foreground">Course mukammal karke final quiz dein — results yahan nazar aayenge.</p>
+            ) : (
+              <ul className="mt-4 space-y-3">
+                {achievements.map((a, i) => (
+                  <li key={a.course?.id ?? i} className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-3 text-sm last:border-0">
+                    <div>
+                      <p className="font-semibold">{a.course?.title ?? "Course"}</p>
+                      <p className={a.passed ? "text-success" : "text-destructive"}>
+                        Best score {a.score} % · {a.passed ? "Passed" : "Not passed (70% chahiye)"}
+                      </p>
+                      {a.cert && (
+                        <p className="text-xs text-muted-foreground">
+                          Certificate: {a.cert.status}{a.cert.certificate_no ? ` · ${a.cert.certificate_no}` : ""}
+                        </p>
+                      )}
+                    </div>
+                    {a.course && (
+                      <Button asChild size="sm" variant="outline">
+                        <Link to="/quiz/$slug" params={{ slug: a.course.slug }}>
+                          {a.passed ? "Certificate" : "Retry quiz"}
+                        </Link>
+                      </Button>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
 
           <div className="rounded-md border border-gold/40 bg-gold/10 p-5">
             <h3 className="inline-flex items-center gap-2 font-display text-xl">
