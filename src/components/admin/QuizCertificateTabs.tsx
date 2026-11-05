@@ -1,7 +1,9 @@
 import { useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
-import { ExternalLink, Loader2, Pencil, Plus, Sparkles, Trash2 } from "lucide-react";
+import { useDraftForm } from "@/hooks/useDraftForm";
+type DraftQ = { question: string; options: string[]; correctIndex: number };
+import { Check, ExternalLink, Loader2, Pencil, Plus, Sparkles, Trash2 } from "lucide-react";
 import { useServerFn } from "@tanstack/react-start";
 import { aiGenerateQuiz } from "@/lib/quiz-ai.functions";
 import { Button } from "@/components/ui/button";
@@ -24,6 +26,8 @@ export function QuizTab() {
   const [aiCount, setAiCount] = useState(10);
   const [aiNote, setAiNote] = useState("");
   const [aiBusy, setAiBusy] = useState(false);
+  const [approving, setApproving] = useState(false);
+  const [draft, setDraft, discardDraft] = useDraftForm<{ courseId: string; items: DraftQ[] }>("ai-quiz");
   const generateQuiz = useServerFn(aiGenerateQuiz);
 
   const { data: courses } = useQuery({
@@ -62,16 +66,36 @@ export function QuizTab() {
     setAiBusy(true);
     try {
       const generated = await generateQuiz({ data: { courseId, count: aiCount, instructions: aiNote } });
-      const start = questions?.length ?? 0;
-      const { error } = await supabase.from("quiz_questions").insert(
-        generated.map((q, i) => ({ course_id: courseId, question: q.question, options: q.options, correct_index: q.correctIndex, sort_order: start + i })),
-      );
-      if (error) throw new Error(error.message);
-      toast.success(`AI ne ${generated.length} sawal add kar diye. Neeche check kar lein.`);
-      await qc.invalidateQueries({ queryKey: ["admin-quiz", courseId] });
+      setDraft({ courseId, items: generated });
+      toast.success(`AI ne ${generated.length} sawal draft mein rakh diye. Review kar ke approve karein.`);
     } catch (e) {
       toast.error(e instanceof Error ? e.message : "AI quiz nahi bana saka");
     } finally { setAiBusy(false); }
+  };
+
+  const draftItems = draft && draft.courseId === courseId ? draft.items : [];
+  const editDraft = (i: number, patch: Partial<DraftQ>) =>
+    setDraft((d) => (d ? { ...d, items: d.items.map((q, j) => (j === i ? { ...q, ...patch } : q)) } : d));
+  const approveDraft = async () => {
+    const clean = draftItems
+      .map((q) => {
+        const opts = q.options.map((o) => o.trim());
+        const correctText = opts[q.correctIndex];
+        const kept = opts.filter(Boolean);
+        return { question: q.question.trim(), options: kept, correct_index: correctText ? kept.indexOf(correctText) : -1 };
+      })
+      .filter((q) => q.question.length >= 3 && q.options.length >= 2 && q.correct_index >= 0);
+    if (!clean.length) { toast.error("Koi valid sawal nahi hai."); return; }
+    setApproving(true);
+    const start = questions?.length ?? 0;
+    const { error } = await supabase.from("quiz_questions").insert(
+      clean.map((q, i) => ({ ...q, course_id: courseId, sort_order: start + i })),
+    );
+    setApproving(false);
+    if (error) { toast.error(error.message); return; }
+    discardDraft();
+    toast.success(`${clean.length} sawal approve ho gaye — ab students ko nazar aayenge.`);
+    await qc.invalidateQueries({ queryKey: ["admin-quiz", courseId] });
   };
 
   return (
@@ -96,6 +120,34 @@ export function QuizTab() {
         <Button disabled={aiBusy || !courseId} onClick={() => void runAi()}>
           {aiBusy ? <><Loader2 className="h-4 w-4 animate-spin" /> AI quiz bana raha hai…</> : <><Sparkles className="h-4 w-4" /> Generate with AI</>}
         </Button>
+        {draftItems.length > 0 && (
+          <div className="space-y-3 border-t border-border pt-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <p className="font-medium">Draft — {draftItems.length} sawal <Badge variant="secondary">Students ko abhi nazar nahi aate</Badge></p>
+            </div>
+            {draftItems.map((q, i) => (
+              <div key={i} data-testid="draft-question" className="space-y-2 rounded-lg border border-border p-3">
+                <div className="flex items-start gap-2">
+                  <Textarea rows={2} maxLength={1000} value={q.question} onChange={(e) => editDraft(i, { question: e.target.value })} aria-label={`Draft question ${i + 1}`} />
+                  <Button size="sm" variant="ghost" aria-label="Remove draft question"
+                    onClick={() => setDraft((d) => (d ? { ...d, items: d.items.filter((_, j) => j !== i) } : d))}><Trash2 className="h-4 w-4" /></Button>
+                </div>
+                <div className="grid gap-2 sm:grid-cols-2">
+                  {q.options.map((o, oi) => (
+                    <label key={oi} className="flex items-center gap-2 text-sm">
+                      <input type="radio" name={`draft-${i}`} checked={q.correctIndex === oi} onChange={() => editDraft(i, { correctIndex: oi })} aria-label={`Draft ${i + 1} option ${oi + 1} correct`} />
+                      <Input maxLength={300} value={o} onChange={(e) => editDraft(i, { options: q.options.map((x, j) => (j === oi ? e.target.value : x)) })} />
+                    </label>
+                  ))}
+                </div>
+              </div>
+            ))}
+            <div className="flex flex-wrap gap-2">
+              <Button disabled={approving} onClick={() => void approveDraft()}><Check className="h-4 w-4" /> Approve & publish</Button>
+              <Button variant="outline" onClick={discardDraft}>Discard draft</Button>
+            </div>
+          </div>
+        )}
       </div>
       ) : (
       <div className="space-y-3 rounded-xl border border-border bg-card p-5">
