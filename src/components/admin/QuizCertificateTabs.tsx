@@ -1,7 +1,9 @@
 import { useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
-import { ExternalLink, Plus, Trash2 } from "lucide-react";
+import { ExternalLink, Loader2, Pencil, Plus, Sparkles, Trash2 } from "lucide-react";
+import { useServerFn } from "@tanstack/react-start";
+import { aiGenerateQuiz } from "@/lib/quiz-ai.functions";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -18,6 +20,11 @@ export function QuizTab() {
   const [question, setQuestion] = useState("");
   const [options, setOptions] = useState(["", "", "", ""]);
   const [correct, setCorrect] = useState(0);
+  const [mode, setMode] = useState<"manual" | "ai">("manual");
+  const [aiCount, setAiCount] = useState(10);
+  const [aiNote, setAiNote] = useState("");
+  const [aiBusy, setAiBusy] = useState(false);
+  const generateQuiz = useServerFn(aiGenerateQuiz);
 
   const { data: courses } = useQuery({
     queryKey: ["admin-course-list"],
@@ -50,6 +57,23 @@ export function QuizTab() {
     await qc.invalidateQueries({ queryKey: ["admin-quiz", courseId] });
   };
 
+  const runAi = async () => {
+    if (!courseId) { toast.error("Pehle course select karein."); return; }
+    setAiBusy(true);
+    try {
+      const generated = await generateQuiz({ data: { courseId, count: aiCount, instructions: aiNote } });
+      const start = questions?.length ?? 0;
+      const { error } = await supabase.from("quiz_questions").insert(
+        generated.map((q, i) => ({ course_id: courseId, question: q.question, options: q.options, correct_index: q.correctIndex, sort_order: start + i })),
+      );
+      if (error) throw new Error(error.message);
+      toast.success(`AI ne ${generated.length} sawal add kar diye. Neeche check kar lein.`);
+      await qc.invalidateQueries({ queryKey: ["admin-quiz", courseId] });
+    } catch (e) {
+      toast.error(e instanceof Error ? e.message : "AI quiz nahi bana saka");
+    } finally { setAiBusy(false); }
+  };
+
   return (
     <div className="space-y-5">
       <div className="space-y-3 rounded-xl border border-border bg-card p-5">
@@ -57,6 +81,24 @@ export function QuizTab() {
           <option value="">Select course…</option>
           {courses?.map((c) => <option key={c.id} value={c.id}>{c.title}</option>)}
         </select>
+        <div className="grid grid-cols-2 gap-2">
+          <Button variant={mode === "manual" ? "default" : "outline"} onClick={() => setMode("manual")}><Pencil className="h-4 w-4" /> Manually add quiz</Button>
+          <Button variant={mode === "ai" ? "default" : "outline"} onClick={() => setMode("ai")}><Sparkles className="h-4 w-4" /> AI add quiz</Button>
+        </div>
+      </div>
+      {mode === "ai" ? (
+      <div className="space-y-3 rounded-xl border border-border bg-card p-5">
+        <p className="text-sm text-muted-foreground">AI course ke title, description aur lectures dekh kar khud MCQ sawal aur sahi jawab bana dega. Baad mein aap koi bhi sawal delete kar sakte hain.</p>
+        <label className="block text-sm">Kitne sawal?
+          <Input type="number" min={3} max={25} value={aiCount} onChange={(e) => setAiCount(Math.min(25, Math.max(3, Number(e.target.value) || 10)))} />
+        </label>
+        <Textarea rows={2} maxLength={500} placeholder="Extra hidayat (optional), e.g. Urdu mein sawal, practical sawal zyada" value={aiNote} onChange={(e) => setAiNote(e.target.value)} />
+        <Button disabled={aiBusy || !courseId} onClick={() => void runAi()}>
+          {aiBusy ? <><Loader2 className="h-4 w-4 animate-spin" /> AI quiz bana raha hai…</> : <><Sparkles className="h-4 w-4" /> Generate with AI</>}
+        </Button>
+      </div>
+      ) : (
+      <div className="space-y-3 rounded-xl border border-border bg-card p-5">
         <Textarea rows={2} maxLength={1000} placeholder="Question" value={question} onChange={(e) => setQuestion(e.target.value)} />
         <div className="grid gap-2 sm:grid-cols-2">
           {options.map((o, i) => (
@@ -69,6 +111,7 @@ export function QuizTab() {
         <p className="text-xs text-muted-foreground">Select the circle next to the correct answer. Students need 70% to pass.</p>
         <Button onClick={() => void add()}><Plus className="h-4 w-4" /> Add question</Button>
       </div>
+      )}
       {courseId && (
         <div className="space-y-3">
           {!questions?.length && <p className="text-sm text-muted-foreground">No questions for this course yet.</p>}
