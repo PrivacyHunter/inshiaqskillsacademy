@@ -16,6 +16,7 @@
 - Serve brand images from `public/brand` via `BRAND` in `src/lib/site.ts`; Lovable-only asset URLs break on external hosts like Vercel.
 - Play lectures only through `src/components/WatermarkPlayer.tsx`, which converts share links to embeds and overlays a per-user moving watermark; never link raw video URLs.
 - Grade quizzes only in `src/lib/quiz.functions.ts` (answers never sent to the browser); certificate fee and number are enforced by a DB trigger.
+- Configure numbered certificate ads and delivery availability/pricing through shared settings; server-issued watch ticks and distinct completed slots gate digital certificates, and a database guard validates delivery requests and advance/COD choice.
 
 - Generate free certificate previews and downloads with one PDF renderer so their logo watermarks cannot diverge.
 - Derive course billing mode from current course data, not enrollment amount, so free-to-paid changes restore payment controls.

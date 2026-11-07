@@ -50,6 +50,13 @@
       "when": 1793708904119,
       "tag": "0006_course_media_storage_policies",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1794028597332,
+      "tag": "0007_certificate_delivery_and_timed_ads",
+      "breakpoints": true
     }
   ]
 }

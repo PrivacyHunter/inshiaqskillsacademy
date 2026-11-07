@@ -22,5 +22,5 @@ export const BRAND = {
   emblem: { url: "/brand/inshiaq-emblem.png" },
 };
 
-/** Certificate fee (PKR) incl. home delivery — DB trigger enforces the same value. */
-export const CERTIFICATE_FEE = 1500;
+/** Certificate fee (PKR) incl. home delivery — Default only; current delivery settings are enforced by the DB trigger. */
+export const CERTIFICATE_FEE = 2000;

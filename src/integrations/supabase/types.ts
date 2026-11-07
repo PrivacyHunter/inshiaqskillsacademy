@@ -16,25 +16,34 @@ export type Database = {
     Tables: {
       ad_views: {
         Row: {
+          ad_index: number | null
           completed_at: string | null
           course_id: string
           id: string
+          last_tick_at: string
           started_at: string
           user_id: string
+          watched_seconds: number
         }
         Insert: {
+          ad_index?: number | null
           completed_at?: string | null
           course_id: string
           id?: string
+          last_tick_at?: string
           started_at?: string
           user_id: string
+          watched_seconds?: number
         }
         Update: {
+          ad_index?: number | null
           completed_at?: string | null
           course_id?: string
           id?: string
+          last_tick_at?: string
           started_at?: string
           user_id?: string
+          watched_seconds?: number
         }
         Relationships: [
           {
@@ -94,6 +103,7 @@ export type Database = {
           full_name: string
           id: string
           payment_method_name: string | null
+          payment_timing: string
           phone: string
           proof_url: string | null
           score_percent: number | null
@@ -113,6 +123,7 @@ export type Database = {
           full_name: string
           id?: string
           payment_method_name?: string | null
+          payment_timing?: string
           phone: string
           proof_url?: string | null
           score_percent?: number | null
@@ -132,6 +143,7 @@ export type Database = {
           full_name?: string
           id?: string
           payment_method_name?: string | null
+          payment_timing?: string
           phone?: string
           proof_url?: string | null
           score_percent?: number | null

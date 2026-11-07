@@ -1,9 +1,8 @@
-import { useEffect, useMemo, useState } from "react";
+import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { toast } from "sonner";
-import { Download, Save } from "lucide-react";
+import { Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Textarea } from "@/components/ui/textarea";
 import { supabase } from "@/integrations/supabase/client";
 
 function toCsv(rows: Record<string, unknown>[]) {
@@ -33,13 +32,6 @@ export function ReportsTab() {
     queryKey: ["report-certs"],
     queryFn: async () => (await supabase.from("certificate_requests").select("*").order("created_at", { ascending: false })).data ?? [],
   });
-  const { data: adSetting } = useQuery({
-    queryKey: ["setting-ad-videos"],
-    queryFn: async () => (await supabase.from("site_settings").select("value").eq("key", "ad_videos").maybeSingle()).data?.value ?? "",
-  });
-  const [ads, setAds] = useState("");
-  useEffect(() => setAds(adSetting ?? ""), [adSetting]);
-
   const monthly = useMemo(() => {
     const m: Record<string, { course: number; cert: number; count: number }> = {};
     for (const p of pays ?? []) {
@@ -65,10 +57,6 @@ export function ReportsTab() {
   const exportStudents = async () => save("students", (await supabase.from("profiles").select("full_name,email,phone,whatsapp,created_at").order("created_at")).data ?? []);
   const exportAudit = async () => save("audit-logs", (await supabase.from("audit_logs").select("created_at,actor_id,action,entity_type,entity_id,new_data").order("created_at", { ascending: false }).limit(5000)).data ?? []);
   const exportRevenue = () => save("monthly-revenue", monthly.map(([month, v]) => ({ month, approved_payments: v.count, course_revenue: v.course, certificate_revenue: v.cert, total: v.course + v.cert })));
-  const saveAds = async () => {
-    const { error } = await supabase.from("site_settings").upsert({ key: "ad_videos", value: ads.trim(), updated_at: new Date().toISOString() });
-    if (error) toast.error(error.message); else toast.success("Ad videos saved");
-  };
 
   return (
     <div className="space-y-8">
@@ -98,12 +86,6 @@ export function ReportsTab() {
         </div>
       </div>
 
-      <div className="rounded-2xl border border-border bg-card p-6 shadow-soft">
-        <h2 className="font-display text-xl">Free certificate ads</h2>
-        <p className="text-sm text-muted-foreground">One video link per line (YouTube, Drive, Vimeo or .mp4). Students watch 10 ads × 1 minute for a free e-certificate.</p>
-        <Textarea rows={6} className="mt-3" value={ads} onChange={(e) => setAds(e.target.value)} placeholder="https://youtu.be/..." />
-        <Button className="mt-3" onClick={() => void saveAds()}><Save className="h-4 w-4" /> Save ads</Button>
-      </div>
     </div>
   );
 }

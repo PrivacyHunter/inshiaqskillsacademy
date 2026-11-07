@@ -13,6 +13,7 @@ import { Badge } from "@/components/ui/badge";
 import { supabase } from "@/integrations/supabase/client";
 import { useRealtimeQueries } from "@/hooks/useRealtimeQueries";
 import { formatPrice } from "@/lib/site";
+import { CertificateSettings } from "@/components/admin/CertificateSettings";
 
 const selectCls = "h-9 rounded-md border border-input bg-background px-3 text-sm";
 
@@ -45,7 +46,9 @@ export function QuizTab() {
     if (!courseId || question.trim().length < 3 || opts.length < 2 || !options[correct]?.trim()) {
       toast.error("Select course, write question, at least 2 options and mark the correct one."); return;
     }
-    const cleanCorrect = opts.indexOf(options[correct]!.trim());
+    const correctOption = options[correct]?.trim();
+    if (!correctOption) return;
+    const cleanCorrect = opts.indexOf(correctOption);
     const { error } = await supabase.from("quiz_questions").insert({
       course_id: courseId, question: question.trim(), options: opts, correct_index: cleanCorrect, sort_order: questions?.length ?? 0,
     });
@@ -209,6 +212,7 @@ export function CertificatesTab() {
 
   return (
     <div className="space-y-4">
+      <CertificateSettings />
       {!data?.length && <p className="rounded-xl border border-dashed border-border p-8 text-center text-sm text-muted-foreground">No certificate requests yet.</p>}
       {data?.map((r) => (
         <div key={r.id} className="rounded-2xl border border-border bg-card p-5 shadow-soft">
@@ -225,8 +229,8 @@ export function CertificatesTab() {
           <Textarea className="mt-3" rows={2} maxLength={500} placeholder="Message for student (optional), e.g. courier tracking number"
             value={msg[r.id] ?? ""} onChange={(e) => setMsg((m) => ({ ...m, [r.id]: e.target.value }))} />
           <div className="mt-3 flex flex-wrap gap-2">
-            {r.proof_url && <Button size="sm" variant="outline" onClick={() => void openProof(r.proof_url!)}><ExternalLink className="h-4 w-4" /> View proof</Button>}
-            <Button size="sm" onClick={() => void setStatus(r.id, "approved")}>Approve payment</Button>
+            {r.proof_url && <Button size="sm" variant="outline" onClick={() => { if (r.proof_url) void openProof(r.proof_url); }}><ExternalLink className="h-4 w-4" /> View proof</Button>}
+            <Button size="sm" onClick={() => void setStatus(r.id, "approved")}>{r.payment_timing === "cod" ? "Approve COD request" : "Approve payment"}</Button>
             <Button size="sm" variant="secondary" onClick={() => void setStatus(r.id, "delivered")}>Mark delivered</Button>
             <Button size="sm" variant="destructive" onClick={() => void setStatus(r.id, "rejected")}>Reject</Button>
           </div>
