@@ -12,11 +12,11 @@
 - [x] Phase 2: watermark player, download protection, modules, sequential unlock, notes, resume.
 - [ ] Admin panel pass (deferred by user): module field, real courses/prices/links, free content, CSV/Excel + revenue report.
 - [x] Coupon total + per-person limits; free courses also issue a challan.
-- [x] Final quiz (70% pass) after all lectures + certificate request (PKR 1500, home delivery) with admin Quiz/Certificates tabs.
+- [x] Final quiz (70% pass) after all lectures + certificate requests with admin Quiz/Certificates tabs.
 - [x] Free e-certificate (institute logo watermark) after quiz pass.
-- [ ] Twenty individually configured timed ads with completion submit and server-side progress checks.
-- [ ] Admin-editable certificate delivery fee, lock/notice and advance/COD payment choice.
-- [ ] Verify admin settings and student certificate flow.
+- [x] Twenty individually configured timed ads with completion submit and server-side progress checks.
+- [x] Admin-editable certificate delivery fee, lock/notice and advance/COD payment choice.
+- [x] Verify admin settings save/reload and quiz-to-ad submission flow on a temporary course with the requesting admin account; paused timer and persisted progress checked, test course/media removed. Separate student-role and delivery-order submission checks remain unverified.
 
 - [x] Rename institute and replace uploaded logo across pages and PDFs.
 - [x] Free course voucher without payment UI; paid switches restore payment.
