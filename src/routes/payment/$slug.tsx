@@ -1,3 +1,4 @@
+import { seo } from "@/lib/seo";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
@@ -30,23 +31,8 @@ import { courseBilling, hasPaidApproval } from "@/lib/course-billing";
 import { useRealtimeQueries } from "@/hooks/useRealtimeQueries";
 
 export const Route = createFileRoute("/payment/$slug")({
-  head: ({ params }) => ({
-    meta: [
-      { title: `Payment — ${params.slug.replace(/-/g, " ")} | INSHIAQ SKILLS ACADEMY` },
-      {
-        name: "description",
-        content:
-          "Send your course fee, upload the payment screenshot and transaction ID. Admin approves and your course unlocks instantly.",
-      },
-      { property: "og:title", content: "Course Payment — INSHIAQ SKILLS ACADEMY" },
-      {
-        property: "og:description",
-        content: "Submit your payment proof and get instant access after approval.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: ({ params }) =>
+    seo({ title: "Course Fee Voucher", description: "Your course fee voucher and payment submission.", path: `/payment/${params.slug}`, noindex: true }),
   component: PaymentPage,
 });
 

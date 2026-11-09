@@ -1,3 +1,4 @@
+import { seo } from "@/lib/seo";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
@@ -23,19 +24,8 @@ import { WatermarkPlayer } from "@/components/WatermarkPlayer";
 import { hasPaidApproval } from "@/lib/course-billing";
 
 export const Route = createFileRoute("/courses/$slug")({
-  head: ({ params }) => ({
-    meta: [
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-      { title: `${params.slug.replace(/-/g, " ")} — INSHIAQ SKILLS ACADEMY` },
-      {
-        name: "description",
-        content: `Course details, lectures and enrollment for ${params.slug.replace(/-/g, " ")} at INSHIAQ SKILLS ACADEMY.`,
-      },
-      { property: "og:title", content: `Course — INSHIAQ SKILLS ACADEMY` },
-      { property: "og:description", content: "Course details, lectures and enrollment." },
-    ],
-  }),
+  head: ({ params }) =>
+    seo({ title: `${params.slug.replace(/-/g, " ")}`, description: "Course details, lectures and enrollment at INSHIAQ SKILLS ACADEMY.", path: `/courses/${params.slug}`, type: "article" }),
   component: CourseDetail,
 });
 

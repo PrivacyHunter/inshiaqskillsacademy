@@ -1,3 +1,4 @@
+import { seo } from "@/lib/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
@@ -27,20 +28,8 @@ import { BRAND as __B_emblem } from "@/lib/site";
 const emblem = __B_emblem.emblem;
 
 export const Route = createFileRoute("/profile")({
-  head: () => ({
-    meta: [
-      { title: "My Learning Dashboard — INSHIAQ SKILLS ACADEMY" },
-      {
-        name: "description",
-        content:
-          "Track your enrolled courses, lecture progress, payment status and free course access at INSHIAQ SKILLS ACADEMY.",
-      },
-      { property: "og:title", content: "My Learning Dashboard — INSHIAQ SKILLS ACADEMY" },
-      { property: "og:description", content: "Your courses, progress and payment status." },
-      { property: "og:type", content: "profile" },
-      { name: "twitter:card", content: "summary" },
-    ],
-  }),
+  head: () =>
+    seo({ title: "My Learning", description: "Your enrolled courses, progress, quiz results and certificates.", path: "/profile", noindex: true }),
   component: ProfilePage,
 });
 

@@ -1,3 +1,4 @@
+import { seo } from "@/lib/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowRight, BadgeCheck, GraduationCap, Radio } from "lucide-react";
@@ -11,23 +12,8 @@ import { useCoursesNotice } from "@/hooks/useCoursesNotice";
 import { CoursesNotice } from "@/components/CoursesNotice";
 
 export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-      { title: "INSHIAQ SKILLS ACADEMY — Free & Paid Skill Courses in Urdu" },
-      {
-        name: "description",
-        content:
-          "Learn freelancing, design, e-commerce and computer skills with INSHIAQ SKILLS ACADEMY. Free and paid courses plus live training sessions since 2023.",
-      },
-      { property: "og:title", content: "INSHIAQ SKILLS ACADEMY — Empowering Minds | Building Futures" },
-      {
-        property: "og:description",
-        content: "Free and paid online courses with live training sessions. Teaching since 2023.",
-      },
-    ],
-  }),
+  head: () =>
+    seo({ title: "Home", description: "Learn freelancing, graphic design, e-commerce and computer skills in Urdu. Free and paid courses plus live training sessions since 2023.", path: "/" }),
   component: Home,
 });
 

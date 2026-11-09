@@ -1,3 +1,4 @@
+import { seo } from "@/lib/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
@@ -11,23 +12,8 @@ import { useCoursesNotice } from "@/hooks/useCoursesNotice";
 import { CoursesNotice } from "@/components/CoursesNotice";
 
 export const Route = createFileRoute("/courses/")({
-  head: () => ({
-    meta: [
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-      { title: "All Courses — INSHIAQ SKILLS ACADEMY" },
-      {
-        name: "description",
-        content:
-          "Browse every free and paid course at INSHIAQ SKILLS ACADEMY: freelancing, graphic design, e-commerce, computer basics and more.",
-      },
-      { property: "og:title", content: "All Courses — INSHIAQ SKILLS ACADEMY" },
-      {
-        property: "og:description",
-        content: "Browse free and paid skill courses taught in Urdu.",
-      },
-    ],
-  }),
+  head: () =>
+    seo({ title: "Courses", description: "Browse every free and paid course at INSHIAQ SKILLS ACADEMY: freelancing, graphic design, e-commerce, computer basics and more.", path: "/courses" }),
   component: CoursesPage,
 });
 

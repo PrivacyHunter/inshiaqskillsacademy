@@ -1,3 +1,4 @@
+import { seo } from "@/lib/seo";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { toast } from "sonner";
@@ -8,16 +9,8 @@ import { Label } from "@/components/ui/label";
 import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/reset-password")({
-  head: () => ({
-    meta: [
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-      { title: "Reset Password — INSHIAQ SKILLS ACADEMY" },
-      { name: "description", content: "Set a new password for your INSHIAQ SKILLS ACADEMY account." },
-      { property: "og:title", content: "Reset Password — INSHIAQ SKILLS ACADEMY" },
-      { property: "og:description", content: "Choose a new password for your account." },
-    ],
-  }),
+  head: () =>
+    seo({ title: "Reset Password", description: "Set a new password for your INSHIAQ SKILLS ACADEMY account.", path: "/reset-password", noindex: true }),
   component: ResetPassword,
 });
 

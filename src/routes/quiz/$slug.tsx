@@ -1,3 +1,4 @@
+import { seo } from "@/lib/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
@@ -18,16 +19,8 @@ import { FreeCertificate } from "@/components/FreeCertificate";
 import { deliverySettings } from "@/lib/certificate-settings";
 
 export const Route = createFileRoute("/quiz/$slug")({
-  head: () => ({
-    meta: [
-      { title: "Final Quiz & Certificate — INSHIAQ SKILLS ACADEMY" },
-      { name: "description", content: "Pass the final course quiz with 70% and apply for your INSHIAQ certificate with home delivery." },
-      { property: "og:title", content: "Final Quiz & Certificate — INSHIAQ SKILLS ACADEMY" },
-      { property: "og:description", content: "Take the course quiz and apply for your certificate." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-    ],
-  }),
+  head: ({ params }) =>
+    seo({ title: "Course Quiz", description: "Final course quiz and certificate.", path: `/quiz/${params.slug}`, noindex: true }),
   component: QuizPage,
 });
 

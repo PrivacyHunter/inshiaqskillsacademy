@@ -1,3 +1,4 @@
+import { seo } from "@/lib/seo";
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
@@ -13,20 +14,8 @@ import { supabase } from "@/integrations/supabase/client";
 import { SITE } from "@/lib/site";
 
 export const Route = createFileRoute("/contact")({
-  head: () => ({
-    meta: [
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-      { title: "Contact Us — INSHIAQ SKILLS ACADEMY" },
-      {
-        name: "description",
-        content:
-          "Questions about a course, payment or live session? Contact the INSHIAQ SKILLS ACADEMY team by email, WhatsApp or the contact form.",
-      },
-      { property: "og:title", content: "Contact INSHIAQ SKILLS ACADEMY" },
-      { property: "og:description", content: "Get in touch about courses, payments and sessions." },
-    ],
-  }),
+  head: () =>
+    seo({ title: "Contact", description: "Contact INSHIAQ SKILLS ACADEMY for course enquiries, payments and support at asicourseinstitute@gmail.com.", path: "/contact" }),
   component: ContactPage,
 });
 

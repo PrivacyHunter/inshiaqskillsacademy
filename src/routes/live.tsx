@@ -1,3 +1,4 @@
+import { seo } from "@/lib/seo";
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { CalendarClock, Radio } from "lucide-react";
@@ -10,20 +11,8 @@ const emblem = __B_emblem.emblem;
 import { SITE } from "@/lib/site";
 
 export const Route = createFileRoute("/live")({
-  head: () => ({
-    meta: [
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-      { title: "Live Training Sessions — INSHIAQ SKILLS ACADEMY" },
-      {
-        name: "description",
-        content:
-          "Join live online training sessions with INSHIAQ SKILLS ACADEMY instructors. Ask questions in real time and learn faster.",
-      },
-      { property: "og:title", content: "Live Training Sessions — INSHIAQ SKILLS ACADEMY" },
-      { property: "og:description", content: "Join our live classes and learn in real time." },
-    ],
-  }),
+  head: () =>
+    seo({ title: "Live Sessions", description: "Join live training sessions with INSHIAQ SKILLS ACADEMY instructors and learn skills in real time.", path: "/live" }),
   component: LivePage,
 });
 

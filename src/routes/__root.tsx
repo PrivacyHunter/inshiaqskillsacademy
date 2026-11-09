@@ -75,6 +75,9 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   );
 }
 
+const GSC_VERIFICATION = "";
+const GA4_ID = "";
+
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
     meta: [
@@ -93,11 +96,41 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         content: "Free and paid skill courses with live training sessions. Learning since 2023.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:site_name", content: "Inshiaq Skills Academy" },
       { name: "twitter:card", content: "summary_large_image" },
+      // Google Search Console backup verification: paste your code into content.
+      ...(GSC_VERIFICATION ? [{ name: "google-site-verification", content: GSC_VERIFICATION }] : []),
+    ],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": ["Organization", "EducationalOrganization"],
+          name: "INSHIAQ SKILLS ACADEMY",
+          url: "https://inshiaqskillsacademy.tech",
+          logo: "https://inshiaqskillsacademy.tech/brand/inshiaq-logo.png",
+          slogan: "Empowering Minds | Building Futures",
+          foundingDate: "2023",
+          email: "asicourseinstitute@gmail.com",
+          sameAs: ["https://whatsapp.com/channel/0029VaDVwyD7T8bQTsUGwN1f"],
+        }),
+      },
+      // GA4 slot: set GA4_ID (e.g. "G-XXXXXXX") to enable tracking.
+      ...(GA4_ID
+        ? [
+            { src: `https://www.googletagmanager.com/gtag/js?id=${GA4_ID}`, async: true },
+            {
+              children: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${GA4_ID}');`,
+            },
+          ]
+        : []),
     ],
     links: [
       { rel: "stylesheet", href: appCss },
       { rel: "icon", type: "image/png", href: "/favicon.png" },
+      { rel: "icon", href: "/favicon.ico", sizes: "any" },
+      { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {

@@ -1,3 +1,4 @@
+import { seo } from "@/lib/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { Award, HeartHandshake, Target } from "lucide-react";
@@ -9,20 +10,8 @@ import { BRAND as __B_logo } from "@/lib/site";
 const logo = __B_logo.logo;
 
 export const Route = createFileRoute("/about")({
-  head: () => ({
-    meta: [
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-      { title: "About Us — INSHIAQ SKILLS ACADEMY" },
-      {
-        name: "description",
-        content:
-          "INSHIAQ SKILLS ACADEMY has been teaching practical, affordable skill courses in Urdu since 2023. Learn about our mission and teaching style.",
-      },
-      { property: "og:title", content: "About INSHIAQ SKILLS ACADEMY" },
-      { property: "og:description", content: "Practical skill training in Urdu since 2023." },
-    ],
-  }),
+  head: () =>
+    seo({ title: "About Us", description: "Learn about INSHIAQ SKILLS ACADEMY, our mission and how we teach practical job-ready skills in Urdu since 2023.", path: "/about" }),
   component: AboutPage,
 });
 

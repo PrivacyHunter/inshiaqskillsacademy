@@ -1,3 +1,4 @@
+import { seo } from "@/lib/seo";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
@@ -20,20 +21,8 @@ const searchSchema = z.object({
 
 export const Route = createFileRoute("/auth")({
   validateSearch: searchSchema,
-  head: () => ({
-    meta: [
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-      { title: "Login or Sign Up — INSHIAQ SKILLS ACADEMY" },
-      {
-        name: "description",
-        content:
-          "Create your free INSHIAQ SKILLS ACADEMY account to access free courses, submit payments and join live sessions.",
-      },
-      { property: "og:title", content: "Login or Sign Up — INSHIAQ SKILLS ACADEMY" },
-      { property: "og:description", content: "Access your courses and live sessions." },
-    ],
-  }),
+  head: () =>
+    seo({ title: "Login & Sign Up", description: "Log in or create your INSHIAQ SKILLS ACADEMY account to enroll in courses and track your learning.", path: "/auth" }),
   component: AuthPage,
 });
 

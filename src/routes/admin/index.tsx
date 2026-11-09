@@ -1,3 +1,4 @@
+import { seo } from "@/lib/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
@@ -56,20 +57,8 @@ import { BRAND as __B_emblem } from "@/lib/site";
 const emblem = __B_emblem.emblem;
 
 export const Route = createFileRoute("/admin/")({
-  head: () => ({
-    meta: [
-      { title: "Admin Panel — INSHIAQ SKILLS ACADEMY" },
-      {
-        name: "description",
-        content:
-          "Manage courses, lectures, student payments, approvals, payment methods and live sessions for INSHIAQ SKILLS ACADEMY.",
-      },
-      { property: "og:title", content: "Admin Panel — INSHIAQ SKILLS ACADEMY" },
-      { property: "og:description", content: "Institute management dashboard." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-    ],
-  }),
+  head: () =>
+    seo({ title: "Admin", description: "Admin panel.", path: "/admin", noindex: true }),
   component: AdminPage,
 });
 

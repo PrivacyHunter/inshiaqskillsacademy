@@ -1,3 +1,4 @@
+import { seo } from "@/lib/seo";
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { Gift } from "lucide-react";
@@ -8,20 +9,8 @@ import { useCoursesNotice } from "@/hooks/useCoursesNotice";
 import { CoursesNotice } from "@/components/CoursesNotice";
 
 export const Route = createFileRoute("/free")({
-  head: () => ({
-    meta: [
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-      { title: "Free Courses — INSHIAQ SKILLS ACADEMY" },
-      {
-        name: "description",
-        content:
-          "Completely free courses from INSHIAQ SKILLS ACADEMY. No payment required — sign up and start learning today.",
-      },
-      { property: "og:title", content: "Free Courses — INSHIAQ SKILLS ACADEMY" },
-      { property: "og:description", content: "Free skill courses, no payment required." },
-    ],
-  }),
+  head: () =>
+    seo({ title: "Free Courses", description: "Start learning today with free online courses in Urdu from INSHIAQ SKILLS ACADEMY, with free e-certificates.", path: "/free" }),
   component: FreePage,
 });
 
