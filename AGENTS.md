@@ -22,3 +22,4 @@
 - Derive course billing mode from current course data, not enrollment amount, so free-to-paid changes restore payment controls.
 - Store the global courses notice and optional UTC launch deadline in site_settings and derive countdown/availability through the shared hook across catalog surfaces; admin dates use Pakistan time and writes use the existing RLS-protected client, so deadlines need no background database job.
 - Encode document type and database-issued number in QR codes through one PDF helper; QR codes identify documents and are not proof of payment or authenticity.
+- Generate sitemap.xml from a server route listing only published course slugs, and none while the courses notice is active; static files would go stale.

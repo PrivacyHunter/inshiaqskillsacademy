@@ -45,9 +45,18 @@ export async function createFreeCertificatePdf(c: FreeCertificateData) {
     .text(`Final quiz score: ${c.score}%`, 148.5, 147, { align: "center" });
 
   const d = new Date(c.date).toLocaleDateString("en-PK", { day: "2-digit", month: "long", year: "numeric" });
-  doc.addImage(await createDocumentQr("certificate", c.certNo), "PNG", 246, 148, 26, 26);
-  doc.setFontSize(10).text(`Date: ${d}`, 30, 182).text(`Certificate No: ${c.certNo}`, 267, 182, { align: "right" });
-  doc.setFontSize(8).setTextColor(120, 120, 120).text(`${SITE.tagline} · Free e-certificate`, 148.5, 190, { align: "center" });
+  // Signatures: script-style names over a signing line, as in the approved design.
+  const sign = (x: number, name: string, role: string) => {
+    doc.setTextColor(...navy).setFont("times", "bolditalic").setFontSize(22).text(name, x, 163, { align: "center" });
+    doc.setDrawColor(40, 40, 40).setLineWidth(0.4).line(x - 32, 167, x + 32, 167);
+    doc.setFont("helvetica", "bold").setFontSize(11).text(name, x, 173, { align: "center" });
+    doc.setTextColor(60, 60, 60).setFont("helvetica", "normal").setFontSize(10).text(role, x, 178, { align: "center" });
+  };
+  sign(65, "Shiza Asiam", "Managing Director");
+  sign(232, "Aqib Asif", "Academic Dean");
+  doc.addImage(await createDocumentQr("certificate", c.certNo), "PNG", 136, 152, 25, 25);
+  doc.setTextColor(60, 60, 60).setFontSize(10).text(`Date: ${d}`, 30, 186).text(`Certificate No: ${c.certNo}`, 267, 186, { align: "right" });
+  doc.setFontSize(8).setTextColor(120, 120, 120).text(`${SITE.tagline} · Free e-certificate`, 148.5, 193, { align: "center" });
   return doc;
 }
 
