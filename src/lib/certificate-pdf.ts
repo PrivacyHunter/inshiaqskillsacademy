@@ -1,5 +1,7 @@
 import { SITE, BRAND } from "@/lib/site";
 import { createDocumentQr } from "@/lib/document-qr";
+import shizaSignature from "@/assets/shiza-aslam-signature.png.asset.json";
+import aqibSignature from "@/assets/aqib-asif-signature.png.asset.json";
 
 async function loadImage(url: string) {
   const blob = await (await fetch(url)).blob();
@@ -45,15 +47,15 @@ export async function createFreeCertificatePdf(c: FreeCertificateData) {
     .text(`Final quiz score: ${c.score}%`, 148.5, 147, { align: "center" });
 
   const d = new Date(c.date).toLocaleDateString("en-PK", { day: "2-digit", month: "long", year: "numeric" });
-  // Signatures: script-style names over a signing line, as in the approved design.
-  const sign = (x: number, name: string, role: string) => {
-    doc.setTextColor(...navy).setFont("times", "bolditalic").setFontSize(22).text(name, x, 163, { align: "center" });
+  // Original handwritten signature pixels, shared by preview and download.
+  const sign = async (x: number, name: string, role: string, url: string, width: number, height: number) => {
+    doc.addImage(await loadImage(url), "PNG", x - width / 2, 165 - height, width, height);
     doc.setDrawColor(40, 40, 40).setLineWidth(0.4).line(x - 32, 167, x + 32, 167);
-    doc.setFont("helvetica", "bold").setFontSize(11).text(name, x, 173, { align: "center" });
+    doc.setTextColor(...navy).setFont("helvetica", "bold").setFontSize(11).text(name, x, 173, { align: "center" });
     doc.setTextColor(60, 60, 60).setFont("helvetica", "normal").setFontSize(10).text(role, x, 178, { align: "center" });
   };
-  sign(65, "Shiza Asiam", "Managing Director");
-  sign(232, "Aqib Asif", "Academic Dean");
+  await sign(65, "Shiza Aslam", "Managing Director", shizaSignature.url, 23, 22.33);
+  await sign(232, "Aqib Asif", "Academic Dean", aqibSignature.url, 54, 22.05);
   doc.addImage(await createDocumentQr("certificate", c.certNo), "PNG", 136, 152, 25, 25);
   doc.setTextColor(60, 60, 60).setFontSize(10).text(`Date: ${d}`, 30, 186).text(`Certificate No: ${c.certNo}`, 267, 186, { align: "right" });
   doc.setFontSize(8).setTextColor(120, 120, 120).text(`${SITE.tagline} · Free e-certificate`, 148.5, 193, { align: "center" });

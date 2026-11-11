@@ -19,6 +19,7 @@
 - Configure numbered certificate ads and delivery availability/pricing through shared settings; server-issued watch ticks and distinct completed slots gate digital certificates, and a database guard validates delivery requests and advance/COD choice.
 
 - Generate free certificate previews and downloads with one PDF renderer so their logo watermarks cannot diverge.
+- Render certificate signatures from cleaned original-upload image pointers, preserving handwriting and aspect ratio rather than generating or typesetting substitutes.
 - Derive course billing mode from current course data, not enrollment amount, so free-to-paid changes restore payment controls.
 - Store the global courses notice and optional UTC launch deadline in site_settings and derive countdown/availability through the shared hook across catalog surfaces; admin dates use Pakistan time and writes use the existing RLS-protected client, so deadlines need no background database job.
 - Encode document type and database-issued number in QR codes through one PDF helper; QR codes identify documents and are not proof of payment or authenticity.
