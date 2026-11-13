@@ -57,6 +57,20 @@
       "when": 1794028597332,
       "tag": "0007_certificate_delivery_and_timed_ads",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1794544441542,
+      "tag": "0008_restrict_scanned_public_and_lecture_access",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1794544559868,
+      "tag": "0009_remove_anonymous_contact_read_grant",
+      "breakpoints": true
     }
   ]
 }
