@@ -26,3 +26,5 @@
 - [x] Verify admin notice save/readback with authenticated admin; restore original settings after testing.
 - [x] Add admin launch date/time, public countdown and automatic courses opening; verified saved deadline and automatic course reveal without reload.
 - [x] Fix three scanned security findings for lecture storage, settings visibility and contact submissions; installed-policy/grant tests pass and basic rescan is clear. Contact/admin pages checked; separate student signed-video playback remains unverified.
+- [x] Enable built-in international course payments in test/live environments (live requires verification and review).
+- [ ] Currency rollout: worldwide selector, phone-country default and saved manual override; connect supported-currency course checkout after catalog/pricing setup. Printed certificate delivery remains separate PKR/COD.
