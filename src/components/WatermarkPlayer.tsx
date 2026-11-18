@@ -5,6 +5,8 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } f
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { supabase } from "@/integrations/supabase/client";
+import { useServerFn } from "@tanstack/react-start";
+import { rewardWatchTick } from "@/lib/rewards.functions";
 
 type Lecture = { id: string; title: string; video_url: string | null; course_id: string };
 type Viewer = { id: string; email: string | null } | null;
@@ -40,6 +42,20 @@ export function WatermarkPlayer({
   const [note, setNote] = useState("");
   const [saving, setSaving] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
+  const rewardTick = useServerFn(rewardWatchTick);
+  const rewardPending = useRef(false);
+  const [watchRewardError, setWatchRewardError] = useState(false);
+  useEffect(() => {
+    setWatchRewardError(false);
+    if (!open || !viewer || !lecture || !canTakeNotes) return;
+    const timer = setInterval(() => {
+      const video = videoRef.current;
+      if (!video || video.paused || video.ended || video.readyState < 2 || document.visibilityState !== "visible" || video.playbackRate !== 1 || rewardPending.current) return;
+      rewardPending.current = true;
+      void rewardTick({ data: { lectureId: lecture.id } }).then(() => setWatchRewardError(false)).catch(() => setWatchRewardError(true)).finally(() => { rewardPending.current = false; });
+    }, 5000);
+    return () => clearInterval(timer);
+  }, [open, viewer?.id, lecture?.id, canTakeNotes, rewardTick]);
   const [signed, setSigned] = useState<string | null>(null);
   const isStored = !!lecture?.video_url?.startsWith("storage:");
   useEffect(() => {
@@ -158,6 +174,7 @@ export function WatermarkPlayer({
             <span className="ml-auto text-muted-foreground">Resumes where you left off</span>
           </div>
         )}
+        {watchRewardError && <p role="alert" className="text-xs text-destructive">Watch rewards could not be saved. Playback remains available.</p>}
 
         {canTakeNotes && viewer && (
           <div className="space-y-2">

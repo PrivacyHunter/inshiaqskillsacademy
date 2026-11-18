@@ -25,3 +25,6 @@
 - Encode document type and database-issued number in QR codes through one PDF helper; QR codes identify documents and are not proof of payment or authenticity.
 - Generate sitemap.xml from a server route listing only published course slugs, and none while the courses notice is active; static files would go stale.
 - Allowlist public site_settings keys, validate contact inserts with column-scoped grants, and bind private lecture reads to the exact saved lecture plus caller enrollment; this prevents new settings, submission metadata, and unrelated video files from leaking.
+- Keep reward balances, idempotent ledger credits, first-purchase commissions and reserved withdrawals atomic in protected database functions; verified sessions supply identities, never browser amounts or balances.
+- Fetch wallet conversion rates server-side with freshness checks and preserve the quoted rate on withdrawal requests; conversion is not a promise of payout-provider currency support.
+- Credit daily lecture rewards only through elapsed server watch ticks from direct video playback; opaque external embeds cannot prove playback and must not earn these rewards.

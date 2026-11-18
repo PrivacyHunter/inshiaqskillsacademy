@@ -71,6 +71,20 @@
       "when": 1794544559868,
       "tag": "0009_remove_anonymous_contact_read_grant",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1794982084592,
+      "tag": "0010_secure_reward_wallets",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1794982113999,
+      "tag": "0011_bind_reward_privileged_calls",
+      "breakpoints": true
     }
   ]
 }

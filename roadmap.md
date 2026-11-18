@@ -28,3 +28,5 @@
 - [x] Fix three scanned security findings for lecture storage, settings visibility and contact submissions; installed-policy/grant tests pass and basic rescan is clear. Contact/admin pages checked; separate student signed-video playback remains unverified.
 - [x] Enable built-in international course payments in test/live environments (live requires verification and review).
 - [ ] Currency rollout: worldwide selector, phone-country default and saved manual override; connect supported-currency course checkout after catalog/pricing setup. Printed certificate delivery remains separate PKR/COD.
+- [ ] Rewards: unique referrals, first paid purchase commission, verified tasks, coin wallet, currency estimates and manual withdrawal review.
+- [ ] Automatic reward payouts: requires a supported payout provider and funded verified account.

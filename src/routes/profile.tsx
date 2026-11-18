@@ -218,6 +218,7 @@ function ProfilePage() {
       <div className="mx-auto grid w-full max-w-6xl gap-10 px-4 py-12 lg:grid-cols-[1.6fr_1fr]">
         <div className="space-y-6">
           <h2 className="font-display text-2xl">My courses</h2>
+          <Button asChild variant="outline"><Link to="/wallet"><Gift className="h-4 w-4" /> Coins, referrals & withdrawals</Link></Button>
           {!enrollments?.length && (
             <p className="rounded-xl border border-dashed border-border p-8 text-center text-sm text-muted-foreground">
               You have not enrolled in any paid course yet.{" "}

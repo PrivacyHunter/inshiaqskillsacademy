@@ -18,6 +18,7 @@ import { Route as LiveRouteImport } from './routes/live'
 import { Route as ProfileRouteImport } from './routes/profile'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as WalletRouteImport } from './routes/wallet'
 import { Route as AdminIndexRouteImport } from './routes/admin/index'
 import { Route as CoursesIndexRouteImport } from './routes/courses/index'
 import { Route as CoursesSlugRouteImport } from './routes/courses/$slug'
@@ -69,6 +70,11 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
+const WalletRoute = WalletRouteImport.update({
+  id: '/wallet',
+  path: '/wallet',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AdminIndexRoute = AdminIndexRouteImport.update({
   id: '/admin/',
   path: '/admin/',
@@ -105,6 +111,7 @@ export interface FileRoutesByFullPath {
   '/profile': typeof ProfileRoute
   '/reset-password': typeof ResetPasswordRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/wallet': typeof WalletRoute
   '/courses/$slug': typeof CoursesSlugRoute
   '/payment/$slug': typeof PaymentSlugRoute
   '/quiz/$slug': typeof QuizSlugRoute
@@ -121,6 +128,7 @@ export interface FileRoutesByTo {
   '/profile': typeof ProfileRoute
   '/reset-password': typeof ResetPasswordRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/wallet': typeof WalletRoute
   '/courses/$slug': typeof CoursesSlugRoute
   '/payment/$slug': typeof PaymentSlugRoute
   '/quiz/$slug': typeof QuizSlugRoute
@@ -138,6 +146,7 @@ export interface FileRoutesById {
   '/profile': typeof ProfileRoute
   '/reset-password': typeof ResetPasswordRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/wallet': typeof WalletRoute
   '/courses/$slug': typeof CoursesSlugRoute
   '/payment/$slug': typeof PaymentSlugRoute
   '/quiz/$slug': typeof QuizSlugRoute
@@ -156,6 +165,7 @@ export interface FileRouteTypes {
     | '/profile'
     | '/reset-password'
     | '/sitemap.xml'
+    | '/wallet'
     | '/courses/$slug'
     | '/payment/$slug'
     | '/quiz/$slug'
@@ -172,6 +182,7 @@ export interface FileRouteTypes {
     | '/profile'
     | '/reset-password'
     | '/sitemap.xml'
+    | '/wallet'
     | '/courses/$slug'
     | '/payment/$slug'
     | '/quiz/$slug'
@@ -188,6 +199,7 @@ export interface FileRouteTypes {
     | '/profile'
     | '/reset-password'
     | '/sitemap.xml'
+    | '/wallet'
     | '/courses/$slug'
     | '/payment/$slug'
     | '/quiz/$slug'
@@ -205,6 +217,7 @@ export interface RootRouteChildren {
   ProfileRoute: typeof ProfileRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  WalletRoute: typeof WalletRoute
   CoursesSlugRoute: typeof CoursesSlugRoute
   PaymentSlugRoute: typeof PaymentSlugRoute
   QuizSlugRoute: typeof QuizSlugRoute
@@ -277,6 +290,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/wallet': {
+      id: '/wallet'
+      path: '/wallet'
+      fullPath: '/wallet'
+      preLoaderRoute: typeof WalletRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/admin/': {
       id: '/admin/'
       path: '/admin'
@@ -325,6 +345,7 @@ const rootRouteChildren: RootRouteChildren = {
   ProfileRoute: ProfileRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  WalletRoute: WalletRoute,
   CoursesSlugRoute: CoursesSlugRoute,
   PaymentSlugRoute: PaymentSlugRoute,
   QuizSlugRoute: QuizSlugRoute,

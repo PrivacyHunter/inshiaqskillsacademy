@@ -50,6 +50,7 @@ import { useRealtimeQueries } from "@/hooks/useRealtimeQueries";
 import { Award, ListChecks } from "lucide-react";
 import { QuizTab, CertificatesTab } from "@/components/admin/QuizCertificateTabs";
 import { ReportsTab } from "@/components/admin/ReportsTab";
+import { RewardsTab } from "@/components/admin/RewardsTab";
 import { CoursesNoticeSettings } from "@/components/admin/CoursesNoticeSettings";
 import { FileSpreadsheet } from "lucide-react";
 import { SITE, formatPrice, statusLabel } from "@/lib/site";
@@ -153,6 +154,7 @@ function AdminPage() {
             <TabsTrigger value="students"><UserRoundSearch className="h-4 w-4" /> Students</TabsTrigger>
             <TabsTrigger value="audit"><Activity className="h-4 w-4" /> Audit log</TabsTrigger>
             <TabsTrigger value="reports"><FileSpreadsheet className="h-4 w-4" /> Reports</TabsTrigger>
+            <TabsTrigger value="rewards"><TicketPercent className="h-4 w-4" /> Coins & referrals</TabsTrigger>
             <TabsTrigger value="admins"><ShieldCheck className="h-4 w-4" /> Admins</TabsTrigger>
           </TabsList>
 
@@ -180,6 +182,7 @@ function AdminPage() {
           <TabsContent value="students" className="mt-6"><StudentsTab /></TabsContent>
           <TabsContent value="audit" className="mt-6"><AuditTab /></TabsContent>
           <TabsContent value="reports" className="mt-6"><ReportsTab /></TabsContent>
+          <TabsContent value="rewards" className="mt-6"><RewardsTab /></TabsContent>
           <TabsContent value="admins" className="mt-6"><AdminsTab /></TabsContent>
         </Tabs>
       </div>

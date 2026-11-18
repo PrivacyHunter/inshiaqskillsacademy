@@ -1,6 +1,6 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
-import { Menu, X, LogOut, UserRound } from "lucide-react";
+import { Menu, X, LogOut, UserRound, Coins } from "lucide-react";
 import { BRAND as __B_logo } from "@/lib/site";
 const logo = __B_logo.logo;
 import { BRAND as __B_emblem } from "@/lib/site";
@@ -68,6 +68,7 @@ export function Layout({ children }: { children: ReactNode }) {
             </a>
             {user ? (
               <>
+                <Button asChild variant="ghost" size="icon" title="Coins & referrals"><Link to="/wallet" aria-label="Coins & referrals"><Coins className="h-5 w-5" /></Link></Button>
                 <Button asChild variant="ghost" size="sm">
                   <Link to="/profile">
                     <UserRound className="h-4 w-4" /> My Learning
@@ -117,6 +118,7 @@ export function Layout({ children }: { children: ReactNode }) {
               <div className="mt-2 flex flex-wrap gap-2">
                 {user ? (
                   <>
+                    <Button asChild variant="ghost" size="sm" onClick={() => setOpen(false)}><Link to="/wallet"><Coins className="h-4 w-4" /> Coins & referrals</Link></Button>
                     <Button asChild variant="ghost" size="sm" onClick={() => setOpen(false)}>
                       <Link to="/profile">My Learning</Link>
                     </Button>

@@ -850,6 +850,194 @@ export type Database = {
           },
         ]
       }
+      reward_ledger: {
+        Row: {
+          coins: number
+          created_at: string
+          event_key: string
+          id: string
+          reason: string
+          user_id: string
+        }
+        Insert: {
+          coins: number
+          created_at?: string
+          event_key: string
+          id?: string
+          reason: string
+          user_id: string
+        }
+        Update: {
+          coins?: number
+          created_at?: string
+          event_key?: string
+          id?: string
+          reason?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "reward_ledger_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "reward_wallets"
+            referencedColumns: ["user_id"]
+          },
+        ]
+      }
+      reward_settings: {
+        Row: {
+          ad_coins: number
+          checkin_coins: number
+          id: boolean
+          min_withdraw_coins: number
+          signup_coins: number
+          watch_coins: number
+          withdrawals_enabled: boolean
+        }
+        Insert: {
+          ad_coins?: number
+          checkin_coins?: number
+          id?: boolean
+          min_withdraw_coins?: number
+          signup_coins?: number
+          watch_coins?: number
+          withdrawals_enabled?: boolean
+        }
+        Update: {
+          ad_coins?: number
+          checkin_coins?: number
+          id?: boolean
+          min_withdraw_coins?: number
+          signup_coins?: number
+          watch_coins?: number
+          withdrawals_enabled?: boolean
+        }
+        Relationships: []
+      }
+      reward_wallets: {
+        Row: {
+          balance: number
+          created_at: string
+          referral_code: string
+          referred_by: string | null
+          user_id: string
+        }
+        Insert: {
+          balance?: number
+          created_at?: string
+          referral_code?: string
+          referred_by?: string | null
+          user_id: string
+        }
+        Update: {
+          balance?: number
+          created_at?: string
+          referral_code?: string
+          referred_by?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "reward_wallets_referred_by_fkey"
+            columns: ["referred_by"]
+            isOneToOne: false
+            referencedRelation: "reward_wallets"
+            referencedColumns: ["user_id"]
+          },
+        ]
+      }
+      reward_watch_sessions: {
+        Row: {
+          day: string
+          id: string
+          last_tick_at: string
+          lecture_id: string
+          user_id: string
+          watched_seconds: number
+        }
+        Insert: {
+          day?: string
+          id?: string
+          last_tick_at?: string
+          lecture_id: string
+          user_id: string
+          watched_seconds?: number
+        }
+        Update: {
+          day?: string
+          id?: string
+          last_tick_at?: string
+          lecture_id?: string
+          user_id?: string
+          watched_seconds?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "reward_watch_sessions_lecture_id_fkey"
+            columns: ["lecture_id"]
+            isOneToOne: false
+            referencedRelation: "lectures"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      reward_withdrawals: {
+        Row: {
+          coins: number
+          created_at: string
+          currency: string
+          exchange_rate: number
+          id: string
+          payment_details: string
+          payment_reference: string | null
+          quoted_amount: number
+          rate_date: string
+          reviewed_at: string | null
+          reviewed_by: string | null
+          status: string
+          user_id: string
+        }
+        Insert: {
+          coins: number
+          created_at?: string
+          currency: string
+          exchange_rate: number
+          id?: string
+          payment_details: string
+          payment_reference?: string | null
+          quoted_amount: number
+          rate_date: string
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          status?: string
+          user_id: string
+        }
+        Update: {
+          coins?: number
+          created_at?: string
+          currency?: string
+          exchange_rate?: number
+          id?: string
+          payment_details?: string
+          payment_reference?: string | null
+          quoted_amount?: number
+          rate_date?: string
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          status?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "reward_withdrawals_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "reward_wallets"
+            referencedColumns: ["user_id"]
+          },
+        ]
+      }
       site_settings: {
         Row: {
           key: string
@@ -898,6 +1086,44 @@ export type Database = {
         Args: { _course_id: string; _user_id: string }
         Returns: boolean
       }
+      reward_attach_referral: { Args: { _code: string }; Returns: undefined }
+      reward_claim: { Args: { _task: string }; Returns: boolean }
+      reward_credit: {
+        Args: { _coins: number; _event: string; _reason: string; _user: string }
+        Returns: boolean
+      }
+      reward_request_for_user: {
+        Args: {
+          _amount: number
+          _coins: number
+          _currency: string
+          _date: string
+          _details: string
+          _rate: number
+          _user: string
+        }
+        Returns: string
+      }
+      reward_request_withdrawal: {
+        Args: {
+          _amount: number
+          _coins: number
+          _currency: string
+          _date: string
+          _details: string
+          _rate: number
+        }
+        Returns: string
+      }
+      reward_review_withdrawal: {
+        Args: { _id: string; _reference: string; _status: string }
+        Returns: undefined
+      }
+      reward_watch_for_user: {
+        Args: { _lecture: string; _user: string }
+        Returns: number
+      }
+      reward_watch_tick: { Args: { _lecture: string }; Returns: number }
     }
     Enums: {
       app_role: "admin" | "user"
