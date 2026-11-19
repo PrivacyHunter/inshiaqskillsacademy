@@ -85,6 +85,13 @@
       "when": 1794982113999,
       "tag": "0011_bind_reward_privileged_calls",
       "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1795064892200,
+      "tag": "0012_explicit_reward_write_revocations",
+      "breakpoints": true
     }
   ]
 }

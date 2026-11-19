@@ -1,0 +1,2 @@
+REVOKE INSERT,UPDATE,DELETE,TRUNCATE,REFERENCES,TRIGGER ON public.reward_wallets,public.reward_ledger,public.reward_withdrawals,public.reward_watch_sessions,public.reward_settings FROM authenticated,anon;
+REVOKE SELECT ON public.reward_wallets,public.reward_ledger,public.reward_withdrawals,public.reward_watch_sessions,public.reward_settings FROM anon;
